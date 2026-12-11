@@ -88,10 +88,10 @@ Each calculator is explained on the [reference page](https://poduval.github.io/E
 
 ## 💻 App
 
-A web page on your own computer, still being built: you can browse and search the calculators, and their screens are to come. It needs `shiny` and `bslib`.
+A web page on your own computer, still being built. Income tax and GST have step-by-step screens with explanations, working, charts and "what if" controls; for the other calculators the screens are to come. Nothing leaves your computer.
 
 ```r
-install.packages(c("shiny", "bslib"))
+install.packages(c("shiny", "bslib", "echarts4r", "htmlwidgets"))
 EasyCalculator::app()
 ```
 

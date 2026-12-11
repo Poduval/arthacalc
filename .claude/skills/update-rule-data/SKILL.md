@@ -28,7 +28,8 @@ description: Rebuild the package's stored rule data and prove it matches the raw
 
    `sysdata.rda holds exactly the data in data-raw`, in `test-data-tables.R`, fails if a CSV was edited without rebuilding, a CSV is not registered, or the `.rda` holds an extra object. It must pass, not be skipped. `R CMD check` skips it because `data-raw/` is left out of the build, so a clean check does not prove the data is aligned. If the test is missing, restore it, with its comment, before going on.
 5. If results changed, hand-compute a case (`verify-tax-calc`), then review any snapshot difference with `testthat::snapshot_review("reference")`. Don't accept a snapshot without showing the user what changed.
-6. Add a `NEWS.md` entry for any change that alters a result.
+6. After a rate or limit change, read the app's step text in `inst/app/content/` for figures that are now wrong, and run `Rscript dev/scripts/check_registry.R`. The script only checks that text exists.
+7. Add a `NEWS.md` entry for any change that alters a result.
 
 ## Report and commit
 

@@ -110,7 +110,17 @@ cat("done\n")'
    The check does not see tables or files without the `_calculator` suffix, so also search the new file for other calculators' table names.
 4. Run each worked example through the installed function (`devtools::load_all()`) and show expected against actual.
 
-## 9. Documentation
+## 9. The app
+
+The app only shows what the function returns (see `maintain-app`).
+
+- Add the calculator's `entry()` to `app_registry()`. This is needed for every calculator.
+- For a screen of its own: the steps and inputs (`<topic>_wizard()`), the screen, result page and what-if in `R/app_screen_<topic>.R`, its charts in `R/app_charts.R`, and the calculator's branches in `R/app_mod_wizard.R`.
+- Step text in `inst/app/content/<id>/`: one `<step>.md` per step with a `### <input label>` for every input, plus `result.md` and `limits.md`, each stating its source.
+- App tests in `tests/testthat/test-app-wizard.R`: the screen's figures equal the function's, and a `shiny::testServer()` run.
+- Run `Rscript dev/scripts/check_registry.R` and `Rscript dev/scripts/test_app.R`.
+
+## 10. Documentation
 
 Run `sync-function-changes` and `manage-exports-and-site`. Confirm each:
 
@@ -119,7 +129,7 @@ Run `sync-function-changes` and `manage-exports-and-site`. Confirm each:
 - `dev/docs/<topic>.md` and the table in `dev/docs/README.md`; `dev/todos/calculators.md`
 - `CLAUDE.md` and `AGENTS.md`
 
-## 10. Final gate
+## 11. Final gate
 
 ```sh
 air format . && air format . --check

@@ -6,7 +6,7 @@
 
 ## ✨ New features
 
-* 💻 New `app()`: the start of a local web app for the calculators, with search and light and dark. It needs shiny and bslib; the calculation screens are still to come.
+* 💻 New `app()`: the start of a local web app for the calculators, with search and light and dark. Income tax and GST have step-by-step screens with explanations, working, charts and "what if"; the other screens are still to come. It needs shiny, bslib, echarts4r and htmlwidgets.
 * 🎨 New hex sticker and website icons: a calculator with a rupee sign.
 * 🧾 New `gst_calculator()`: adds GST to a price or extracts it from an inclusive price, split into CGST and SGST or charged as IGST, with optional rupee rounding.
 * ⚖️ New `compare_regimes()`: tax under both regimes, the cheaper one, and the break-even deduction.

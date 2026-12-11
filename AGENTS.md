@@ -15,8 +15,11 @@ devtools::test()              # run tests/testthat
 devtools::check(manual = FALSE)
 # all of the above and pkgdown, from a terminal: sh dev/scripts/check_all.sh
 devtools::install()
+# the app: Rscript dev/scripts/run_app.R, test_app.R, smoke_app.R, check_registry.R
 ```
 CI (`.github/workflows`): R-CMD-check, test-coverage, pkgdown on push/PR to main/master.
+
+The app (`app()`, `R/app*.R`, `inst/app/`) only shows what the package functions return. Its packages are in `Suggests`; see the `maintain-app` skill.
 
 ## 📏 Rules
 1. Rules live in CSV files in `data-raw/`, built into `R/sysdata.rda` by `Rscript data-raw/make_data.R`; prefer changing data over adding branching logic.
