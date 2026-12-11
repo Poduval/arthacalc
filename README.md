@@ -27,6 +27,7 @@ Money maths made easy. Work out **income tax**, **HRA**, **GST**, **loans** and 
 
 - [✨ Why EasyCalculator?](#-why-easycalculator)
 - [🧰 Calculators](#-calculators)
+- [💻 App](#-app)
 - [📦 Installation](#-installation)
 - [🚀 Quick start](#-quick-start)
 - [📊 Summary and charts](#-summary-and-charts)
@@ -84,6 +85,15 @@ Money maths made easy. Work out **income tax**, **HRA**, **GST**, **loans** and 
 Each calculator is explained on the [reference page](https://poduval.github.io/EasyCalculator/reference/index.html) of the package website.
 
 ---
+
+## 💻 App
+
+A web page on your own computer, still being built: you can browse and search the calculators, and their screens are to come. It needs `shiny` and `bslib`.
+
+```r
+install.packages(c("shiny", "bslib"))
+EasyCalculator::app()
+```
 
 ## 📦 Installation
 

@@ -28,6 +28,10 @@ reference:
   - title: Overview
     contents:
       - EasyCalculator-package
+  - title: App
+    desc: The calculators in a web page on your own computer.
+    contents:
+      - app
   - title: Income tax
     desc: Income tax calculation (old vs new regime).
     contents:

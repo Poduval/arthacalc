@@ -21,6 +21,8 @@ Imports:
     stats,
     utils
 Suggests: 
+    bslib (>= 0.7.0),
+    shiny (>= 1.8.1),
     testthat (>= 3.1.5),
     withr
 Config/testthat/edition: 3
