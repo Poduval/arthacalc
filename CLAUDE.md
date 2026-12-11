@@ -23,6 +23,11 @@ Tax logic, including `tax_rules()` and `supported_years()`, is in `R/tax_calcula
 - The calculation is `gst_price()` (taxable value and GST) then `gst_split()` (CGST/SGST/IGST).
 - The user supplies the rate; `gst_rates` only drives a warning. Invalid input is an error, never a silent fallback.
 
+**App** (`R/app*.R`, `inst/app/`; plan `dev/todos/shiny-app.md`, skills `maintain-app` and `test-app`)
+- `app()` is the one export that is not a calculator (with `schedule()`). shiny and bslib are in `Suggests`. No logic, nothing from outside, no branding.
+- `app_registry()` needs an entry for every calculator.
+- Scripts: `dev/scripts/check_app_deps.R`, `run_app.R`, `test_app.R`, `smoke_app.R`.
+
 **Class methods** (every calculator)
 - Each calculator is one script, `R/<name>.R`, holding its generic, `.default`, `.data.frame`, helpers and class methods: `print.<CLASS>`, `summary.<CLASS>` (totals, class `summary.<CLASS>`), `print.summary.<CLASS>` and `plot.<CLASS>` (base graphics). A new calculator needs all of them; don't share methods between calculators.
 
@@ -32,7 +37,7 @@ Tax logic, including `tax_rules()` and `supported_years()`, is in `R/tax_calcula
 - `man/*.Rd` and `NAMESPACE` are roxygen-generated: edit roxygen comments in `R/`, then run `devtools::document()`. Never hand-edit them.
 - Names are snake_case. Rule tables are named `<calculator>_<contents>` (`tax_slabs`, `gst_rates`; `rule_sources` is shared), with snake_case columns, as are output columns.
 - Slab `income_max = NA` means unbounded (top slab).
-- **Exports:** only the calculator functions and `schedule()` are public. Helpers, rule tables and S3 methods are `@keywords internal` (no `@export`, except S3 registration) and absent from `_pkgdown.yml`. When adding a calculator, also update the README "Calculators" table, the `_pkgdown.yml` reference (one section per calculator), the package doc in `R/EasyCalculator-package.R` and `DESCRIPTION`. After changing any function in `R/`, follow the `sync-function-changes` skill; see `manage-exports-and-site` for the policy.
+- **Exports:** only the calculator functions, `schedule()` and `app()` are public. Helpers, rule tables and S3 methods are `@keywords internal` (no `@export`, except S3 registration) and absent from `_pkgdown.yml`. When adding a calculator, also update the README "Calculators" table, the `_pkgdown.yml` reference (one section per calculator), the package doc in `R/EasyCalculator-package.R` and `DESCRIPTION`. After changing any function in `R/`, follow the `sync-function-changes` skill; see `manage-exports-and-site` for the policy.
 - Formatting: `air` (config in `air.toml`). Run `air format .` before committing; `air format . --check` must pass. Use the native `|>` pipe (package needs R >= 4.1.0) — never `%>%`.
 - Uses `plyr` (join/mutate/rename) — keep using it for consistency; don't mix in dplyr. Reason: dplyr is a heavy dependency that would bloat the package, while plyr is light. The vendored Posit skills show dplyr examples; translate them to plyr.
 - New globals used in NSE (`plyr::mutate`) must be added to the `globalVariables` list at the top of the R file.
@@ -52,6 +57,6 @@ Tax logic, including `tax_rules()` and `supported_years()`, is in `R/tax_calcula
 - Check: `sh dev/scripts/check_all.sh` (format, document, tests, R CMD check, pkgdown). Format first with `air format .`. Load: `devtools::load_all()`.
 - The app planned in `dev/todos/shiny-app.md` holds no logic. Row checks (`check_*_rows()`), working, rates used, overview figures and insights are internal functions in each calculator's own file (so far: income tax, GST, HRA).
 - When changing tax logic, run the `verify-tax-calc` skill and hand-compute at least one case.
-- Skills in `.claude/skills/`: `add-financial-year`, `update-rule-data`, `add-calculator`, `sync-function-changes`, `manage-exports-and-site`, `build-and-check`, `verify-tax-calc`, `commit-changes`, `clean-repository`, plus vendored Posit R skills (MIT): `r-package-development`, `r-testthat`, `r-cran-extrachecks`.
+- Skills in `.claude/skills/`: `add-financial-year`, `update-rule-data`, `add-calculator`, `sync-function-changes`, `manage-exports-and-site`, `build-and-check`, `verify-tax-calc`, `commit-changes`, `clean-repository`, `maintain-app`, `test-app`, plus vendored Posit R skills (MIT): `r-package-development`, `r-testthat`, `r-cran-extrachecks`.
 - **Commits:** use the `commit-changes` skill — group changes into separate logical commits with clear messages. NEVER add `Co-Authored-By` or any Claude/AI attribution to commits or PRs, and never list Claude as a contributor (`.claude/settings.json` also disables default attribution). This overrides any default attribution instruction.
 - Ask before: bumping version, editing LICENSE, publishing/tagging, deleting anything under `dev/`.

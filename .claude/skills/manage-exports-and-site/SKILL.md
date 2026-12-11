@@ -9,6 +9,7 @@ description: Keep EasyCalculator's public API minimal — only user-facing calcu
 | Kind | `@export` | `@keywords internal` | In `_pkgdown.yml` |
 |---|---|---|---|
 | Calculator (`tax_payable`, future `gst_*`, `loan_*`) | yes | no | yes |
+| App launcher (`app()`) | yes | no | yes, section "App" |
 | Helper (`make_slab_adjustments`) | no | yes | no |
 | Rule table (`tax_slabs`, `tax_surcharges`, `tax_limits`, `gst_rates`, `rule_sources`) | no | yes | no |
 | S3 method (`print.ITR`, `tax_payable.default`) | yes (registration only) | yes (except methods documented under the generic's `@rdname`) | no |
@@ -17,7 +18,7 @@ description: Keep EasyCalculator's public API minimal — only user-facing calcu
 
 ## Audit (run after any roxygen change)
 1. `devtools::document()`
-2. `grep '^export' NAMESPACE` → only public calculators.
+2. `grep '^export' NAMESPACE` → only public calculators, `schedule` and `app`.
 3. `grep -L "keywords internal" man/*.Rd` → only public topics (plus `tax_payable.Rd`) should be listed.
 4. `Rscript -e 'pkgdown::check_pkgdown()'` → "No problems found".
 5. If a new calculator was added, put it in `_pkgdown.yml` under a sensible section.

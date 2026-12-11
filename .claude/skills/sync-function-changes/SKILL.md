@@ -25,6 +25,9 @@ Only `tax_payable()` (and future calculators) is public. Everything else is inte
 - Add/update/delete tests for the changed behaviour (hand-computed values; see `r-testthat`, `verify-tax-calc`). A renamed/removed function must have its test file renamed/removed.
 - `devtools::test()`.
 
+## 4b. The app
+A calculator added, renamed or removed: update `app_registry()` (see `maintain-app`). A changed argument or output column: search `R/app*.R` for it. Run `Rscript dev/scripts/test_app.R`.
+
 ## 5. pkgdown site (gh-pages)
 - Edit `_pkgdown.yml` `reference:` — add public topics; remove renamed/removed/internal ones.
 - `Rscript -e 'pkgdown::check_pkgdown()'` must report "No problems found" (it flags public topics missing from the index).

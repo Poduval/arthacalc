@@ -39,6 +39,8 @@ CI (`.github/workflows`): R-CMD-check, test-coverage, pkgdown on push/PR to main
 - `sync-function-changes` — checklist run after any R function/data change: roxygen, NAMESPACE, tests, pkgdown, README, NEWS, docs.
 - `manage-exports-and-site` — export policy (only calculators public; helpers/data/S3 internal) and `_pkgdown.yml` upkeep.
 - `clean-repository` — find and remove junk, leftovers, caches and empty files or folders.
+- `maintain-app` — layout of the app and the rules it must keep.
+- `test-app` — which script to run for the app, and how to read a failure.
 - `commit-changes` — split changes into logical commits with good messages; **no** `Co-Authored-By`/AI attribution, no AI contributor.
 
 ## 📚 Docs
