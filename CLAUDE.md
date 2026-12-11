@@ -24,7 +24,7 @@ Tax logic, including `tax_rules()` and `supported_years()`, is in `R/tax_calcula
 - The user supplies the rate; `gst_rates` only drives a warning. Invalid input is an error, never a silent fallback.
 
 **App** (`R/app*.R`, `inst/app/`; plan `dev/todos/shiny-app.md`, skills `maintain-app` and `test-app`)
-- `app()` is the one export that is not a calculator (with `schedule()`). shiny, bslib, echarts4r and htmlwidgets are in `Suggests`. No logic, nothing from outside, no branding.
+- `app()` is the one export that is not a calculator (with `schedule()`). shiny, bslib, echarts4r and htmlwidgets are in `Suggests`. No logic, nothing from outside, no branding beyond the package logo. A calculator is opened by the address (`#sip`).
 - Income tax and GST have wizards: `R/app_mod_wizard.R`, `R/app_screen_<topic>.R`, `R/app_charts.R`, and step text in `inst/app/content/` (every input needs a `### <label>` there).
 - `app_registry()` needs an entry for every calculator.
 - Scripts: `dev/scripts/check_app_deps.R`, `run_app.R`, `test_app.R`, `smoke_app.R`, `check_registry.R`.
