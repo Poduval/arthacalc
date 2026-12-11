@@ -94,7 +94,7 @@ test_that("rule_lookup() takes the latest correction", {
 # silently not ship. Procedure: .claude/skills/update-rule-data/SKILL.md
 test_that("sysdata.rda holds exactly the data in data-raw", {
   script <- test_path("..", "..", "data-raw", "make_data.R")
-  # dev/ is not part of the built package, so this is skipped in R CMD check
+  # data-raw/ is not part of the built package, so this is skipped in R CMD check
   skip_if_not(file.exists(script))
   csv_dir <- test_path("..", "..", "data-raw")
 
