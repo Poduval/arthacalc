@@ -7,7 +7,16 @@ cd "$(dirname "$0")/../.."
 port="${PORT:-8000}"
 
 case "${1:-}" in
-  "") Rscript -e 'pkgdown::build_site(preview = FALSE)' ;;
+  "")
+    # pkgdown passes pandoc a flag that pandoc 3 deprecates, and pandoc then
+    # warns once per page. Drop only that line; keep every other message.
+    log="$(mktemp)"
+    status=0
+    Rscript -e 'pkgdown::build_site(preview = FALSE)' >"$log" 2>&1 || status=$?
+    grep -v -F 'Deprecated: --mathml' "$log" || true
+    rm -f "$log"
+    [ "$status" -eq 0 ] || exit "$status"
+    ;;
   --no-build) ;;
   *)
     echo "Unknown option: $1" >&2
