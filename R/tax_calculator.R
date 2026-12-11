@@ -1283,6 +1283,8 @@ tax_by_income_band <- function(
 #' @param tax_regime `"new"` or `"old"`
 #' @param points number of evenly spaced incomes
 #' @param age age of the taxpayer, or `NULL` for under 60
+#' @param other one row data frame of further `tax_payable()` columns, such as
+#'   deductions, kept the same at every income
 #' @return a data frame of `annual_income`, `tax_value` and `effective_rate`,
 #'   from 0 to twice the income given (at least 20 lakh), including that income
 #' @keywords internal
@@ -1292,19 +1294,118 @@ tax_curve <- function(
   financial_year = 2026,
   tax_regime = "new",
   points = 101,
-  age = NULL
+  age = NULL,
+  other = NULL
 ) {
   upper <- max(2e6, 2 * annual_income)
   income <- sort(unique(c(
     seq(0, upper, length.out = points),
     annual_income
   )))
-  result <- tax_payable.default(income, financial_year, tax_regime, age = age)
+  x <- data.frame(
+    id = seq_along(income),
+    annual_income = income,
+    financial_year = rep(financial_year, length(income)),
+    tax_regime = rep(tax_regime, length(income))
+  )
+  if (!is.null(age)) {
+    x$age <- rep(age, length(income))
+  }
+  for (column in names(other)) {
+    x[[column]] <- rep(other[[column]], length(income))
+  }
+  result <- tax_payable.data.frame(x)
   data.frame(
     annual_income = income,
     tax_value = result$tax_value,
     effective_rate = tax_effective_rate(result)
   )
+}
+
+#' Deductions open to an old regime taxpayer
+#' @param financial_year year the financial year starts in
+#' @param age age, or `NULL` for under 60: 80TTA is for those under 60 and
+#'   80TTB for those 60 and over
+#' @return a data frame of `column` (of `tax_payable()`), `section` and `limit`
+#' @keywords internal
+#'
+tax_deduction_limits <- function(financial_year = 2026, age = NULL) {
+  limits <- unlist(tax_rules("old", financial_year)$limits)
+  limits <- limits[grep("^deduction_", names(limits))]
+  limits <- limits[!is.na(limits)]
+  section <- sub("^deduction_", "", names(limits))
+  senior <- !is.null(age) && isTRUE(age >= 60)
+  keep <- !section %in% (if (senior) "80TTA" else "80TTB")
+  data.frame(
+    column = paste0("declared_", section[keep]),
+    section = section[keep],
+    limit = unname(limits[keep])
+  )
+}
+
+#' How much of each deduction limit is used
+#' @param x one row of input of `tax_payable()`
+#' @return the columns of `tax_deduction_limits()` with `declared`, `allowed`
+#'   (capped at the limit) and `share` (of the limit used)
+#' @keywords internal
+#'
+tax_deduction_use <- function(x) {
+  year <- if ("financial_year" %in% names(x)) x$financial_year[1] else 2026
+  use <- tax_deduction_limits(year, if ("age" %in% names(x)) x$age[1])
+  use$declared <- vapply(
+    use$column,
+    function(column) {
+      value <- if (column %in% names(x)) x[[column]][1] else 0
+      if (is.na(value)) 0 else as.numeric(value)
+    },
+    numeric(1),
+    USE.NAMES = FALSE
+  )
+  use$allowed <- pmin(use$declared, use$limit)
+  use$share <- use$allowed / use$limit
+  use
+}
+
+#' Bars of a waterfall from income to take-home
+#' @param result one row of a result of `tax_payable()`
+#' @return a data frame of `step`, `base` (where the bar starts) and `amount`
+#'   (its height); deductions of nothing are left out
+#' @keywords internal
+#'
+tax_waterfall <- function(result) {
+  working <- tax_breakdown(result)
+  amount <- function(name) working$amount[working$component == name]
+  income <- amount("annual_income")
+  deductions <- c(
+    "Standard deduction" = amount("standard_deduction"),
+    "HRA exemption" = amount("hra_exemption"),
+    "Other deductions" = amount("investment_deductions")
+  )
+  deductions <- deductions[deductions > 0]
+  taxable <- amount("taxable_amount")
+  tax <- amount("tax_value")
+  data.frame(
+    step = c(
+      "Income",
+      names(deductions),
+      "Taxable income",
+      "Tax",
+      "Take-home"
+    ),
+    base = unname(c(0, income - cumsum(deductions), 0, income - tax, 0)),
+    amount = unname(c(income, deductions, taxable, tax, income - tax))
+  )
+}
+
+#' Highest slab rate reached
+#' @param result one row of a result of `tax_payable()`
+#' @return the rate of the highest slab holding any income, 0 if there is none
+#' @keywords internal
+#'
+tax_top_slab_rate <- function(result) {
+  working <- tax_breakdown(result)
+  filled <- working$component == "slab" & working$amount > 0
+  max(0, working$rate[filled], na.rm = TRUE)
 }
 
 #' Things worth noticing in a set of taxpayers

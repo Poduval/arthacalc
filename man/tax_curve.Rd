@@ -9,7 +9,8 @@ tax_curve(
   financial_year = 2026,
   tax_regime = "new",
   points = 101,
-  age = NULL
+  age = NULL,
+  other = NULL
 )
 }
 \arguments{
@@ -22,6 +23,9 @@ tax_curve(
 \item{points}{number of evenly spaced incomes}
 
 \item{age}{age of the taxpayer, or \code{NULL} for under 60}
+
+\item{other}{one row data frame of further \code{tax_payable()} columns, such as
+deductions, kept the same at every income}
 }
 \value{
 a data frame of \code{annual_income}, \code{tax_value} and \code{effective_rate},

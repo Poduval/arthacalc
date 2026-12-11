@@ -161,3 +161,46 @@ test_that("age picks the senior citizen slabs", {
   expect_equal(checked$errors$row, c(2, 3))
   expect_equal(checked$errors$column, c("age", "age"))
 })
+
+test_that("deduction limits follow age, with the share used", {
+  expect_true("declared_80TTA" %in% tax_deduction_limits(2025)$column)
+  expect_false("declared_80TTB" %in% tax_deduction_limits(2025)$column)
+  expect_true("declared_80TTB" %in% tax_deduction_limits(2025, 65)$column)
+
+  use <- tax_deduction_use(data.frame(
+    id = 1,
+    annual_income = 1500000,
+    financial_year = 2025,
+    declared_80C = 200000,
+    declared_NPS = 25000
+  ))
+  pick <- function(section, column) use[[column]][use$section == section]
+  expect_equal(pick("80C", "allowed"), 150000)
+  expect_equal(pick("80C", "share"), 1)
+  expect_equal(pick("NPS", "share"), 0.5)
+  expect_equal(pick("80D", "declared"), 0)
+})
+
+test_that("waterfall bars step down from income to take-home", {
+  # 1500000 less 75000 is 1425000; tax 97500 leaves 1402500
+  bars <- tax_waterfall(tax_payable(1500000))
+  expect_equal(
+    bars$step,
+    c("Income", "Standard deduction", "Taxable income", "Tax", "Take-home")
+  )
+  expect_equal(bars$base, c(0, 1425000, 0, 1402500, 0))
+  expect_equal(bars$amount, c(1500000, 75000, 1425000, 97500, 1402500))
+  expect_equal(tax_top_slab_rate(tax_payable(1500000)), 0.15)
+  expect_equal(tax_top_slab_rate(tax_payable(0)), 0)
+})
+
+test_that("the tax curve keeps the deductions", {
+  # old regime with 80C 150000: taxable 1300000, tax 202500 + 4%
+  curve <- tax_curve(
+    1500000,
+    tax_regime = "old",
+    points = 3,
+    other = data.frame(declared_80C = 150000)
+  )
+  expect_equal(curve$tax_value[curve$annual_income == 1500000], 210600)
+})
