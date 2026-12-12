@@ -31,7 +31,7 @@ globalVariables("hra_limits")
 #'   0.4), `rent_over_salary`, `share_of_salary`, `exempt_HRA` and `taxable_HRA`
 #'
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' hra_exemption(600000, 300000, 360000, "Pune")
 #'
 #' staff <- data.frame(

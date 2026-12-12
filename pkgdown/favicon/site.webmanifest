@@ -1,6 +1,6 @@
 {
-  "name": "EasyCalculator",
-  "short_name": "EasyCalculator",
+  "name": "arthacalc",
+  "short_name": "arthacalc",
   "icons": [
     {
       "src": "web-app-manifest-192x192.png",

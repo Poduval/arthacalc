@@ -26,7 +26,7 @@ What each calculator works out, the rules behind it, and where the rules come fr
 
 ```mermaid
 flowchart LR
-    P["📦 EasyCalculator"] --> T["🧮 Tax, HRA, house property,<br/>late filing, gratuity"]
+    P["📦 arthacalc"] --> T["🧮 Tax, HRA, house property,<br/>late filing, gratuity"]
     P --> G["🧾 GST"]
     P --> L["🏦 Loan"]
     P --> S["📈 Interest and investments"]

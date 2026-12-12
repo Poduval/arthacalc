@@ -43,7 +43,7 @@ Give a vector of monthly amounts, or a data frame with an `id` column (no repeat
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 sip_value(10000, rate = 12, years = 10)
 ```
 

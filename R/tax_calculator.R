@@ -73,7 +73,7 @@ globalVariables(c(
 #'   regime). `age` is returned if it was supplied.
 #'
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' tax_payable(1150000)
 #' tax_payable(1150000, tax_regime = "old")
 #'
@@ -539,7 +539,7 @@ senior_age_from <- function(age) {
 #'
 #' @examples
 #' \dontrun{
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' make_slab_adjustments(2000000, 1200000, 1500000, 0.3)
 #' make_slab_adjustments(2000000, 1500000, Inf, 0.3)
 #' }
@@ -703,7 +703,7 @@ supported_years <- function() {
 #'   (`"new"`, `"old"` or `"same"`), `tax_saving`, `old_deductions` (what the old
 #'   regime allowed) and `break_even_deduction`, rounded up to the rupee
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' compare_regimes(1500000)
 #' compare_regimes(data.frame(
 #'   id = 1,

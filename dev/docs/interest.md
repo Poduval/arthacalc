@@ -43,7 +43,7 @@ Give a vector of amounts, or a data frame with an `id` column (no repeats). `pri
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 interest_value(100000, rate = 10, years = 3)
 interest_value(100000, rate = 10, years = 3, type = "compound", per_year = 4)
 ```

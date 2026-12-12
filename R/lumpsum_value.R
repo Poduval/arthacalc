@@ -8,7 +8,7 @@
 #' @param years number of years, of length 1 or `length(x)`
 #' @return a data frame of class `LUMPSUM` with the columns `id`, `amount`, `rate`, `years`, `gain` and `value`
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' lumpsum_value(100000, rate = 12, years = 5)
 #' @export
 #'

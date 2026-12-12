@@ -1,7 +1,7 @@
 # 🗺️ Calculator to-do list
 
 Which calculators to add, in what order, and the rate database that lets them work on past dates.
-The app is planned separately in [shiny-app.md](shiny-app.md). Prepared on 11 December 2026.
+Front ends (apps, APIs) are built outside this package, on its exported functions. Prepared on 11 December 2026.
 
 ## 📑 Contents
 

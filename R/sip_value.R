@@ -8,7 +8,7 @@
 #' @param years number of years, a whole number of months, of length 1 or `length(x)`
 #' @return a data frame of class `SIP` with the columns `id`, `monthly`, `rate`, `years`, `invested`, `gain` and `value`
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' sip_value(10000, rate = 12, years = 10)
 #' @export
 #'

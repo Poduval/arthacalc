@@ -37,7 +37,7 @@ Give a vector of starting values, or a data frame with an `id` column (no repeat
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 cagr(100000, end_value = 200000, years = 5)
 ```
 

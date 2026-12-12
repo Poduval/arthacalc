@@ -44,7 +44,7 @@ Give a vector of total incomes, or a data frame with an `id` column (no repeats)
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 late_filing_cost(1200000, tax_unpaid = 20000, filing_date = "2026-09-15", financial_year = 2025)
 ```
 

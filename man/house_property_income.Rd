@@ -42,6 +42,6 @@ a data frame of class \code{HOUSE} with the columns \code{id}, \code{financial_y
 Taxable income, or loss, from one property. Let out: rent less municipal taxes paid, less 30\% of that, less home loan interest. Self occupied: no income, and interest up to a limit in the old regime only. A loss is set off against other income up to a limit and carried forward in the old regime only. The self occupied limit is applied to each row, so give a taxpayer's self occupied homes as one row.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 house_property_income(360000, municipal_tax = 20000, loan_interest = 500000, tax_regime = "old")
 }

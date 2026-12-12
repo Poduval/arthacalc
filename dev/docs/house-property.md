@@ -51,7 +51,7 @@ Give a vector of yearly rents, or a data frame with an `id` column (no repeats).
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 house_property_income(360000, municipal_tax = 20000, loan_interest = 500000, tax_regime = "old")
 ```
 

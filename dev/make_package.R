@@ -34,7 +34,7 @@ use_github_links() # use this if this project is on github
 # library(openxlsx)
 # data.temp <- read.xlsx("Materials/data.xlsx", sheet = 1)
 # use_data()
-# save(data.temp, file = "EasyCalculators/data/data.RData")
+# save(data.temp, file = "arthacalcs/data/data.RData")
 
 # Documentation ====
 use_logo("dev/logo.png")
@@ -57,17 +57,17 @@ check(manual = FALSE, cran = FALSE, quiet = FALSE)
 build(quiet = FALSE, binary = FALSE, path = "dev/release/")
 install()
 
-# install.packages("dev/release/EasyCalculator_0.0.1.tar.gz", repos = NULL)
-# devtools::install_github("Poduval/EasyCalculator")
+# install.packages("dev/release/arthacalc_0.0.1.tar.gz", repos = NULL)
+# devtools::install_github("Poduval/arthacalc")
 
 if (FALSE) {
   # RUN IN A FRESH SESSION
 
-  packageVersion(pkg = "EasyCalculator")
-  packageDescription(pkg = "EasyCalculator")
-  news(package = "EasyCalculator")
+  packageVersion(pkg = "arthacalc")
+  packageDescription(pkg = "arthacalc")
+  news(package = "arthacalc")
 
-  library(EasyCalculator)
+  library(arthacalc)
   options(scipen = 999)
 
   tax_payable(2500000)

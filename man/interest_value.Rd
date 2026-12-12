@@ -32,7 +32,7 @@ a data frame of class \code{INTEREST} with the columns \code{id}, \code{principa
 Interest on an amount at a rate you supply.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 interest_value(100000, rate = 10, years = 3)
 interest_value(100000, rate = 10, years = 3, type = "compound")
 }

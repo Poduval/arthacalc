@@ -28,6 +28,6 @@ a data frame of class \code{LUMPSUM} with the columns \code{id}, \code{amount}, 
 What an amount invested once grows to, at a yearly return you assume. The result is an illustration, not a promise.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 lumpsum_value(100000, rate = 12, years = 5)
 }

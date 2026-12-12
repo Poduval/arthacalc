@@ -1,4 +1,4 @@
-Package: EasyCalculator
+Package: arthacalc
 Title: Financial calculators
 Version: 0.0.1
 Authors@R: 
@@ -21,18 +21,10 @@ Imports:
     stats,
     utils
 Suggests: 
-    bslib (>= 0.7.0),
-    callr,
-    echarts4r (>= 0.4.0),
     grDevices,
-    htmltools,
-    htmlwidgets (>= 1.5.0),
-    jsonlite,
-    pkgload,
-    shiny (>= 1.8.1),
     testthat (>= 3.1.5),
     withr
 Config/testthat/edition: 3
-URL: https://poduval.github.io/EasyCalculator/, https://github.com/Poduval/EasyCalculator
-BugReports: https://github.com/Poduval/EasyCalculator/issues
+URL: https://poduval.github.io/arthacalc/, https://github.com/Poduval/arthacalc
+BugReports: https://github.com/Poduval/arthacalc/issues
 Config/roxygen2/version: 8.1.1

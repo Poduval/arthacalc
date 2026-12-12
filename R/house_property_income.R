@@ -14,7 +14,7 @@ globalVariables("house_property_limits")
 #' @param financial_year year the financial year starts in, 2023 to 2026, of length 1 or `length(x)`
 #' @return a data frame of class `HOUSE` with the columns `id`, `financial_year`, `tax_regime`, `use`, `annual_rent`, `municipal_tax`, `loan_interest`, `net_annual_value`, `standard_deduction`, `interest_allowed`, `income_from_property` (negative for a loss), `loss_set_off` and `loss_carried_forward`
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' house_property_income(360000, municipal_tax = 20000, loan_interest = 500000, tax_regime = "old")
 #' @export
 #'

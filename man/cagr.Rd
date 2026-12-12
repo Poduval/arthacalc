@@ -28,6 +28,6 @@ a data frame of class \code{CAGR} with the columns \code{id}, \code{start_value}
 The yearly rate that takes a starting value to an end value.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 cagr(100000, end_value = 200000, years = 5)
 }

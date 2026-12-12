@@ -57,7 +57,7 @@ code of the item. A rate that was not in force on \code{invoice_date} is still
 applied, with a warning.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 gst_calculator(10000, rate = 18)
 gst_calculator(11800, rate = 18, inclusive = TRUE, supply_type = "inter")
 

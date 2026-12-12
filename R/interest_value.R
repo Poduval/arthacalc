@@ -10,7 +10,7 @@
 #' @param per_year times a year compound interest is added, of length 1 or `length(x)`
 #' @return a data frame of class `INTEREST` with the columns `id`, `principal`, `rate`, `years`, `type`, `per_year`, `interest` and `value`
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' interest_value(100000, rate = 10, years = 3)
 #' interest_value(100000, rate = 10, years = 3, type = "compound")
 #' @export

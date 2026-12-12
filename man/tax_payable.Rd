@@ -68,7 +68,7 @@ Income tax calculator. Returns the tax amount payable under the
 old or new regime, for a numeric vector of incomes or a data frame.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 tax_payable(1150000)
 tax_payable(1150000, tax_regime = "old")
 

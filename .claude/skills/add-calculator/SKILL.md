@@ -1,6 +1,6 @@
 ---
 name: add-calculator
-description: Required process for adding any new calculator to EasyCalculator (loan, SIP, HRA, gratuity, etc.) - concept note, naming, independence from other calculators, rule data and its documentation, tests written before the code, checks after it, and docs. Use whenever a new calculator is requested, planned or implemented, including from the NEWS backlog or dev/todos.
+description: Required process for adding any new calculator to arthacalc (loan, SIP, HRA, gratuity, etc.) - concept note, naming, independence from other calculators, rule data and its documentation, tests written before the code, checks after it, and docs. Use whenever a new calculator is requested, planned or implemented, including from the NEWS backlog or dev/todos.
 ---
 
 # Add a calculator
@@ -87,7 +87,7 @@ Expected values are never copied from the function's own output.
 
 ## 7. Implement
 
-Write the code and roxygen (`@export` on the calculator only; every `@param`, `@return`, runnable `@examples` with `library(EasyCalculator)`; helpers `@keywords internal`). If a test fails, fix the code. Change an expected value only if the hand calculation was wrong, and tell the user.
+Write the code and roxygen (`@export` on the calculator only; every `@param`, `@return`, runnable `@examples` with `library(arthacalc)`; helpers `@keywords internal`). If a test fails, fix the code. Change an expected value only if the hand calculation was wrong, and tell the user.
 
 ## 8. Verify after
 
@@ -110,22 +110,11 @@ cat("done\n")'
    The check does not see tables or files without the `_calculator` suffix, so also search the new file for other calculators' table names.
 4. Run each worked example through the installed function (`devtools::load_all()`) and show expected against actual.
 
-## 9. The app
-
-The app only shows what the function returns (see `maintain-app`).
-
-- Add the calculator's `entry()` to `app_registry()`. This is needed for every calculator.
-- For a screen of its own: the steps and inputs (`<topic>_wizard()`), the screen, result page and what-if in `R/app_screen_<topic>.R`, its charts in `R/app_charts.R`, and the calculator's branches in `R/app_mod_wizard.R`.
-- Step text in `inst/app/content/<id>/`: one `<step>.md` per step with a `### <input label>` for every input, plus `result.md` and `limits.md`, each stating its source.
-- App tests in `tests/testthat/test-app-wizard.R`: the screen's figures equal the function's, and a `shiny::testServer()` run.
-- For a bulk screen: `<topic>_template()` in the calculator's file, `<topic>_bulk()` in its screen file, `bulk.md`, and a case in `make_sample_data.R`; see `maintain-app`.
-- Run `Rscript dev/scripts/check_registry.R` and `Rscript dev/scripts/test_app.R`.
-
-## 10. Documentation
+## 9. Documentation
 
 Run `sync-function-changes` and `manage-exports-and-site`. Confirm each:
 
-- `README.md` (Calculators table and an example), `_pkgdown.yml` (own section), `R/EasyCalculator-package.R`, `DESCRIPTION` (Description only; no version bump without asking)
+- `README.md` (Calculators table and an example), `_pkgdown.yml` (own section), `R/arthacalc-package.R`, `DESCRIPTION` (Description only; no version bump without asking)
 - `NEWS.md` (new feature; remove from the backlog)
 - `dev/docs/<topic>.md` and the table in `dev/docs/README.md`; `dev/todos/calculators.md`
 - `CLAUDE.md` and `AGENTS.md`

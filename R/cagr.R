@@ -8,7 +8,7 @@
 #' @param years years between them, of length 1 or `length(x)`
 #' @return a data frame of class `CAGR` with the columns `id`, `start_value`, `end_value`, `years` and `cagr` (percent a year)
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' cagr(100000, end_value = 200000, years = 5)
 #' @export
 #'

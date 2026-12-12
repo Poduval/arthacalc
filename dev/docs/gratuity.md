@@ -47,7 +47,7 @@ Give a vector of monthly wages, or a data frame with an `id` column (no repeats)
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 gratuity_payable(50000, years = 7)
 gratuity_payable(50000, years = 7, covered = FALSE, received = 300000)
 ```

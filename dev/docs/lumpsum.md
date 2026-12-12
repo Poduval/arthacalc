@@ -38,7 +38,7 @@ Give a vector of amounts, or a data frame with an `id` column (no repeats). `pri
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 lumpsum_value(100000, rate = 12, years = 5)
 ```
 

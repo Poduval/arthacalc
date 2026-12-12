@@ -1,4 +1,4 @@
-url: https://poduval.github.io/EasyCalculator/
+url: https://poduval.github.io/arthacalc/
 destination: pkgdown-site
 
 template:
@@ -19,7 +19,7 @@ template:
         await mermaid.run({ nodes: blocks });
       </script>
 
-# EasyCalculator is a collection of calculators. Add each new public calculator
+# arthacalc is a collection of calculators. Add each new public calculator
 # as its own section below (e.g. "GST", "Loans"). Only exported, user-facing
 # functions belong here. Internal helpers, data tables and S3 methods carry
 # `@keywords internal`, which pkgdown hides from the index automatically.
@@ -27,11 +27,7 @@ template:
 reference:
   - title: Overview
     contents:
-      - EasyCalculator-package
-  - title: App
-    desc: The calculators in a web page on your own computer.
-    contents:
-      - app
+      - arthacalc-package
   - title: Income tax
     desc: Income tax calculation (old vs new regime).
     contents:

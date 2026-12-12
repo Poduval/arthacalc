@@ -58,7 +58,7 @@ Give a vector of salaries, or a data frame with an `id` column (no repeats). `pr
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 hra_exemption(600000, hra_received = 300000, rent_paid = 360000, city = "Pune")
 ```
 

@@ -159,8 +159,6 @@ png_logo <- function(file, width, name = TRUE) {
 
 png_logo("man/figures/logo.png", 480)
 png_logo("dev/logo.png", 1036)
-# the app: the sticker on the home page, and the mark for header and tab
-png_logo("inst/app/www/logo.png", 320)
 
 # Favicons: square, with transparent (or white, for phones) padding
 png_logo(master <- tempfile(fileext = ".png"), 1036, name = FALSE)
@@ -176,7 +174,6 @@ save <- function(image, file) {
 }
 
 save(square(96), "favicon-96x96.png")
-magick::image_write(square(96), "inst/app/www/mark.png")
 save(square(180, "white", 0.9), "apple-touch-icon.png")
 # "maskable" icons are cropped to a circle, so keep a wide margin
 save(square(192, "white", 0.78), "web-app-manifest-192x192.png")

@@ -53,7 +53,7 @@ each month on the balance. The EMI is not rounded and the last instalment
 clears the balance, so a lender's figures can differ slightly.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 loan <- loan_schedular(1000000, annual_rate = 9, months = 60,
   start_date = "2026-05-05")
 loan

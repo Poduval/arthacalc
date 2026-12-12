@@ -1,6 +1,6 @@
 ---
 name: sync-function-changes
-description: After adding, changing, renaming, or removing any R function or dataset in EasyCalculator, propagate the change to roxygen/man, NAMESPACE, tests, the pkgdown site (gh-pages), README, NEWS, and the docs/agent files. Use whenever R/ changes.
+description: After adding, changing, renaming, or removing any R function or dataset in arthacalc, propagate the change to roxygen/man, NAMESPACE, tests, the pkgdown site (gh-pages), README, NEWS, and the docs/agent files. Use whenever R/ changes.
 ---
 
 # Sync a function change everywhere
@@ -13,7 +13,7 @@ Only `tax_payable()` (and future calculators) is public. Everything else is inte
 - Internal helper / rule table / S3 method: **no `@export`** (S3 methods keep `@export` only for registration), add `@keywords internal`, **not** in `_pkgdown.yml`.
 
 ## 2. Code and roxygen (`R/`)
-- Update the roxygen block: `@param`, `@return`, `@description`, `@examples`, `@keywords`. Examples must use `library(EasyCalculator)`, not `taxcalculator`.
+- Update the roxygen block: `@param`, `@return`, `@description`, `@examples`, `@keywords`. Examples must use `library(arthacalc)`, not `taxcalculator`.
 - New NSE globals go in `globalVariables`.
 - `air format .`
 
@@ -24,9 +24,6 @@ Only `tax_payable()` (and future calculators) is public. Everything else is inte
 ## 4. Tests (`tests/testthat/`)
 - Add/update/delete tests for the changed behaviour (hand-computed values; see `r-testthat`, `verify-tax-calc`). A renamed/removed function must have its test file renamed/removed.
 - `devtools::test()`.
-
-## 4b. The app
-A calculator added, renamed or removed: update `app_registry()` (see `maintain-app`). A changed argument or output column: search `R/app*.R` for it. Run `Rscript dev/scripts/test_app.R`.
 
 ## 5. pkgdown site (gh-pages)
 - Edit `_pkgdown.yml` `reference:` — add public topics; remove renamed/removed/internal ones.

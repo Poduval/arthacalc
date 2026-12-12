@@ -55,3 +55,13 @@ rule_version <- function() {
   )
   as.character(max(do.call(c, lapply(tables, function(t) t$recorded_on))))
 }
+
+#' Default for a missing value
+#'
+#' @description base R has this only from 4.4
+#' @param x,y values
+#' @return `x`, or `y` where `x` is `NULL`
+#' @name null_default
+#' @keywords internal
+#' @noRd
+`%||%` <- function(x, y) if (is.null(x)) y else x

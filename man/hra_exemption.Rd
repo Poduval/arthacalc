@@ -47,7 +47,7 @@ Chennai and, from financial year 2026, also Bengaluru, Hyderabad, Pune and
 Ahmedabad.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 hra_exemption(600000, 300000, 360000, "Pune")
 
 staff <- data.frame(

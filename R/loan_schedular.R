@@ -25,7 +25,7 @@
 #'   [schedule()] gives the month by month table.
 #'
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' loan <- loan_schedular(1000000, annual_rate = 9, months = 60,
 #'   start_date = "2026-05-05")
 #' loan
@@ -290,7 +290,7 @@ amortise <- function(loans, prepayments, prepay_mode, keep = FALSE) {
 #' @param ... passed to methods
 #' @return a data frame
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' head(schedule(loan_schedular(100000, annual_rate = 12, months = 12)))
 #' @export
 #'

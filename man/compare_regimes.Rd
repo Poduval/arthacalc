@@ -35,7 +35,7 @@ and finds the break-even deduction: the total of deductions and exemptions
 than the new regime tax.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 compare_regimes(1500000)
 compare_regimes(data.frame(
   id = 1,

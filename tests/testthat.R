@@ -1,4 +1,4 @@
 library(testthat)
-library(EasyCalculator)
+library(arthacalc)
 
-test_check("EasyCalculator")
+test_check("arthacalc")

@@ -28,6 +28,6 @@ a data frame of class \code{SIP} with the columns \code{id}, \code{monthly}, \co
 What the same amount invested at the start of every month grows to, at a yearly return you assume (a twelfth of it each month). The result is an illustration, not a promise.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 sip_value(10000, rate = 12, years = 10)
 }

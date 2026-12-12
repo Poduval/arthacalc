@@ -42,7 +42,7 @@ a data frame of class \code{GRATUITY} with the columns \code{id}, \code{financia
 Gratuity due for years of service, and the part that is exempt from income tax. Covered by the Payment of Gratuity Act: 15/26 of monthly wages for each year, a part year above six months counting as a year. Not covered: half a month's average wages for each completed year. The exemption is the least of the formula amount, the amount received and the limit; for government employees all of it is exempt. Eligibility (generally five years) is not checked, and exemption used with an earlier employer is not deducted.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 gratuity_payable(50000, years = 7)
 gratuity_payable(50000, years = 7, covered = FALSE, received = 300000)
 }

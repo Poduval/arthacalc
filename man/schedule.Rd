@@ -25,6 +25,6 @@ the month by month, or financial year by year, table behind a
 result
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 head(schedule(loan_schedular(100000, annual_rate = 12, months = 12)))
 }

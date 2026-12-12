@@ -1,4 +1,4 @@
-# Row checks, working, rates and overview figures behind the app. Expected
+# Row checks, working, rates and overview figures for front ends. Expected
 # values are hand-computed. FY 2026-27 unless stated otherwise.
 
 test_that("every bad tax row is listed, and the others still run", {

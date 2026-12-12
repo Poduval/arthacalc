@@ -2,7 +2,7 @@
 
 Make the R package the open-source **calculation core** (submitted to CRAN) and move the Shiny app to its own private, commercial repository. Related plans: [shiny-app.md](shiny-app.md) (the app) and [calculators.md](calculators.md) (the calculator list).
 
-**Status:** draft 2, 12 December 2026. Draft 2 renames the existing repository in place (and rewrites its history to drop the app) instead of retiring it. **Done so far:** the GitHub repository was renamed to `arthacalc` on 12 December 2026 (stage 6 item, done early; see below). Nothing else is done. Every decision marked **OPEN** is the maintainer's to make; do not decide it for them. This is a plan and not legal or financial advice.
+**Status:** draft 2, 12 December 2026. Draft 2 renames the existing repository in place (and rewrites its history to drop the app) instead of retiring it. **Done so far:** the GitHub repository was renamed to `arthacalc` on 12 December 2026 (stage 6 item, done early; see below). **Moved on 12 December 2026:** the app files, with their history, were copied to the private `arthasuite` repository (stage 3), and the app files were removed from the working tree of `arthacalc` (the app removal part of stage 5; `app()` and the app `Suggests` are gone, and `R CMD check` passes). **Not done:** the history of `arthacalc` still contains the app (stage 4), nothing is pushed, the calculator registry and exported contract are not built, and the app does not load until they are. No archive mirror is kept, by the maintainer's decision. Every decision marked **OPEN** is the maintainer's to make; do not decide it for them. This is a plan and not legal or financial advice.
 
 ## 📑 Contents
 
@@ -35,7 +35,7 @@ Make the R package the open-source **calculation core** (submitted to CRAN) and 
 Settled:
 
 - Split into separate repositories; the core stays R.
-- **The name is `arthacalc`** for the package, the repositories and the app (section 4). Domain and trademark checks remain in stage 0.
+- **The name is `arthacalc`** for the package and the repositories (section 4). **The commercial app is called ArthaSuite**, and its repositories are named `arthasuite`, `arthasuite-api` and `arthasuite-web`; only the open-source core keeps `arthacalc`. Domain and trademark checks remain in stage 0.
 - **The existing repository is renamed in place** and becomes the public core. Its history is rewritten to remove the app, and the app moves to a new private repository. EasyCalculator is not deleted; it is renamed (section 3).
 - Core goal is CRAN. App is a demo first, commercial later.
 - Core is the only place for calculations, rules, row checks, working, rates used and overview figures. The app only shows them.
@@ -57,12 +57,12 @@ Settled:
 | Repository | Visibility | Contents | Needed |
 |---|---|---|---|
 | Core (`arthacalc`) | **public** | calculators, `schedule()`, rule data (`data-raw/`), registry, tests, vignettes, pkgdown site | now |
-| App (`arthacalc-app`) | **private** | `app()` and all app screens, charts, reports, projects, jobs, guide, user manual, app scripts and skills | now |
-| API (`arthacalc-api`) | private or public | thin `plumber` service over the core | only when a client needs integration |
+| App (`arthasuite`) | **private** | `app()` and all app screens, charts, reports, projects, jobs, guide, user manual, app scripts and skills | now |
+| API (`arthasuite-api`) | private or public | thin `plumber` service over the core | only when a client needs integration |
 
 - **EasyCalculator is renamed in place.** The `EasyCalculator` repository (`github.com/Poduval/EasyCalculator`) is renamed to `arthacalc` and becomes the public core; the package inside is renamed to match. GitHub redirects the old repository URL, `git clone` and issue links, and stars and watchers carry over. The old name no longer exists as a package.
 - **The repository is PUBLIC on GitHub** (checked 12 December 2026), with a pkgdown site at `poduval.github.io/EasyCalculator`. Its history already contains the app source (`R/app*.R`, `inst/app/`, app skills, the user manual, the app plan), so **the app code is already visible to anyone**. A rename alone does not change that. The app must be removed from the **history**, not just from the files (stage 4).
-- **The app moves to a new private repository** (`arthacalc-app`), created from a separate clone with `git filter-repo --path`, which keeps the app files' history (stage 3).
+- **The app moves to a new private repository** (`arthasuite`), created from a separate clone with `git filter-repo --path`, which keeps the app files' history (stage 3).
 - **The core's history is rewritten** with `git filter-repo --invert-paths` to drop the app files from every commit, then force-pushed (stages 4 and 6). This is hard to undo, so it needs the mirror backup first and the maintainer's go-ahead.
 - **What a rewrite cannot fix:** existing clones and forks keep the old history; GitHub may keep old commits reachable by SHA, and pull request refs (`refs/pull/*`) keep their commits, for a while. If that matters, ask GitHub support to purge cached objects (stage 8).
 - **The pkgdown site URL changes** with the repository name. GitHub Pages does not redirect, so the old site address breaks unless a notice is left there.
@@ -76,9 +76,10 @@ Settled:
 |---|---|
 | R package (CRAN) | `arthacalc` |
 | Public core repository | `arthacalc` (the existing repository, renamed in place) |
-| Private app repository | `arthacalc-app` |
-| API repository (later) | `arthacalc-api` |
-| Web frontend repository (later, if built) | `arthacalc-web` |
+| App R package (private, not on CRAN) | `arthasuite` |
+| Private app repository | `arthasuite` |
+| API repository (later) | `arthasuite-api` |
+| Web frontend repository (later, if built) | `arthasuite-web` |
 | pkgdown site | `https://<account>.github.io/arthacalc/` |
 
 **Availability, checked 12 December 2026** (a 404 on the registry page; this is not a legal clearance):
@@ -99,10 +100,44 @@ Settled:
 **Notes**
 
 - Non-Indian readers may say *artha* as "arth-a" (as in "arthritis"). Minor, but worth knowing for a product name.
-- The `calc` suffix is descriptive and fine for a package. The hosted commercial product can be branded separately later; this is not decided now.
+- The `calc` suffix is descriptive and fine for a package. The hosted commercial product is branded separately as ArthaSuite (see "App product name" below).
 - Name it before the split, at version 0.0.1 with few users. A name change after an API exists breaks every client.
 - The rename touches `DESCRIPTION`, `NAMESPACE`, the roxygen docs, the README, `_pkgdown.yml`, tests, the agent guides and every URL that contains `EasyCalculator`. Follow the `sync-function-changes` skill. It happens in stage 5.
 - Alternatives that were considered and not chosen: `indiacalc`, `rupeecalc` (India-specific), `fincalc`, `finkit` (generic, more likely to be taken).
+
+### App product name: ArthaSuite
+
+**Chosen: `ArthaSuite`** (12 December 2026), for the commercial app. The app repository is `arthasuite` (and, later, `arthasuite-api` and `arthasuite-web`); the product is marketed as ArthaSuite, built on the open-source `arthacalc` core. The product name is what clients see (the app title, logo and marketing text); it is cheap to change late because no code depends on it. The app's rule "no branding beyond the package logo" (`maintain-app`) must be updated once a product name exists.
+
+Candidates that were considered, all in the Artha family: **Arthadesk** (a desk for advisors and CAs), **Arthaplan**, **Arthalens**, **Arthasetu**, **Arthamitra**. A separate brand (for example a word like *Nidhi* or *Lakshya*) is the alternative; avoid names that resemble government schemes (*Mudra*, *Bharat*).
+
+**Arthadesk: checked 12 December 2026, not clear. Do not use it as it stands.**
+
+- **An Indian product already uses this name:** `arthadesk.in` serves "Artha-Desk, GST Billing & POS Software for Indian Shops". That is the same market (GST and billing for Indian businesses), so a trademark or confusion problem is likely.
+- GitHub: an account `ArthaDesk` already exists (created April 2026, one public repository), so `github.com/arthadesk` is taken.
+- `arthadesk.com` returns HTTP 410 and has a DNS record (held or parked); `arthadesk.in` is in use as above. `.org`, `.app` and `.io` had no DNS record, which does not prove they are free.
+- CRAN, PyPI and npm: free (a 404 on each registry page).
+- Web search: no other product by this name. Similar names exist in Indian finance software (Arthastra, Arth, Artha Fintech, ArthaYantra), which shows the *Artha-* space is crowded and makes the trademark search more important.
+
+**Artha360, ArthaOne and ArthaSuite: checked 12 December 2026**
+
+| Name | GitHub, CRAN, PyPI, npm | Domains | Web search | Verdict |
+|---|---|---|---|---|
+| **Artha360** | All free | `artha360.com` is a **live product**: "Artha", eCommerce advertising automation (it names itself `www.artha360.com`). `artha360.in` is parked. `.org`, `.app`, `.io` have no DNS record | That product only | **Do not use.** The name is in use for software |
+| **ArthaOne** | All free | `arthaone.com` redirects to a domain-sale lander (parked, for sale). `arthaone.app` is held ("Coming Soon"). `arthaone.in` resolves. `.org` and `.io` have no DNS record | No product by this name | **Possible, with a domain cost.** The `.com` may be bought; the `.app` and `.in` are held by others |
+| **ArthaSuite** | All free | `arthasuite.com` is held (a stopped Scalingo app). `.in`, `.org`, `.app`, `.io` have no DNS record | No product by this name | **Cleanest of the three** on availability |
+
+- "Suite", "One" and "360" are descriptive suffixes. Trademark offices give descriptive words little protection, so these names are weaker marks than a distinctive word, even when nothing conflicts today. Ask the trademark searcher about this.
+- The *Artha-* space in Indian finance software is crowded: ArthYaan (cloud wealth platform aimed at family offices, chartered accountants and financial advisors, which is the same customer group), Arthastra, Arth, Artha Fintech, ArthaYantra. Names close to these invite confusion, whatever the registries say.
+- Web search shows only what is indexed. It does not replace the IP India trademark register.
+
+**Still to do**
+
+- [ ] Check `arthasuite.com` (held; find out whether it is for sale) and register the domain you will use, for example `arthasuite.in`, `.app` or `.io`, which had no DNS record on 12 December 2026.
+- [ ] Reserve the GitHub account or organisation `arthasuite` (free on 12 December 2026) **before stage 3**. The app repositories go there, and the core stays under `arthacalc`.
+- [ ] Search the IP India trademark register (finance and software classes) for *ArthaSuite* and *Artha*, and ask the searcher about the descriptive word "Suite". Do this before any client sees the name.
+- [ ] Update the `maintain-app` skill and the app plan for the branding rule ("no branding beyond the package logo"), and decide where the name appears (title, logo, Guide). Do this in the app repository, after stage 3.
+- [ ] Keep the name out of the core: the `arthacalc` package, its docs and its site do not mention ArthaSuite, so the open-source core stays neutral.
 
 ## 5. ⚖️ Licence
 
@@ -157,7 +192,7 @@ Shiny stays through the demo and the hosted pilots. Moving to an API plus a JS f
 
 | Trigger | What it means | Step |
 |---|---|---|
-| A client needs the calculations inside their own system | Integration, not a screen | Build `arthacalc-api` (`plumber`) over the core; the app can stay Shiny |
+| A client needs the calculations inside their own system | Integration, not a screen | Build `arthasuite-api` (`plumber`) over the core; the app can stay Shiny |
 | Public self-service sign-up is planned | Many anonymous users, own accounts | Build the public frontend on the API |
 | Mobile use, search visibility (SEO) or embedding in other sites matters | Shiny is weak at all three | Build the public frontend on the API |
 | Concurrent users make hosting cost or response time a real problem | More than a few dozen sessions at once on the pilot server | First try ShinyProxy, Posit Connect or containers; if cost is still too high, the public frontend |
@@ -198,12 +233,12 @@ Do these in order. Stop after any step if the trigger is already answered (for e
 
 1. **Record the decision.** Write the trigger and the date in this file. Pick the target: API only, API plus public frontend, or webR.
 2. **Freeze the Shiny app.** Tag it in the app repository. It keeps serving the pilots while the new parts are built; no new features go into it.
-3. **Build the API** (`arthacalc-api`, `plumber`, a container):
+3. **Build the API** (`arthasuite-api`, `plumber`, a container):
    - JSON in, JSON out, versioned (`/v1/`).
    - Endpoints generated from the registry: list calculators and their inputs, calculate (single and batch), check rows, working and rates used, rates and supported years.
    - API key authentication and rate limits; an OpenAPI description.
    - The shared fixtures run against the running API as contract tests.
-4. **Choose the frontend** (new repository `arthacalc-web`, private). Decide the stack then; Next.js and SvelteKit are the candidates. Generate forms from the registry; reuse the markdown content and the chart styling choices.
+4. **Choose the frontend** (new repository `arthasuite-web`, private). Decide the stack then; Next.js and SvelteKit are the candidates. Generate forms from the registry; reuse the markdown content and the chart styling choices.
 5. **Port screens in order of value.** Start with one calculator end to end (for example SIP), prove the loop, then the income tax wizard, GST, bulk, overview. Each ported screen is checked on the fixtures.
 6. **Replace the server parts:** accounts and sign-in, a database for portfolios and projects, a job queue for bulk runs (replacing `callr`), report generation (PDF or HTML), billing if the model needs it.
 7. **Run both side by side.** Compare the two frontends on the fixtures and on `make_sample_data.R` bulk runs. Move pilot clients one at a time.
@@ -260,7 +295,7 @@ Ask for one stage at a time. Each stage ends with its checks passing and a commi
 
 - [ ] Work in a **fresh clone** of the mirror, never in the working folder.
 - [ ] Extract the app paths with `git filter-repo --path ...` so their history is kept.
-- [ ] Create `arthacalc-app` as a **private** repository and push the extract there.
+- [ ] Create `arthasuite` as a **private** repository and push the extract there.
 - [ ] Set it up as an R package that imports the core, with the core pinned (`Remotes:` with a tag, or `renv`). It cannot be fully tested until stage 5 gives the core its new name; use the pre-split core from the mirror meanwhile.
 - [ ] Add the app's own `CLAUDE.md` and `AGENTS.md`.
 
@@ -316,7 +351,7 @@ Ask before each step; the force-push and the rename are hard to undo.
 
 ### Stage 9: optional
 
-- [ ] `arthacalc-api` with `plumber`, when a client needs integration.
+- [ ] `arthasuite-api` with `plumber`, when a client needs integration.
 - [ ] webR or shinylive experiment.
 - [ ] A public JS frontend on the API.
 - [ ] More calculators in the core, following the `add-calculator` skill.

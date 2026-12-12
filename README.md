@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="man/figures/logo.png" alt="EasyCalculator hex sticker: a calculator with a rupee sign" height="200" />
+<img src="man/figures/logo.png" alt="arthacalc hex sticker: a calculator with a rupee sign" height="200" />
 
-# EasyCalculator
+# arthacalc
 
 ### 🇮🇳 Simple, transparent financial calculators for India — built in R
 
 Money maths made easy. Work out **income tax**, **HRA**, **GST**, **loans** and **investments**. One line of R works for one person or for hundreds.
 
 <p>
-  <a href="https://poduval.github.io/EasyCalculator/"><img src="https://img.shields.io/badge/docs-pkgdown-blue?logo=readthedocs&logoColor=white" alt="Documentation site" /></a>
-  <a href="https://github.com/Poduval/EasyCalculator/actions/workflows/check-standard.yaml"><img src="https://github.com/Poduval/EasyCalculator/actions/workflows/check-standard.yaml/badge.svg" alt="R-CMD-check" /></a>
+  <a href="https://poduval.github.io/arthacalc/"><img src="https://img.shields.io/badge/docs-pkgdown-blue?logo=readthedocs&logoColor=white" alt="Documentation site" /></a>
+  <a href="https://github.com/Poduval/arthacalc/actions/workflows/check-standard.yaml"><img src="https://github.com/Poduval/arthacalc/actions/workflows/check-standard.yaml/badge.svg" alt="R-CMD-check" /></a>
   <img src="https://img.shields.io/badge/version-0.0.1-blue?logo=semanticweb&logoColor=white" alt="Version 0.0.1" />
   <img src="https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276DC3?logo=r&logoColor=white" alt="R &gt;= 4.1.0" />
   <img src="https://img.shields.io/badge/license-GPL%20%28%E2%89%A5%202%29-green?logo=gnu&logoColor=white" alt="License GPL (&gt;= 2)" />
@@ -21,13 +21,12 @@ Money maths made easy. Work out **income tax**, **HRA**, **GST**, **loans** and 
 </div>
 
 > [!WARNING]
-> **🚧 Work in progress.** EasyCalculator is still being reviewed and improved. Some results may not match the official rules yet. Sorry for any trouble 🙏 If you spot a problem, please [open an issue](https://github.com/Poduval/EasyCalculator/issues).
+> **🚧 Work in progress.** arthacalc is still being reviewed and improved. Some results may not match the official rules yet. Sorry for any trouble 🙏 If you spot a problem, please [open an issue](https://github.com/Poduval/arthacalc/issues).
 
 ## 📑 Table of contents
 
-- [✨ Why EasyCalculator?](#-why-easycalculator)
+- [✨ Why arthacalc?](#-why-arthacalc)
 - [🧰 Calculators](#-calculators)
-- [💻 App](#-app)
 - [📦 Installation](#-installation)
 - [🚀 Quick start](#-quick-start)
 - [📊 Summary and charts](#-summary-and-charts)
@@ -53,7 +52,7 @@ Money maths made easy. Work out **income tax**, **HRA**, **GST**, **loans** and 
 
 ---
 
-## ✨ Why EasyCalculator?
+## ✨ Why arthacalc?
 
 | | Feature | What it means for you |
 |---|---|---|
@@ -82,28 +81,19 @@ Money maths made easy. Work out **income tax**, **HRA**, **GST**, **loans** and 
 | 📈 Monthly investment | `sip_value()` | ✅ Available |
 | 📊 Growth rate | `cagr()` | ✅ Available |
 
-Each calculator is explained on the [reference page](https://poduval.github.io/EasyCalculator/reference/index.html) of the package website.
+Each calculator is explained on the [reference page](https://poduval.github.io/arthacalc/reference/index.html) of the package website.
 
 ---
-
-## 💻 App
-
-A web page on your own computer, still being built. Income tax and GST have step-by-step screens with explanations, working, charts and "what if" controls, and a Bulk tab that checks and works out a whole file of people or invoices and lists every row it could not use, then shows an overview with filters, charts and an HTML report. The app opens on the Portfolios page. A portfolio keeps a person's history by year, calculations and settings, is saved to a folder you choose (and can be copied, shared by sending the folder, or deleted), and has a planning dashboard that shows tax by year, the same pay under other years' rules, a target income and a plan ahead, with an HTML report. A demo portfolio shows how it looks. Runs can be kept as jobs and run in the background. The other calculators have a short form. There are pages for the rates used and a guide. Nothing leaves your computer.
-
-```r
-install.packages(c("shiny", "bslib", "echarts4r", "htmlwidgets"))
-EasyCalculator::app()
-```
 
 ## 📦 Installation
 
 ```r
 # install.packages("devtools")
-devtools::install_github("Poduval/EasyCalculator")
+devtools::install_github("Poduval/arthacalc")
 ```
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 ```
 
 > 💡 Requires **R ≥ 4.1.0** and the [`plyr`](https://CRAN.R-project.org/package=plyr) package.
@@ -316,7 +306,7 @@ compare_regimes(data.frame(
 ))
 ```
 
-`basic_da` is basic salary plus dearness allowance. `employer_type = "government"` raises the old regime employer NPS cap. See the [HRA note](https://github.com/Poduval/EasyCalculator/blob/main/dev/docs/hra.md).
+`basic_da` is basic salary plus dearness allowance. `employer_type = "government"` raises the old regime employer NPS cap. See the [HRA note](https://github.com/Poduval/arthacalc/blob/main/dev/docs/hra.md).
 
 ---
 
@@ -339,7 +329,7 @@ cagr(100000, end_value = 200000, years = 5)
 tax_payable(1000000, tax_regime = "old", age = 65)
 ```
 
-The rules and what is left out are in the [concept notes](https://github.com/Poduval/EasyCalculator/blob/main/dev/docs/README.md).
+The rules and what is left out are in the [concept notes](https://github.com/Poduval/arthacalc/blob/main/dev/docs/README.md).
 
 ---
 
@@ -427,7 +417,7 @@ You give the rate. The package only checks it against the rates in force on `inv
 | 28% | 1 July 2017 to 31 January 2026 | Only tobacco and pan masala after 21 September 2025 |
 | 40% | from 22 September 2025 | De-merit rate |
 
-The legal rate depends on the HSN (goods) or SAC (services) code of the item. The [GST concept note](https://github.com/Poduval/EasyCalculator/blob/main/dev/docs/gst.md) has examples and sources.
+The legal rate depends on the HSN (goods) or SAC (services) code of the item. The [GST concept note](https://github.com/Poduval/arthacalc/blob/main/dev/docs/gst.md) has examples and sources.
 
 ---
 
@@ -435,13 +425,13 @@ The legal rate depends on the HSN (goods) or SAC (services) code of the item. Th
 
 ```mermaid
 timeline
-    title EasyCalculator journey
+    title arthacalc journey
     section Done
         v0.0.1 : 🧮 Income tax calculator : 🧾 GST calculator : 📊 Summary and charts
     section Planned
         Calculators : 🧮 Advance tax : 📉 Capital gains
         Insights : 📘 Guides and cheat sheet
-        Apps : 💻 Shiny web app : 🔗 Links to official rules
+        Apps : 🔗 Links to official rules
 ```
 
 - [x] 🧮 Income tax calculator, `tax_payable()`
@@ -452,9 +442,8 @@ timeline
 - [ ] 🧮 Advance tax and 📉 capital gains
 - [x] 📊 `summary()` and `plot()` methods
 - [ ] 📘 Vignettes (guides with examples) and a cheat sheet
-- [ ] 💻 Shiny web app inside the package
 
-More calculators are being considered, such as advance tax, capital gains and retirement. See the [full calculator to-do list](https://github.com/Poduval/EasyCalculator/blob/main/dev/todos/calculators.md).
+More calculators are being considered, such as advance tax, capital gains and retirement. See the [full calculator to-do list](https://github.com/Poduval/arthacalc/blob/main/dev/todos/calculators.md).
 
 ---
 
@@ -471,10 +460,10 @@ More calculators are being considered, such as advance tax, capital gains and re
 
 | I want to… | Read this |
 |---|---|
-| 🧾 Understand the tax rules used here | [Income tax notes](https://github.com/Poduval/EasyCalculator/blob/main/dev/docs/income-tax.md) |
-| 🧾 Understand the GST rules used here | [GST concept note](https://github.com/Poduval/EasyCalculator/blob/main/dev/docs/gst.md) |
-| 💡 Read the idea behind each calculator | [Concept notes](https://github.com/Poduval/EasyCalculator/blob/main/dev/docs/README.md) |
-| 🆕 See what changed | [Change log](https://github.com/Poduval/EasyCalculator/blob/main/NEWS.md) |
+| 🧾 Understand the tax rules used here | [Income tax notes](https://github.com/Poduval/arthacalc/blob/main/dev/docs/income-tax.md) |
+| 🧾 Understand the GST rules used here | [GST concept note](https://github.com/Poduval/arthacalc/blob/main/dev/docs/gst.md) |
+| 💡 Read the idea behind each calculator | [Concept notes](https://github.com/Poduval/arthacalc/blob/main/dev/docs/README.md) |
+| 🆕 See what changed | [Change log](https://github.com/Poduval/arthacalc/blob/main/NEWS.md) |
 
 ---
 

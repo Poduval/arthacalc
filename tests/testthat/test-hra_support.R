@@ -1,4 +1,4 @@
-# Row checks, rates and overview figures behind the app, hand-computed.
+# Row checks, rates and overview figures for front ends, hand-computed.
 
 staff <- data.frame(
   id = 1:2,

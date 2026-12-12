@@ -123,7 +123,7 @@ Give a vector of amounts, or a data frame with an `id` column (no repeats). `pri
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 gst_calculator(10000, rate = 18)
 gst_calculator(11800, rate = 18, inclusive = TRUE, supply_type = "inter")
 ```

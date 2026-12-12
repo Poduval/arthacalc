@@ -109,7 +109,7 @@ Give a vector of loan amounts, or a data frame with an `id` column (no repeats).
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 loan <- loan_schedular(1000000, annual_rate = 9, months = 60, start_date = "2026-05-05")
 head(schedule(loan))         # month by month
 schedule(loan, by = "year")  # by financial year, for 24(b)

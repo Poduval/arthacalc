@@ -1,6 +1,6 @@
 ---
 name: build-and-check
-description: Regenerate docs and run R CMD check, build, or install for EasyCalculator. Use after any change to R/ code or roxygen comments.
+description: Regenerate docs and run R CMD check, build, or install for arthacalc. Use after any change to R/ code or roxygen comments.
 ---
 
 # Build and check

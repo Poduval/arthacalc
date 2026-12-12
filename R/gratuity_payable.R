@@ -14,7 +14,7 @@ globalVariables("gratuity_limits")
 #' @param financial_year year the financial year starts in, 2023 to 2026, of length 1 or `length(x)`
 #' @return a data frame of class `GRATUITY` with the columns `id`, `financial_year`, `monthly_wages`, `years`, `counted_years`, `covered`, `government`, `payable`, `received`, `exempt` and `taxable`
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' gratuity_payable(50000, years = 7)
 #' gratuity_payable(50000, years = 7, covered = FALSE, received = 300000)
 #' @export

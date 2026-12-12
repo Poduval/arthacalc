@@ -29,7 +29,7 @@
 #'   `sgst`, `igst`, `gst_value` and `total`
 #'
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' gst_calculator(10000, rate = 18)
 #' gst_calculator(11800, rate = 18, inclusive = TRUE, supply_type = "inter")
 #'

@@ -39,7 +39,7 @@ a data frame of class \code{LATEFILE} with the columns \code{id}, \code{total_in
 The late filing fee (section 234F) and interest on unpaid tax (section 234A): simple interest for each month or part of a month after the due date. There is no fee up to an income of Rs 2,50,000, and a lower fee up to Rs 5,00,000; above Rs 2,50,000 the return is assumed to have been required. A return filed after 31 December of the year it is due is an error, as it can no longer be filed this way.
 }
 \examples{
-library(EasyCalculator)
+library(arthacalc)
 late_filing_cost(1200000, tax_unpaid = 20000, filing_date = "2026-09-15",
   financial_year = 2025)
 }

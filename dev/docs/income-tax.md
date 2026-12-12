@@ -270,7 +270,7 @@ Give a vector of incomes, or a data frame with an `id` column (no repeats). `pri
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 tax_payable(1500000)
 tax_payable(1000000, tax_regime = "old", age = 65)
 ```

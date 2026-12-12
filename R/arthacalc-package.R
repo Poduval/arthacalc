@@ -1,4 +1,4 @@
-#' EasyCalculator: simple financial calculators for India
+#' arthacalc: simple financial calculators for India
 #'
 #' A growing collection of easy to use financial calculators for India. Each
 #' calculator takes either a plain value or a data frame (for many people at

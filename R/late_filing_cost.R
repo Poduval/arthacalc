@@ -13,7 +13,7 @@ globalVariables("late_filing_limits")
 #' @param financial_year year the financial year starts in, needed only without `due_date`, of length 1 or `length(x)`
 #' @return a data frame of class `LATEFILE` with the columns `id`, `total_income`, `tax_unpaid`, `due_date`, `filing_date`, `months_late`, `late_fee`, `interest` and `total_cost`
 #' @examples
-#' library(EasyCalculator)
+#' library(arthacalc)
 #' late_filing_cost(1200000, tax_unpaid = 20000, filing_date = "2026-09-15",
 #'   financial_year = 2025)
 #' @export

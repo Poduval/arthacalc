@@ -1,4 +1,4 @@
-# EasyCalculator 0.0.1
+# arthacalc 0.0.1
 
 🎉 This is the first release.
 
@@ -6,7 +6,7 @@
 
 ## ✨ New features
 
-* 💻 New `app()`: the start of a local web app for the calculators, with search and light and dark. Income tax and GST have step-by-step screens with explanations, working, charts and "what if", and a Bulk tab for a whole CSV file (a template, column matching, a list of every bad row, and the results to download); a bulk run gets an Overview (filters, figures, charts, things worth a look, an HTML report), and can be kept as a job or run in the background. The app opens on a Portfolios page. A portfolio holds a person's history by year, calculations and settings, can be saved to a folder, opened again, copied and deleted (after typing its name), and has a planning dashboard (tax by year, the same pay in other years, at other incomes and under the other regime, a target income, relief points and a plan ahead) with an HTML report; a demo portfolio shows the layout. Every other calculator has a short form (the loan one with a chart). There are also Rates and Guide pages. The app needs callr and pkgload only for background runs. Each calculator has its own address (such as `#sip`), so the browser Back button and bookmarks work. The cards, the header and the home page show the package logo. It needs shiny, bslib, echarts4r and htmlwidgets.
+* 📦 This package no longer includes an app. `app()` and the packages it needed (shiny, bslib, echarts4r, htmlwidgets, callr) are gone, so arthacalc now holds the calculators only.
 * 🎨 New hex sticker and website icons: a calculator with a rupee sign.
 * 🧾 New `gst_calculator()`: adds GST to a price or extracts it from an inclusive price, split into CGST and SGST or charged as IGST, with optional rupee rounding.
 * ⚖️ New `compare_regimes()`: tax under both regimes, the cheaper one, and the break-even deduction.
@@ -29,7 +29,7 @@ These can change your results or break old code.
 * The default `financial_year` is now `2026`.
 * In table input, a `financial_year` or `tax_regime` with no tax rules (including `NA` or `"Old"`) is now an error. It used to be replaced with `2026` or `"new"`.
 * The first argument of `tax_payable()` for numbers is now `x`, not `annual_income`. Arguments it does not use now give a warning.
-* Only the calculator functions are public now. The rule tables are internal and renamed: `data.taxslabs` is now `tax_slabs`; `data.taxrebate`, `data.taxrebate_under87A` and `data.rebate_on_investments` are combined in `tax_limits`; `data.surcharge` is now `tax_surcharges`; `data.gstrates` is now `gst_rates`. Their columns changed too. Use `EasyCalculator:::tax_slabs` if you need one.
+* Only the calculator functions are public now. The rule tables are internal and renamed: `data.taxslabs` is now `tax_slabs`; `data.taxrebate`, `data.taxrebate_under87A` and `data.rebate_on_investments` are combined in `tax_limits`; `data.surcharge` is now `tax_surcharges`; `data.gstrates` is now `gst_rates`. Their columns changed too. Use `arthacalc:::tax_slabs` if you need one.
 
 ## 🐛 Fixes
 
@@ -55,7 +55,7 @@ These can change your results or break old code.
 * 🗂️ Standard R package layout: maintainer material is in `dev/` (left out of the build) and the change log is `NEWS.md`.
 * 🧪 Tests added with testthat (`tests/testthat/`).
 * 📚 Added concept notes in `dev/docs/`, including the tax rules and sources in `income-tax.md`.
-* 📖 The documents now present EasyCalculator as a set of calculators, with tables of contents, diagrams and simpler language.
+* 📖 The documents now present arthacalc as a set of calculators, with tables of contents, diagrams and simpler language.
 * 🌐 The website now draws the diagrams, hides internal help pages, and no longer keeps old or agent-only files.
 
 ## 📌 Backlog
@@ -64,5 +64,4 @@ These can change your results or break old code.
 * 📄 A cheat sheet
 * 📘 A vignette (guide) with examples
 * 💡 A vignette that explains the ideas used in the package
-* 💻 A Shiny web app inside the package, for one person at a time
 * 🔗 Links to the reference documents

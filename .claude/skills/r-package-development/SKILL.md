@@ -8,7 +8,7 @@ metadata:
 
 # R package development
 
-> Vendored from [posit-dev/skills](https://github.com/posit-dev/skills) (MIT, see `../POSIT_SKILLS_LICENSE`). **Local overrides for EasyCalculator:** `CLAUDE.md` wins on conflicts. In particular: use `plyr` (not dplyr); the changelog is `NEWS.md`; the pkgdown site is configured in `_pkgdown.yml` (output `pkgdown-site/`, deployed by `.github/workflows/pkgdown.yaml`) so `pkgdown::check_pkgdown()` applies; `air format` is not set up, so skip it; keep existing code style rather than forcing `|>`; and `man/` + `NAMESPACE` are roxygen-generated, never hand-edited.
+> Vendored from [posit-dev/skills](https://github.com/posit-dev/skills) (MIT, see `../POSIT_SKILLS_LICENSE`). **Local overrides for arthacalc:** `CLAUDE.md` wins on conflicts. In particular: use `plyr` (not dplyr); the changelog is `NEWS.md`; the pkgdown site is configured in `_pkgdown.yml` (output `pkgdown-site/`, deployed by `.github/workflows/pkgdown.yaml`) so `pkgdown::check_pkgdown()` applies; `air format` is not set up, so skip it; keep existing code style rather than forcing `|>`; and `man/` + `NAMESPACE` are roxygen-generated, never hand-edited.
 
 ## Key commands
 

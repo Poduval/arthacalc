@@ -40,7 +40,7 @@ Give a vector of incomes, or a data frame with an `id` column (no repeats). `pri
 ### ▶️ Example
 
 ```r
-library(EasyCalculator)
+library(arthacalc)
 compare_regimes(1500000, financial_year = 2025)
 compare_regimes(data.frame(id = 1, annual_income = 1500000, declared_80C = 150000))
 ```
