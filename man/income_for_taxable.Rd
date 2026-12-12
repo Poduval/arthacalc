@@ -9,9 +9,7 @@ income_for_taxable(amount, base)
 \arguments{
 \item{amount}{taxable amount in rupees}
 
-\item{base}{one row of input of \code{tax_payable()}}
-
-\item{...}{arguments of \code{tax_payable()} for one row, other than the income}
+\item{base}{one row of input of \code{tax_payable()}, other than its income}
 }
 \value{
 the smallest whole rupee of income whose taxable amount is at least
