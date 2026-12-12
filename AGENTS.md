@@ -15,7 +15,7 @@ devtools::test()              # run tests/testthat
 devtools::check(manual = FALSE)
 # all of the above and pkgdown, from a terminal: sh dev/scripts/check_all.sh
 devtools::install()
-# the app: Rscript dev/scripts/run_app.R, test_app.R, smoke_app.R, check_registry.R
+# the app: Rscript dev/scripts/run_app.R, test_app.R, smoke_app.R, check_registry.R, make_sample_data.R
 ```
 CI (`.github/workflows`): R-CMD-check, test-coverage, pkgdown on push/PR to main/master.
 

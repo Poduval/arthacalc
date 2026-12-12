@@ -25,9 +25,9 @@ Tax logic, including `tax_rules()` and `supported_years()`, is in `R/tax_calcula
 
 **App** (`R/app*.R`, `inst/app/`; plan `dev/todos/shiny-app.md`, skills `maintain-app` and `test-app`)
 - `app()` is the one export that is not a calculator (with `schedule()`). shiny, bslib, echarts4r and htmlwidgets are in `Suggests`. No logic, nothing from outside, no branding beyond the package logo. A calculator is opened by the address (`#sip`).
-- Income tax and GST have wizards: `R/app_mod_wizard.R`, `R/app_screen_<topic>.R`, `R/app_charts.R`, and step text in `inst/app/content/` (every input needs a `### <label>` there).
+- Income tax and GST have wizards: `R/app_mod_wizard.R`, `R/app_screen_<topic>.R`, `R/app_charts.R`, and step text in `inst/app/content/` (every input needs a `### <label>` there). Each also has a Bulk tab (`R/app_mod_bulk.R`, `<topic>_template()` and `<topic>_bulk()`); a table of any size goes through `R/app_mod_pager.R`. A bulk run has an Overview (`R/app_mod_overview.R`, `<topic>_overview()`, a report in `R/app_report.R`), and can be kept as a job: jobs, projects on disk (`R/app_projects.R`, the plain functions) and background runs with `callr` (`R/app_mod_jobs.R`). Other calculators have a form (`app_forms()` in `R/app_form.R`). `R/app_mod_rates.R` is the Rates page and `inst/app/content/app/guide.md` the Guide.
 - `app_registry()` needs an entry for every calculator.
-- Scripts: `dev/scripts/check_app_deps.R`, `run_app.R`, `test_app.R`, `smoke_app.R`, `check_registry.R`.
+- Scripts: `dev/scripts/check_app_deps.R`, `run_app.R`, `test_app.R`, `smoke_app.R`, `check_registry.R`, `make_sample_data.R`, `check_contrast.R`.
 
 **Class methods** (every calculator)
 - Each calculator is one script, `R/<name>.R`, holding its generic, `.default`, `.data.frame`, helpers and class methods: `print.<CLASS>`, `summary.<CLASS>` (totals, class `summary.<CLASS>`), `print.summary.<CLASS>` and `plot.<CLASS>` (base graphics). A new calculator needs all of them; don't share methods between calculators.

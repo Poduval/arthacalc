@@ -88,7 +88,7 @@ Each calculator is explained on the [reference page](https://poduval.github.io/E
 
 ## 💻 App
 
-A web page on your own computer, still being built. Income tax and GST have step-by-step screens with explanations, working, charts and "what if" controls; for the other calculators the screens are to come. Nothing leaves your computer.
+A web page on your own computer, still being built. Income tax and GST have step-by-step screens with explanations, working, charts and "what if" controls, and a Bulk tab that checks and works out a whole file of people or invoices and lists every row it could not use, then shows an overview with filters, charts and an HTML report. Runs can be kept as jobs, run in the background and saved as projects. The other calculators have a short form. There are pages for the rates used and a guide. Nothing leaves your computer.
 
 ```r
 install.packages(c("shiny", "bslib", "echarts4r", "htmlwidgets"))

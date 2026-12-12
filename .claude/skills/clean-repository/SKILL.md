@@ -12,6 +12,7 @@ Look first, delete second, then prove nothing broke. Run from the repo root.
 git status --porcelain --ignored        # untracked (??) and ignored (!!)
 git clean -ndX; git clean -nd           # dry runs only; never use -f here
 find . -path ./.git -prune -o -empty -print
+ls "$(dirname "$(Rscript -e 'cat(tempdir())')")"/easycalculator-samples 2>/dev/null   # sample files
 find . -path ./.git -prune -o \( -name .DS_Store -o -name Rplots.pdf -o -name 'Rplot*.png' \
   -o -name '*.Rout' -o -name '*.Rout.fail' -o -name '*.tar.gz' -o -name '*.Rcheck' \
   -o -name '*~' -o -name '*.bak' -o -name '*.orig' -o -name '*.rej' -o -name '*.swp' \
@@ -24,6 +25,7 @@ git stash list; git worktree list; git branch -vv
 | Group | Examples | Action |
 |---|---|---|
 | Rebuilt by a command | `Rplots.pdf`, `pkgdown-site/`, `*.Rcheck/`, `*.tar.gz` (also in `dev/release/`), `*_cache/`, `*.Rout` | Delete |
+| Left by the app and its scripts | `easycalculator-samples/` (from `make_sample_data.R`, in the system temporary folder, outside the repository), screenshots or profiles of a browser test, a `Rscript dev/scripts/run_app.R` still running, project folders or HTML reports saved while trying the app (the app writes them where the user says, by default `~/EasyCalculator-projects`) | Delete what you made; stop only a process you started. The app itself saves nothing in the repository |
 | System and editor junk | `.DS_Store`, `*~`, `*.swp`, `*.bak`, `*.orig`, `*.rej`, `~$*` | Delete |
 | Empty files and folders | anything from `find -empty` outside `.git` | Delete, unless a tool needs it (`.nojekyll`, `.gitkeep`) |
 | May hold the user's work or secrets | `.RData`, `.Rhistory`, `.Renviron`, `.Rproj.user/`, `.claude/settings.local.json` | Ask. Never delete `.Renviron` |

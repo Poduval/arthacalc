@@ -118,6 +118,7 @@ The app only shows what the function returns (see `maintain-app`).
 - For a screen of its own: the steps and inputs (`<topic>_wizard()`), the screen, result page and what-if in `R/app_screen_<topic>.R`, its charts in `R/app_charts.R`, and the calculator's branches in `R/app_mod_wizard.R`.
 - Step text in `inst/app/content/<id>/`: one `<step>.md` per step with a `### <input label>` for every input, plus `result.md` and `limits.md`, each stating its source.
 - App tests in `tests/testthat/test-app-wizard.R`: the screen's figures equal the function's, and a `shiny::testServer()` run.
+- For a bulk screen: `<topic>_template()` in the calculator's file, `<topic>_bulk()` in its screen file, `bulk.md`, and a case in `make_sample_data.R`; see `maintain-app`.
 - Run `Rscript dev/scripts/check_registry.R` and `Rscript dev/scripts/test_app.R`.
 
 ## 10. Documentation
