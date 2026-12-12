@@ -2,7 +2,7 @@
 
 Make the R package the open-source **calculation core** (submitted to CRAN) and move the Shiny app to its own private, commercial repository. Related plans: [shiny-app.md](shiny-app.md) (the app) and [calculators.md](calculators.md) (the calculator list).
 
-**Status:** draft 2, 12 December 2026. Draft 2 renames the existing repository in place (and rewrites its history to drop the app) instead of retiring it. Nothing is done yet. Every decision marked **OPEN** is the maintainer's to make; do not decide it for them. This is a plan and not legal or financial advice.
+**Status:** draft 2, 12 December 2026. Draft 2 renames the existing repository in place (and rewrites its history to drop the app) instead of retiring it. **Done so far:** the GitHub repository was renamed to `arthacalc` on 12 December 2026 (stage 6 item, done early; see below). Nothing else is done. Every decision marked **OPEN** is the maintainer's to make; do not decide it for them. This is a plan and not legal or financial advice.
 
 ## 📑 Contents
 
@@ -246,7 +246,7 @@ Ask for one stage at a time. Each stage ends with its checks passing and a commi
 - [ ] Commit this plan and any uncommitted work.
 - [ ] Make an offline backup of the whole repository (`git clone --mirror` to a private location **outside** this folder and outside any synced public folder). The history is about to be rewritten, so this mirror is the only copy of the old history once the force-push is done.
 - [ ] Tag the last combined state in the **mirror only** (for example `combined-final`). **Never push this tag**; it would publish the app history.
-- [ ] Check the GitHub repository for open pull requests, forks, releases and tags (`gh pr list`, `gh release list`, `gh api repos/Poduval/EasyCalculator/forks`). These affect stage 4 and stage 8.
+- [x] Check the GitHub repository for open pull requests, forks, releases and tags (`gh pr list`, `gh release list`, `gh api repos/Poduval/arthacalc/forks`). Checked 12 December 2026: **no open pull requests, no releases, no forks**. Tags were not checked; repeat the check just before stage 4. This keeps stage 8 small.
 - [ ] Do **not** rewrite, rename or force-push yet.
 
 ### Stage 2: inventory the coupling
@@ -276,6 +276,7 @@ Ask before running; this is the destructive stage.
 
 ### Stage 5: rename and clean the core
 
+- [ ] Fix the links that still use the old name: `URL:` in `DESCRIPTION`, the docs badge and reference link in `README.md`, `url:` in `_pkgdown.yml`. They point at the old Pages address, which is now a 404 (the repository rename is already done).
 - [ ] In the rewritten clone, rename the package everywhere (section 4): `DESCRIPTION`, `NAMESPACE`, roxygen, README, `_pkgdown.yml`, tests, agent guides, URLs. Follow `sync-function-changes`.
 - [ ] Remove `app()` and what remains of the app: `R/app*.R` and `inst/app/` are already gone from history, so remove the references (`app()` export, `app_registry()` callers, docs, README).
 - [ ] Remove the app `Suggests` (shiny, bslib, echarts4r, htmlwidgets, and `callr` if only the app used it).
@@ -290,10 +291,11 @@ Ask before running; this is the destructive stage.
 Ask before each step; the force-push and the rename are hard to undo.
 
 - [ ] Re-check that no app code, app docs or user manual are in the repository, its history or the tarball.
-- [ ] Rename the GitHub repository (`gh repo rename`) to the new name.
+- [x] Rename the GitHub repository to `arthacalc`. **Done early on 12 December 2026** (by the maintainer, in GitHub). The repository is still public and still holds the app in its history; the rename changed nothing about that. GitHub redirects the old URL; the old pkgdown address (`poduval.github.io/EasyCalculator/`) now returns 404 and the site answers at `poduval.github.io/arthacalc/`.
 - [ ] Force-push the rewritten branches and tags (`--force-with-lease`). Delete any old `combined-final` or release that points at old history.
 - [ ] Rebuild the pkgdown site at the new URL. Leave a notice at the old Pages address if it can be kept, or accept that it breaks.
-- [ ] Update the local `origin` remote and rename the local folder.
+- [x] Update the local `origin` remote (done 12 December 2026: `https://github.com/Poduval/arthacalc.git`).
+- [ ] Rename the local folder.
 - [ ] Run the `r-cran-extrachecks` skill; check URLs, examples, size and the licence files.
 - [ ] Set up a basic CI (R CMD check).
 - [ ] Submit to CRAN. Ask before bumping the version, tagging or publishing (see `CLAUDE.md`).
