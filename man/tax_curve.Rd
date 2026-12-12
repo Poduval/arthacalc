@@ -28,8 +28,9 @@ tax_curve(
 deductions, kept the same at every income}
 }
 \value{
-a data frame of \code{annual_income}, \code{tax_value} and \code{effective_rate},
-from 0 to twice the income given (at least 20 lakh), including that income
+a data frame of \code{annual_income}, \code{tax_value}, \code{effective_rate} and
+\code{marginal_rate} (the tax on each further rupee up to the next point), from 0
+to twice the income given (at least 20 lakh), including that income
 }
 \description{
 Tax over a range of incomes

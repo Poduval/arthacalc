@@ -206,6 +206,18 @@ hra_rules <- function(financial_year) {
   stats::setNames(d$value, d$rule)
 }
 
+#' Cities with their own HRA share
+#' @param financial_year year the financial year starts in
+#' @return the names of the cities that get a larger share of salary, in order
+#' @keywords internal
+#'
+hra_cities <- function(financial_year = 2026) {
+  rules <- names(hra_rules(financial_year))
+  city <- sub("^salary_share_", "", rules[grepl("^salary_share_", rules)])
+  city <- sort(setdiff(city, "other"))
+  paste0(toupper(substring(city, 1, 1)), substring(city, 2))
+}
+
 #' Financial years with HRA rules
 #' @return the years, each given as the year it starts in
 #' @keywords internal

@@ -121,3 +121,33 @@ test_that("print, summary and plot", {
   expect_error(plot(res[0, ]), "Nothing")
   expect_error(plot(res["id"]), "columns")
 })
+
+test_that("hra_cities lists the cities with their own share, by year", {
+  expect_equal(
+    hra_cities(2025),
+    c("Chennai", "Delhi", "Kolkata", "Mumbai")
+  )
+  expect_equal(
+    hra_cities(2026),
+    c(
+      "Ahmedabad",
+      "Bengaluru",
+      "Chennai",
+      "Delhi",
+      "Hyderabad",
+      "Kolkata",
+      "Mumbai",
+      "Pune"
+    )
+  )
+  # each listed city is given 50% by hra_exemption()
+  expect_true(all(
+    hra_exemption(
+      rep(1e6, 8),
+      rep(1e5, 8),
+      rep(2e5, 8),
+      hra_cities(2026)
+    )$salary_share ==
+      0.5
+  ))
+})

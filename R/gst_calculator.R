@@ -335,6 +335,62 @@ check_gst_rows <- function(x) {
   list(good = x[!seq_len(n) %in% errors$row, , drop = FALSE], errors = errors)
 }
 
+#' Columns of a GST file
+#' @description what each column of the input of [gst_calculator()] holds, for
+#'   the template and its guide
+#' @return a data frame of `column`, `required` (`TRUE` or `FALSE`), `meaning`
+#'   and `example` (text; the example values make one valid row)
+#' @keywords internal
+#'
+gst_template <- function() {
+  column <- function(column, required, meaning, example) {
+    data.frame(
+      column = column,
+      required = required,
+      meaning = meaning,
+      example = example
+    )
+  }
+  rbind(
+    column(
+      "id",
+      TRUE,
+      "A name for the row, such as an invoice number.",
+      "INV-001"
+    ),
+    column(
+      "amount",
+      TRUE,
+      "The price in rupees: before GST, or with GST if inclusive is TRUE.",
+      "10000"
+    ),
+    column(
+      "rate",
+      TRUE,
+      "GST rate in percent, such as 18. You choose it from the HSN or SAC code of the item.",
+      "18"
+    ),
+    column(
+      "inclusive",
+      FALSE,
+      "TRUE if the amount already includes GST, FALSE if GST is to be added. The default is FALSE.",
+      "FALSE"
+    ),
+    column(
+      "supply_type",
+      FALSE,
+      "intra for a sale within a state (CGST and SGST), inter for a sale between states (IGST). The default is intra.",
+      "intra"
+    ),
+    column(
+      "invoice_date",
+      FALSE,
+      "The invoice date, written YYYY-MM-DD. A rate not in force on that date gives a warning. The default is today.",
+      "2026-04-01"
+    )
+  )
+}
+
 #' Rows with one kind of error
 #' @param rows row numbers
 #' @param column column at fault

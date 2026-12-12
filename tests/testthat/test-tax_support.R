@@ -204,3 +204,68 @@ test_that("the tax curve keeps the deductions", {
   )
   expect_equal(curve$tax_value[curve$annual_income == 1500000], 210600)
 })
+
+test_that("the tax column guide covers every column tax_payable() reads", {
+  guide <- tax_template()
+  expect_identical(anyDuplicated(guide$column), 0L)
+  expect_identical(guide$column[guide$required], c("id", "annual_income"))
+  # every deduction in the rule tables, and the other inputs
+  sections <- sub(
+    "^deduction_",
+    "declared_",
+    grep(
+      "^deduction_",
+      unique(tax_limits$rule),
+      value = TRUE
+    )
+  )
+  expect_true(all(sections %in% guide$column))
+  expect_true(all(
+    c(
+      "financial_year",
+      "tax_regime",
+      "age",
+      "declared_80CCD2",
+      "basic_da",
+      "employer_type",
+      "exempt_HRA"
+    ) %in%
+      guide$column
+  ))
+  # a column of the guide that tax_payable() did not read would be dropped
+  x <- data.frame(as.list(stats::setNames(guide$example, guide$column)))
+  x[x == ""] <- NA
+  x <- check_tax_rows(x)$good
+  expect_identical(nrow(x), 1L)
+  expect_identical(nrow(tax_payable(x)), 1L)
+})
+
+test_that("tax_income_band names the band of each income, upper limit included", {
+  band <- tax_income_band(c(0, 5e5, 500001, 2e7))
+  expect_equal(
+    as.character(band),
+    c("up to 5 lakh", "up to 5 lakh", "5 to 10 lakh", "above 100 lakh")
+  )
+  expect_equal(levels(band), income_band_labels())
+})
+
+test_that("tax_by totals tax by regime and by surcharge band", {
+  # hand worked, FY 2026: 12 lakh old with no deductions pays 163,800 (cess
+  # included); 60 lakh new pays 1,552,980 (surcharge 10%)
+  result <- tax_payable(data.frame(
+    id = 1:3,
+    annual_income = c(5e5, 12e5, 6e6),
+    tax_regime = c("new", "old", "new")
+  ))
+  by_regime <- tax_by(result)
+  expect_equal(by_regime$regime, c("new", "old"))
+  expect_equal(by_regime$taxpayers, c(2L, 1L))
+  expect_equal(by_regime$annual_income, c(6.5e6, 1.2e6))
+  expect_equal(by_regime$tax_value, c(1552980, 163800))
+  expect_equal(by_regime$effective_rate, c(1552980 / 6.5e6, 163800 / 1.2e6))
+
+  by_band <- tax_by(result, "surcharge_band")
+  expect_equal(by_band$surcharge_band, c(0, 0.1))
+  expect_equal(by_band$taxpayers, c(2L, 1L))
+  expect_equal(by_band$tax_value, c(163800, 1552980))
+})

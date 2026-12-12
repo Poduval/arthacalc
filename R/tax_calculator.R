@@ -945,6 +945,116 @@ check_tax_rows <- function(x) {
   list(good = x[!seq_len(n) %in% errors$row, , drop = FALSE], errors = errors)
 }
 
+#' Columns of a tax file
+#' @description what each column of the input of [tax_payable()] holds, for the
+#'   template and its guide
+#' @return a data frame of `column`, `required` (`TRUE` or `FALSE`), `meaning`
+#'   and `example` (text; the example values make one valid row)
+#' @keywords internal
+#'
+tax_template <- function() {
+  column <- function(column, required, meaning, example) {
+    data.frame(
+      column = column,
+      required = required,
+      meaning = meaning,
+      example = example
+    )
+  }
+  old <- "Old regime only."
+  rbind(
+    column(
+      "id",
+      TRUE,
+      "A name for the row, such as an employee number. Each one must be different.",
+      "A001"
+    ),
+    column(
+      "annual_income",
+      TRUE,
+      "Salary income for the year, in rupees, before any deduction.",
+      "1200000"
+    ),
+    column(
+      "financial_year",
+      FALSE,
+      paste0(
+        "The year the financial year starts in: 2026 means 2026-27. Supported: ",
+        toString(supported_years()),
+        "."
+      ),
+      "2026"
+    ),
+    column("tax_regime", FALSE, "new or old. The default is new.", "new"),
+    column(
+      "age",
+      FALSE,
+      "Age in years. From 60 the senior citizen slabs apply in the old regime, and 80TTB replaces 80TTA.",
+      "30"
+    ),
+    column(
+      "declared_NPS",
+      FALSE,
+      paste("Own NPS contribution, 80CCD(1B), in rupees.", old),
+      "50000"
+    ),
+    column(
+      "declared_80C",
+      FALSE,
+      paste("Savings and investments, 80C, in rupees.", old),
+      "150000"
+    ),
+    column(
+      "declared_80D",
+      FALSE,
+      paste("Health insurance, 80D, in rupees.", old),
+      "25000"
+    ),
+    column(
+      "declared_24B",
+      FALSE,
+      paste("Home loan interest, 24(b), in rupees.", old),
+      "200000"
+    ),
+    column(
+      "declared_80TTA",
+      FALSE,
+      paste("Savings account interest, 80TTA, in rupees. Under 60.", old),
+      "5000"
+    ),
+    column(
+      "declared_80TTB",
+      FALSE,
+      paste("Deposit interest, 80TTB, in rupees. Age 60 and over.", old),
+      ""
+    ),
+    column(
+      "declared_80CCD2",
+      FALSE,
+      "Employer NPS contribution, 80CCD(2), in rupees. Counts in both regimes, up to a share of basic salary; then basic_da and employer_type are needed.",
+      "60000"
+    ),
+    column(
+      "basic_da",
+      FALSE,
+      "Basic salary plus dearness allowance for the year, in rupees. Needed when declared_80CCD2 is given.",
+      "600000"
+    ),
+    column(
+      "employer_type",
+      FALSE,
+      "other or government. Decides the share of basic salary that counts for employer NPS. Needed when declared_80CCD2 is given.",
+      "other"
+    ),
+    column(
+      "exempt_HRA",
+      FALSE,
+      paste("The tax free part of house rent allowance, in rupees.", old),
+      "100000"
+    )
+  )
+}
+
 #' Rows with one kind of error
 #' @param rows row numbers
 #' @param column column at fault
@@ -1240,6 +1350,39 @@ tax_indicators <- function(result) {
   )
 }
 
+#' Names of the income bands
+#' @param breaks band limits in rupees
+#' @return one name for each band, such as `"up to 5 lakh"`
+#' @keywords internal
+#'
+income_band_labels <- function(breaks = c(0, 5e5, 1e6, 2e6, 5e6, 1e7, Inf)) {
+  lakh <- breaks / 1e5
+  last <- length(breaks)
+  c(
+    paste("up to", lakh[2], "lakh"),
+    if (last > 3) paste(lakh[2:(last - 2)], "to", lakh[3:(last - 1)], "lakh"),
+    paste("above", lakh[last - 1], "lakh")
+  )
+}
+
+#' Income band of each income
+#' @param income incomes in rupees
+#' @param breaks band limits in rupees; each band includes its upper limit
+#' @return a factor of the bands of `income_band_labels()`
+#' @keywords internal
+#'
+tax_income_band <- function(
+  income,
+  breaks = c(0, 5e5, 1e6, 2e6, 5e6, 1e7, Inf)
+) {
+  cut(
+    income,
+    breaks,
+    labels = income_band_labels(breaks),
+    include.lowest = TRUE
+  )
+}
+
 #' Tax by income band
 #' @param result a result of `tax_payable()`
 #' @param breaks band limits in rupees; each band includes its upper limit
@@ -1251,20 +1394,9 @@ tax_by_income_band <- function(
   result,
   breaks = c(0, 5e5, 1e6, 2e6, 5e6, 1e7, Inf)
 ) {
-  lakh <- breaks / 1e5
-  last <- length(breaks)
-  labels <- c(
-    paste("up to", lakh[2], "lakh"),
-    if (last > 3) paste(lakh[2:(last - 2)], "to", lakh[3:(last - 1)], "lakh"),
-    paste("above", lakh[last - 1], "lakh")
-  )
+  labels <- income_band_labels(breaks)
   d <- as.data.frame(result)[!is.na(result$tax_value), ]
-  band <- cut(
-    d$annual_income,
-    breaks,
-    labels = labels,
-    include.lowest = TRUE
-  )
+  band <- tax_income_band(d$annual_income, breaks)
   total <- function(x) as.vector(tapply(x, band, sum, default = 0))
   income <- total(d$annual_income)
   tax <- total(d$tax_value)
@@ -1277,6 +1409,37 @@ tax_by_income_band <- function(
   )
 }
 
+#' Tax totals by regime or surcharge band
+#' @param result a result of `tax_payable()`
+#' @param by `"regime"` or `"surcharge_band"` (the surcharge rate of
+#'   `tax_surcharge_band()`)
+#' @return a data frame of the group (named `by`), `taxpayers`, `annual_income`,
+#'   `tax_value` and `effective_rate`, in order of the group; rows with no tax
+#'   figure are left out
+#' @keywords internal
+#'
+tax_by <- function(result, by = c("regime", "surcharge_band")) {
+  by <- match.arg(by)
+  d <- as.data.frame(result)
+  group <- if (by == "regime") d$tax_regime else tax_surcharge_band(result)
+  keep <- !is.na(d$tax_value)
+  group <- group[keep]
+  d <- d[keep, ]
+  levels <- sort(unique(group))
+  income <- vapply(levels, function(g) sum(d$annual_income[group == g]), 0)
+  tax <- vapply(levels, function(g) sum(d$tax_value[group == g]), 0)
+  output <- data.frame(
+    group = levels,
+    taxpayers = vapply(levels, function(g) sum(group == g), 0L),
+    annual_income = income,
+    tax_value = tax,
+    effective_rate = ifelse(income > 0, tax / income, NA_real_)
+  )
+  names(output)[1] <- by
+  rownames(output) <- NULL
+  output
+}
+
 #' Tax over a range of incomes
 #' @param annual_income the income to place on the curve
 #' @param financial_year year the financial year starts in
@@ -1285,8 +1448,9 @@ tax_by_income_band <- function(
 #' @param age age of the taxpayer, or `NULL` for under 60
 #' @param other one row data frame of further `tax_payable()` columns, such as
 #'   deductions, kept the same at every income
-#' @return a data frame of `annual_income`, `tax_value` and `effective_rate`,
-#'   from 0 to twice the income given (at least 20 lakh), including that income
+#' @return a data frame of `annual_income`, `tax_value`, `effective_rate` and
+#'   `marginal_rate` (the tax on each further rupee up to the next point), from 0
+#'   to twice the income given (at least 20 lakh), including that income
 #' @keywords internal
 #'
 tax_curve <- function(
@@ -1315,10 +1479,13 @@ tax_curve <- function(
     x[[column]] <- rep(other[[column]], length(income))
   }
   result <- tax_payable.data.frame(x)
+  # tax gained for each extra rupee to the next point; the last point repeats
+  step <- diff(result$tax_value) / diff(income)
   data.frame(
     annual_income = income,
     tax_value = result$tax_value,
-    effective_rate = tax_effective_rate(result)
+    effective_rate = tax_effective_rate(result),
+    marginal_rate = c(step, step[length(step)])
   )
 }
 
@@ -1482,6 +1649,422 @@ tax_insights <- function(x, margin = 50000) {
     count = count,
     amount = c(sum(saving[cheaper]), sum(room[unused]), NA_real_),
     rows = I(rows)
+  )
+}
+
+
+#' One entry in each of several years
+#' @param x one row of input of `tax_payable()`
+#' @param years financial years, each given as the year it starts in
+#' @return `x` repeated for each year, with `id` the position of the year
+#' @keywords internal
+#'
+tax_entry_years <- function(x, years) {
+  x <- as.data.frame(x)
+  stopifnot("`x` must be one row" = nrow(x) == 1)
+  stop_unsupported(years, "years", supported_years())
+  rows <- x[rep(1, length(years)), , drop = FALSE]
+  rows$financial_year <- years
+  rows$id <- seq_along(years)
+  rownames(rows) <- NULL
+  rows
+}
+
+#' One entry run across years, each with that year's rules
+#' @param x one row of input of `tax_payable()`: `annual_income` and optionally
+#'   `tax_regime`, `age` and the `declared_` columns
+#' @param years financial years, each given as the year it starts in
+#' @return a data frame of `financial_year`, `annual_income`, `taxable_amount`,
+#'   `tax_value`, `effective_rate` and `take_home` (income less tax), one row for
+#'   each year
+#' @keywords internal
+#'
+tax_history <- function(x, years = supported_years()) {
+  result <- tax_payable.data.frame(tax_entry_years(x, years))
+  data.frame(
+    financial_year = result$financial_year,
+    annual_income = result$annual_income,
+    taxable_amount = result$taxable_amount,
+    tax_value = result$tax_value,
+    effective_rate = tax_effective_rate(result),
+    take_home = result$annual_income - result$tax_value
+  )
+}
+
+#' Tax totals by year and source
+#' @param history a data frame of entries with `financial_year`,
+#'   `annual_income`, `tax_value` and, to group by it, `source`
+#' @param by `"financial_year"` or both `"financial_year"` and `"source"`
+#' @return a data frame of the grouping columns, `entries`, `annual_income`,
+#'   `tax_value`, `take_home` and `effective_rate` (tax as a share of income,
+#'   `NA` where there is no income), in order of year and source
+#' @keywords internal
+#'
+tax_history_totals <- function(history, by = c("financial_year", "source")) {
+  by <- match.arg(by, several.ok = TRUE)
+  history <- as.data.frame(history)
+  if (nrow(history) == 0) {
+    return(cbind(
+      history[by][0, , drop = FALSE],
+      data.frame(
+        entries = integer(),
+        annual_income = numeric(),
+        tax_value = numeric(),
+        take_home = numeric(),
+        effective_rate = numeric()
+      )
+    ))
+  }
+  key <- do.call(paste, c(history[by], sep = "\r"))
+  groups <- split(seq_len(nrow(history)), key)
+  rows <- lapply(groups, function(at) {
+    income <- sum(history$annual_income[at])
+    tax <- sum(history$tax_value[at])
+    cbind(
+      history[at[1], by, drop = FALSE],
+      data.frame(
+        entries = length(at),
+        annual_income = income,
+        tax_value = tax,
+        take_home = income - tax,
+        effective_rate = if (income > 0) tax / income else NA_real_
+      )
+    )
+  })
+  output <- do.call(rbind, unname(rows))
+  output <- output[do.call(order, unname(output[by])), , drop = FALSE]
+  rownames(output) <- NULL
+  output
+}
+
+#' The same pay under each year's rules
+#' @description Holds an entry's income and deductions fixed and applies each
+#'   year's rules to them. Given the tax actually paid in each year, it splits
+#'   each year's change from the one before into the part due to the rules (the
+#'   change for the same pay) and the part due to pay.
+#' @param x one row of input of `tax_payable()`
+#' @param years financial years, each given as the year it starts in
+#' @param actual optional data frame of `financial_year` and `tax_value`, the tax
+#'   actually paid
+#' @return a data frame of `financial_year`, `tax_same_pay`, `effective_rate`,
+#'   `tax_new` and `tax_old` (both regimes), `better_regime`,
+#'   `break_even_deduction`, `change_rules` (from the previous year, `NA` for the
+#'   first) and, with `actual`, `tax_actual`, `change_total` and `change_pay`
+#' @keywords internal
+#'
+tax_by_year_sensitivity <- function(
+  x,
+  years = supported_years(),
+  actual = NULL
+) {
+  years <- sort(years)
+  rows <- tax_entry_years(x, years)
+  result <- tax_payable.data.frame(rows)
+  both <- suppressWarnings(compare_regimes.data.frame(
+    rows[names(rows) != "tax_regime"]
+  ))
+  output <- data.frame(
+    financial_year = years,
+    tax_same_pay = result$tax_value,
+    effective_rate = tax_effective_rate(result),
+    tax_new = both$tax_new,
+    tax_old = both$tax_old,
+    better_regime = both$better_regime,
+    break_even_deduction = both$break_even_deduction,
+    change_rules = c(NA_real_, diff(result$tax_value))
+  )
+  if (!is.null(actual)) {
+    paid <- actual$tax_value[match(years, actual$financial_year)]
+    output$tax_actual <- paid
+    output$change_total <- c(NA_real_, diff(paid))
+    output$change_pay <- output$change_total - output$change_rules
+  }
+  output
+}
+
+#' Income that gives a target
+#' @description Inverts `tax_payable()`: the smallest whole rupee of income
+#'   whose take-home, tax or effective tax rate reaches the target.
+#' @param target the target: rupees for `"take_home"` and `"tax"`, a share
+#'   between 0 and 1 for `"tax_rate"`
+#' @param type what the target is
+#' @param financial_year year the financial year starts in
+#' @param tax_regime `"new"` or `"old"`
+#' @param age age, or `NULL` for under 60
+#' @param other one row data frame of further `tax_payable()` columns, such as
+#'   deductions, kept the same at every income
+#' @param current_income income to measure the gap from, or `NULL`
+#' @return a one row data frame of `type`, `target`, `annual_income`,
+#'   `tax_value`, `take_home`, `effective_rate` and `gap` (income needed less
+#'   `current_income`, `NA` without it). The figures are those of
+#'   `tax_payable()` at that income, so take-home can exceed the target by under
+#'   a rupee. An error if no income up to 100 crore reaches it.
+#' @keywords internal
+#'
+income_for_target <- function(
+  target,
+  type = c("take_home", "tax", "tax_rate"),
+  financial_year = 2026,
+  tax_regime = "new",
+  age = NULL,
+  other = NULL,
+  current_income = NULL
+) {
+  type <- match.arg(type)
+  stopifnot(
+    "`target` must be one number of zero or more" = is.numeric(target) &&
+      length(target) == 1 &&
+      !is.na(target) &&
+      target >= 0
+  )
+  if (type == "tax_rate" && target >= 1) {
+    stop("`target` for a tax rate is a share below 1", call. = FALSE)
+  }
+  at <- function(income) {
+    x <- data.frame(
+      id = 1,
+      annual_income = income,
+      financial_year = financial_year,
+      tax_regime = tax_regime
+    )
+    if (!is.null(age)) {
+      x$age <- age
+    }
+    for (column in names(other)) {
+      x[[column]] <- other[[column]]
+    }
+    tax_payable.data.frame(x)
+  }
+  reached <- function(income) {
+    r <- at(income)
+    value <- switch(
+      type,
+      take_home = r$annual_income - r$tax_value,
+      tax = r$tax_value,
+      tax_rate = if (income > 0) r$tax_value / income else 0
+    )
+    value >= target
+  }
+  low <- 0
+  high <- 1e9
+  if (reached(low)) {
+    high <- low
+  } else if (!reached(high)) {
+    stop("No income up to 100 crore reaches this target.", call. = FALSE)
+  }
+  # the smallest whole rupee that reaches it
+  while (high - low > 1) {
+    middle <- floor((low + high) / 2)
+    if (reached(middle)) high <- middle else low <- middle
+  }
+  r <- at(high)
+  data.frame(
+    type = type,
+    target = target,
+    annual_income = high,
+    tax_value = r$tax_value,
+    take_home = high - r$tax_value,
+    effective_rate = tax_effective_rate(r),
+    gap = if (is.null(current_income)) NA_real_ else high - current_income
+  )
+}
+
+#' Income at which a taxable amount is reached
+#' @param amount taxable amount in rupees
+#' @param base one row of input of `tax_payable()`, other than its income
+#' @return the smallest whole rupee of income whose taxable amount is at least
+#'   `amount`
+#' @keywords internal
+#'
+income_for_taxable <- function(amount, base) {
+  taxable <- function(income) {
+    base$annual_income <- income
+    tax_payable.data.frame(base)$taxable_amount
+  }
+  low <- 0
+  high <- 1e10
+  while (high - low > 1) {
+    middle <- floor((low + high) / 2)
+    if (taxable(middle) >= amount) high <- middle else low <- middle
+  }
+  high
+}
+
+#' Incomes where the tax changes character
+#' @description The income at which the 87A rebate ends, at which each surcharge
+#'   band starts, and at which the old and new regimes cost the same, for the
+#'   deductions given.
+#' @param financial_year year the financial year starts in
+#' @param tax_regime `"new"` or `"old"`, for the rebate and surcharge points
+#' @param age age, or `NULL` for under 60
+#' @param other one row data frame of further `tax_payable()` columns, such as
+#'   deductions, kept the same at every income
+#' @param income the income to measure the distance from, or `NULL`
+#' @return a data frame of `point` (a sentence), `kind` (`"rebate"`,
+#'   `"surcharge"` or `"regime"`), `income` and `distance` (the point less
+#'   `income`, `NA` without it), in order of income. A point that does not exist
+#'   for the year and regime is left out.
+#' @keywords internal
+#'
+relief_points <- function(
+  financial_year = 2026,
+  tax_regime = "new",
+  age = NULL,
+  other = NULL,
+  income = NULL
+) {
+  base <- function(regime, annual_income = 0) {
+    x <- data.frame(
+      id = seq_along(annual_income),
+      annual_income = annual_income,
+      financial_year = financial_year,
+      tax_regime = regime
+    )
+    if (!is.null(age)) {
+      x$age <- age
+    }
+    for (column in names(other)) {
+      x[[column]] <- other[[column]]
+    }
+    x
+  }
+  rules <- tax_rules(tax_regime, financial_year, age_from = 0)
+  points <- data.frame(
+    point = character(),
+    kind = character(),
+    income = numeric(),
+    stringsAsFactors = FALSE
+  )
+  add <- function(point, kind, at) {
+    points[nrow(points) + 1, ] <<- list(point, kind, at)
+  }
+
+  # the 87A rebate: full below the limit, fading above it with marginal relief
+  limit <- rules$limits$rebate_87a_income_limit
+  if (!is.null(limit) && !is.na(limit)) {
+    low <- income_for_taxable(limit, base(tax_regime))
+    high <- low * 4 + 1e6
+    ended <- function(i) {
+      tax_payable.data.frame(base(tax_regime, i))$rebate_under_87A == 0
+    }
+    if (ended(high)) {
+      while (high - low > 1) {
+        middle <- floor((low + high) / 2)
+        if (ended(middle)) high <- middle else low <- middle
+      }
+      add("The 87A rebate ends", "rebate", high)
+    }
+  }
+  # each surcharge band starts once the taxable amount is above its limit
+  bands <- rules$surcharges
+  for (i in seq_len(nrow(bands))) {
+    start <- income_for_taxable(bands$income_min[i] + 1, base(tax_regime))
+    add(
+      paste0("Surcharge of ", 100 * bands$rate[i], "% starts"),
+      "surcharge",
+      start
+    )
+  }
+  # where the two regimes cost the same, for these deductions
+  gap <- function(incomes) {
+    x <- base("new", incomes)
+    x$id <- seq_along(incomes)
+    x$tax_regime <- NULL
+    both <- suppressWarnings(compare_regimes.data.frame(x))
+    both$tax_new - both$tax_old
+  }
+  grid <- seq(0, 5e7, by = 50000)
+  sign_now <- sign(gap(grid))
+  crossing <- which(
+    sign_now[-1] != sign_now[-length(sign_now)] &
+      sign_now[-1] != 0 &
+      sign_now[-length(sign_now)] != 0
+  )
+  for (j in crossing) {
+    low <- grid[j]
+    high <- grid[j + 1]
+    before <- sign_now[j]
+    while (high - low > 1) {
+      middle <- floor((low + high) / 2)
+      if (sign(gap(middle)) == before) low <- middle else high <- middle
+    }
+    add("The old and new regimes cost the same", "regime", high)
+  }
+
+  points <- points[order(points$income), , drop = FALSE]
+  points$distance <- if (is.null(income)) {
+    rep(NA_real_, nrow(points))
+  } else {
+    points$income - income
+  }
+  rownames(points) <- NULL
+  points
+}
+
+#' Tax for the years ahead
+#' @description Grows the income and the deductions at the rates given and
+#'   applies one year's rules to every year ahead. Nothing is guessed: with no
+#'   growth the income and deductions stay as they are, and the rules year is
+#'   always stated.
+#' @param x one row of input of `tax_payable()` for the first year
+#' @param years_ahead how many years after the first to include
+#' @param income_growth yearly growth of income, a share such as 0.05
+#' @param investment_growth yearly growth of each `declared_` deduction
+#' @param rules_year the financial year whose rules apply to every year ahead,
+#'   given as the year it starts in
+#' @param first_year the first year of the plan, as the year it starts in;
+#'   defaults to the financial year of `x`
+#' @return a data frame of `year` (the financial year each row stands for),
+#'   `rules_year`, `annual_income`, `investments` (the declared deductions),
+#'   `tax_value`, `take_home`, `effective_rate` and `total_tax` (running)
+#' @keywords internal
+#'
+tax_projection <- function(
+  x,
+  years_ahead = 5,
+  income_growth = 0,
+  investment_growth = 0,
+  rules_year = max(supported_years()),
+  first_year = NULL
+) {
+  x <- as.data.frame(x)
+  stopifnot(
+    "`x` must be one row" = nrow(x) == 1,
+    "`years_ahead` must be a whole number of 0 or more" = length(years_ahead) ==
+      1 &&
+      years_ahead >= 0 &&
+      years_ahead == round(years_ahead),
+    "`income_growth` must be above -1" = length(income_growth) == 1 &&
+      income_growth > -1,
+    "`investment_growth` must be above -1" = length(investment_growth) == 1 &&
+      investment_growth > -1
+  )
+  stop_unsupported(rules_year, "rules_year", supported_years())
+  first_year <- first_year %||% x$financial_year %||% rules_year
+  k <- 0:years_ahead
+  rows <- x[rep(1, length(k)), , drop = FALSE]
+  rows$id <- seq_along(k)
+  rows$annual_income <- x$annual_income * (1 + income_growth)^k
+  declared <- grep("^declared_", names(x), value = TRUE)
+  for (column in declared) {
+    rows[[column]] <- x[[column]] * (1 + investment_growth)^k
+  }
+  rows$financial_year <- rules_year
+  rownames(rows) <- NULL
+  result <- tax_payable.data.frame(rows)
+  data.frame(
+    year = first_year + k,
+    rules_year = rules_year,
+    annual_income = result$annual_income,
+    investments = if (length(declared) > 0) {
+      rowSums(rows[declared], na.rm = TRUE)
+    } else {
+      rep(0, length(k))
+    },
+    tax_value = result$tax_value,
+    take_home = result$annual_income - result$tax_value,
+    effective_rate = tax_effective_rate(result),
+    total_tax = cumsum(result$tax_value)
   )
 }
 

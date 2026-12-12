@@ -254,3 +254,17 @@ test_that("plot() draws few and many bills", {
   )
   expect_error(plot(few[, c("id", "total")]), "needs the columns")
 })
+
+test_that("the GST column guide has every column gst_calculator() reads", {
+  guide <- gst_template()
+  expect_identical(
+    guide$column,
+    c("id", "amount", "rate", "inclusive", "supply_type", "invoice_date")
+  )
+  expect_identical(guide$column[guide$required], c("id", "amount", "rate"))
+  x <- data.frame(as.list(stats::setNames(guide$example, guide$column)))
+  x <- check_gst_rows(x)
+  expect_identical(nrow(x$errors), 0L)
+  # 10000 + 18% on 2026-04-01
+  expect_equal(gst_calculator(x$good)$total, 11800)
+})
