@@ -431,7 +431,7 @@ timeline
     section Planned
         Calculators : 🧮 Advance tax : 📉 Capital gains
         Insights : 📘 Guides and cheat sheet
-        Apps : 🔗 Links to official rules
+        References : 🔗 Links to official rules
 ```
 
 - [x] 🧮 Income tax calculator, `tax_payable()`

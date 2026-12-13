@@ -6,7 +6,6 @@
 
 ## ✨ New features
 
-* 📦 This package no longer includes an app. `app()` and the packages it needed (shiny, bslib, echarts4r, htmlwidgets, callr) are gone, so arthacalc now holds the calculators only.
 * 🎨 New hex sticker and website icons: a calculator with a rupee sign.
 * 🧾 New `gst_calculator()`: adds GST to a price or extracts it from an inclusive price, split into CGST and SGST or charged as IGST, with optional rupee rounding.
 * ⚖️ New `compare_regimes()`: tax under both regimes, the cheaper one, and the break-even deduction.
@@ -25,6 +24,7 @@
 
 These can change your results or break old code.
 
+* 📦 This package no longer includes an app. `app()` and the packages it needed (shiny, bslib, echarts4r, htmlwidgets, callr) are gone, so arthacalc now holds the calculators only.
 * The data earlier labelled `2024` was really FY 2023-24, so it is now `2023`. `2024` now means FY 2024-25.
 * The default `financial_year` is now `2026`.
 * In table input, a `financial_year` or `tax_regime` with no tax rules (including `NA` or `"Old"`) is now an error. It used to be replaced with `2026` or `"new"`.
