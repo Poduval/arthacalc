@@ -19,7 +19,7 @@ deduction.
 \item \code{\link[=hra_exemption]{hra_exemption()}}: the tax free part of House Rent Allowance.
 \item \code{\link[=gst_calculator]{gst_calculator()}}: add GST to a price or extract it from an inclusive
 price.
-\item \code{\link[=loan_schedular]{loan_schedular()}}: eMI, prepayment and repayment schedule.
+\item \code{\link[=loan_schedular]{loan_schedular()}}: EMI, prepayment and repayment schedule.
 \item \code{\link[=house_property_income]{house_property_income()}}: income or loss from a property.
 \item \code{\link[=late_filing_cost]{late_filing_cost()}}: late fee and interest on a late return.
 \item \code{\link[=gratuity_payable]{gratuity_payable()}}: gratuity and its tax exemption.

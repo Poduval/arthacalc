@@ -15,7 +15,7 @@
 #' * [gst_calculator()]: add GST to a price or extract it from an inclusive
 #'   price.
 #'
-#' * [loan_schedular()]: eMI, prepayment and repayment schedule.
+#' * [loan_schedular()]: EMI, prepayment and repayment schedule.
 #'
 #' * [house_property_income()]: income or loss from a property.
 #'
