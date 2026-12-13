@@ -12,7 +12,6 @@ Look first, delete second, then prove nothing broke. Run from the repo root.
 git status --porcelain --ignored        # untracked (??) and ignored (!!)
 git clean -ndX; git clean -nd           # dry runs only; never use -f here
 find . -path ./.git -prune -o -empty -print
-ls "$(dirname "$(Rscript -e 'cat(tempdir())')")"/arthacalc-samples 2>/dev/null   # sample files
 find . -path ./.git -prune -o \( -name .DS_Store -o -name Rplots.pdf -o -name 'Rplot*.png' \
   -o -name '*.Rout' -o -name '*.Rout.fail' -o -name '*.tar.gz' -o -name '*.Rcheck' \
   -o -name '*~' -o -name '*.bak' -o -name '*.orig' -o -name '*.rej' -o -name '*.swp' \

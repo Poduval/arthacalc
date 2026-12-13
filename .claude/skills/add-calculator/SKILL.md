@@ -119,7 +119,7 @@ Run `sync-function-changes` and `manage-exports-and-site`. Confirm each:
 - `dev/docs/<topic>.md` and the table in `dev/docs/README.md`; `dev/todos/calculators.md`
 - `CLAUDE.md` and `AGENTS.md`
 
-## 11. Final gate
+## 10. Final gate
 
 ```sh
 air format . && air format . --check
