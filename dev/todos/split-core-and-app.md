@@ -1,8 +1,8 @@
 # 🔀 Plan to split the core package from the app
 
-Make the R package the open-source **calculation core** (submitted to CRAN) and move the Shiny app to its own private, commercial repository. Related plans: [shiny-app.md](shiny-app.md) (the app) and [calculators.md](calculators.md) (the calculator list).
+Make the R package the open-source **calculation core** (submitted to CRAN) and move the Shiny app to its own private, commercial repository. Related plans: `shiny-app.md` (the app, now kept in the app repository) and [calculators.md](calculators.md) (the calculator list).
 
-**Status:** draft 2, 12 December 2026. Draft 2 renames the existing repository in place (and rewrites its history to drop the app) instead of retiring it. **Done so far:** the GitHub repository was renamed to `arthacalc` on 12 December 2026 (stage 6 item, done early; see below). **Moved on 12 December 2026:** the app files, with their history, were copied to the private `arthasuite` repository (stage 3), and the app files were removed from the working tree of `arthacalc` (the app removal part of stage 5; `app()` and the app `Suggests` are gone, and `R CMD check` passes). **Not done:** the history of `arthacalc` still contains the app (stage 4), nothing is pushed, the calculator registry and exported contract are not built, and the app does not load until they are. No archive mirror is kept, by the maintainer's decision. Every decision marked **OPEN** is the maintainer's to make; do not decide it for them. This is a plan and not legal or financial advice.
+**Status:** draft 2, updated 13 December 2026. Draft 2 renames the existing repository in place (and rewrites its history to drop the app) instead of retiring it. **Done:** the GitHub repository is renamed to `arthacalc`; the app files, with their history, are in the private `arthasuite` repository (stage 3); `arthacalc` no longer holds them, either in the working tree or in the history of `main` (stage 4); `app()` and the app `Suggests` are gone, and `main` is pushed. **Not done:** the calculator registry and exported contract are not built, and the app does not load until they are. The unticked boxes in section 10 have not all been reviewed. No archive mirror is kept, by the maintainer's decision. Every decision marked **OPEN** is the maintainer's to make; do not decide it for them. This is a plan and not legal or financial advice.
 
 ## 📑 Contents
 
@@ -338,7 +338,7 @@ Ask before each step; the force-push and the rename are hard to undo.
 
 ### Stage 7: grow the app and the business
 
-- [ ] Resume app features (the app plan in [shiny-app.md](shiny-app.md), moved to the app repository and updated for the split).
+- [ ] Resume app features (the app plan in `shiny-app.md`, moved to the app repository and updated for the split).
 - [ ] Run pilot clients on a hosted deployment; collect feedback.
 - [ ] Decide the pricing model (section 6).
 - [ ] Build accounts, billing and multi-tenancy only when someone pays.
