@@ -19,7 +19,7 @@ people at once) and returns a transparent, step-by-step result.
   add GST to a price or extract it from an inclusive price.
 
 - [`loan_schedular()`](https://poduval.github.io/arthacalc/reference/loan_schedular.md):
-  eMI, prepayment and repayment schedule.
+  EMI, prepayment and repayment schedule.
 
 - [`house_property_income()`](https://poduval.github.io/arthacalc/reference/house_property_income.md):
   income or loss from a property.

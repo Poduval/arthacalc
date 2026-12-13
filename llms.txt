@@ -484,7 +484,7 @@ timeline
     section Planned
         Calculators : 🧮 Advance tax : 📉 Capital gains
         Insights : 📘 Guides and cheat sheet
-        Apps : 🔗 Links to official rules
+        References : 🔗 Links to official rules
 ```
 
 🧮 Income tax calculator,

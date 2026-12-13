@@ -10,9 +10,6 @@ scenes](#id_-behind-the-scenes) · [Backlog](#id_-backlog)
 
 ### ✨ New features
 
-- 📦 This package no longer includes an app. `app()` and the packages it
-  needed (shiny, bslib, echarts4r, htmlwidgets, callr) are gone, so
-  arthacalc now holds the calculators only.
 - 🎨 New hex sticker and website icons: a calculator with a rupee sign.
 - 🧾 New
   [`gst_calculator()`](https://poduval.github.io/arthacalc/reference/gst_calculator.md):
@@ -65,6 +62,9 @@ scenes](#id_-behind-the-scenes) · [Backlog](#id_-backlog)
 
 These can change your results or break old code.
 
+- 📦 This package no longer includes an app. `app()` and the packages it
+  needed (shiny, bslib, echarts4r, htmlwidgets, callr) are gone, so
+  arthacalc now holds the calculators only.
 - The data earlier labelled `2024` was really FY 2023-24, so it is now
   `2023`. `2024` now means FY 2024-25.
 - The default `financial_year` is now `2026`.

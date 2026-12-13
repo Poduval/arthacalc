@@ -37,8 +37,7 @@
 <p><strong>📑 Contents:</strong> <a href="#id_-new-features">New features</a> · <a href="#id_-important-changes">Important changes</a> · <a href="#id_-fixes">Fixes</a> · <a href="#id_-behind-the-scenes">Behind the scenes</a> · <a href="#id_-backlog">Backlog</a></p>
 <div class="section level3">
 <h3 id="sparkles-new-features-0-0-1">✨ New features<a class="anchor" aria-label="anchor" href="#sparkles-new-features-0-0-1"></a></h3>
-<ul><li>📦 This package no longer includes an app. <code>app()</code> and the packages it needed (shiny, bslib, echarts4r, htmlwidgets, callr) are gone, so arthacalc now holds the calculators only.</li>
-<li>🎨 New hex sticker and website icons: a calculator with a rupee sign.</li>
+<ul><li>🎨 New hex sticker and website icons: a calculator with a rupee sign.</li>
 <li>🧾 New <code><a href="../reference/gst_calculator.html">gst_calculator()</a></code>: adds GST to a price or extracts it from an inclusive price, split into CGST and SGST or charged as IGST, with optional rupee rounding.</li>
 <li>⚖️ New <code><a href="../reference/compare_regimes.html">compare_regimes()</a></code>: tax under both regimes, the cheaper one, and the break-even deduction.</li>
 <li>🏠 New <code><a href="../reference/hra_exemption.html">hra_exemption()</a></code>: the tax free part of House Rent Allowance.</li>
@@ -55,7 +54,8 @@
 <div class="section level3">
 <h3 id="collision-important-changes-0-0-1">💥 Important changes<a class="anchor" aria-label="anchor" href="#collision-important-changes-0-0-1"></a></h3>
 <p>These can change your results or break old code.</p>
-<ul><li>The data earlier labelled <code>2024</code> was really FY 2023-24, so it is now <code>2023</code>. <code>2024</code> now means FY 2024-25.</li>
+<ul><li>📦 This package no longer includes an app. <code>app()</code> and the packages it needed (shiny, bslib, echarts4r, htmlwidgets, callr) are gone, so arthacalc now holds the calculators only.</li>
+<li>The data earlier labelled <code>2024</code> was really FY 2023-24, so it is now <code>2023</code>. <code>2024</code> now means FY 2024-25.</li>
 <li>The default <code>financial_year</code> is now <code>2026</code>.</li>
 <li>In table input, a <code>financial_year</code> or <code>tax_regime</code> with no tax rules (including <code>NA</code> or <code>"Old"</code>) is now an error. It used to be replaced with <code>2026</code> or <code>"new"</code>.</li>
 <li>The first argument of <code><a href="../reference/tax_payable.html">tax_payable()</a></code> for numbers is now <code>x</code>, not <code>annual_income</code>. Arguments it does not use now give a warning.</li>
