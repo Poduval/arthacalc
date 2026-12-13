@@ -311,15 +311,18 @@ Ask before running; this is the destructive stage.
 
 ### Stage 5: rename and clean the core
 
-- [ ] Fix the links that still use the old name: `URL:` in `DESCRIPTION`, the docs badge and reference link in `README.md`, `url:` in `_pkgdown.yml`. They point at the old Pages address, which is now a 404 (the repository rename is already done).
-- [ ] In the rewritten clone, rename the package everywhere (section 4): `DESCRIPTION`, `NAMESPACE`, roxygen, README, `_pkgdown.yml`, tests, agent guides, URLs. Follow `sync-function-changes`.
-- [ ] Remove `app()` and what remains of the app: `R/app*.R` and `inst/app/` are already gone from history, so remove the references (`app()` export, `app_registry()` callers, docs, README).
-- [ ] Remove the app `Suggests` (shiny, bslib, echarts4r, htmlwidgets, and `callr` if only the app used it).
-- [ ] Add the calculator registry; export the public contract (section 8).
-- [ ] Update `CLAUDE.md`, `AGENTS.md`, README, `_pkgdown.yml`, the package doc and `NEWS.md`; follow `manage-exports-and-site`.
-- [ ] Add the shared fixtures.
-- [ ] Run `air format .`, then `sh dev/scripts/check_all.sh`.
-- [ ] Point the app repository at this core (pinned to the new tag) and get the app running.
+- [x] Fix the links that still use the old name: `URL:` in `DESCRIPTION`, the docs badge and reference link in `README.md`, `url:` in `_pkgdown.yml`. They point at the old Pages address, which is now a 404 (the repository rename is already done).
+- [x] In the rewritten clone, rename the package everywhere (section 4): `DESCRIPTION`, `NAMESPACE`, roxygen, README, `_pkgdown.yml`, tests, agent guides, URLs. Follow `sync-function-changes`.
+- [x] Remove `app()` and what remains of the app: `R/app*.R` and `inst/app/` are already gone from history, so remove the references (`app()` export, `app_registry()` callers, docs, README).
+- [x] Remove the app `Suggests` (shiny, bslib, echarts4r, htmlwidgets, and `callr` if only the app used it).
+- [x] Add the calculator registry; export the public contract (section 8).
+- [x] Update `CLAUDE.md`, `AGENTS.md`, README, `_pkgdown.yml`, the package doc and `NEWS.md`; follow `manage-exports-and-site`.
+- [x] Add the shared fixtures.
+- [x] Run `air format .`, then `sh dev/scripts/check_all.sh`.
+- [x] Point the app repository at this core and get the app running. Done 13 December 2026 against the local core (`R CMD INSTALL`): 558 app tests pass, `R CMD check` is clean, and the app answers (`smoke_app.R`).
+- [ ] Push the core, tag a version (ask first), and pin the app to the tag in `Remotes:`. The app's CI fails until the core with the registry is on GitHub.
+
+**Stage 5 record (13 December 2026).** Contract: 33 functions were exported from the core (row checks, templates, rates used, working, overview and planning functions, `supported_years()`, `rule_version()`, `hra_cities()`), plus `calculator_registry()` in `R/registry.R` (plain data: inputs, labels, defaults, output columns, 12 calculators) and `inst/fixtures/contract_cases.csv` (15 hand-computed cases run by `test-contract.R` in the core and `test-app-contract.R` in the app). The app imports `arthacalc`, has a generated `NAMESPACE`, and no `:::`. Left in the app, by design: the wizard steps, the charts, the bulk and overview settings and the show/hide of inputs.
 
 ### Stage 6: publish the core
 
@@ -327,12 +330,12 @@ Ask before each step; the force-push and the rename are hard to undo.
 
 - [ ] Re-check that no app code, app docs or user manual are in the repository, its history or the tarball.
 - [x] Rename the GitHub repository to `arthacalc`. **Done early on 12 December 2026** (by the maintainer, in GitHub). The repository is still public and still holds the app in its history; the rename changed nothing about that. GitHub redirects the old URL; the old pkgdown address (`poduval.github.io/EasyCalculator/`) now returns 404 and the site answers at `poduval.github.io/arthacalc/`.
-- [ ] Force-push the rewritten branches and tags (`--force-with-lease`). Delete any old `combined-final` or release that points at old history.
-- [ ] Rebuild the pkgdown site at the new URL. Leave a notice at the old Pages address if it can be kept, or accept that it breaks.
+- [x] (done 12 December 2026: `main` force-pushed, `gh-pages` deleted and rebuilt, Pages re-enabled) Force-push the rewritten branches and tags (`--force-with-lease`). Delete any old `combined-final` or release that points at old history.
+- [x] Rebuild the pkgdown site at the new URL. Leave a notice at the old Pages address if it can be kept, or accept that it breaks.
 - [x] Update the local `origin` remote (done 12 December 2026: `https://github.com/Poduval/arthacalc.git`).
 - [ ] Rename the local folder.
 - [ ] Run the `r-cran-extrachecks` skill; check URLs, examples, size and the licence files.
-- [ ] Set up a basic CI (R CMD check).
+- [x] Set up a basic CI (R CMD check).
 - [ ] Submit to CRAN. Ask before bumping the version, tagging or publishing (see `CLAUDE.md`).
 - [ ] After acceptance, switch the app's dependency to the CRAN version.
 
