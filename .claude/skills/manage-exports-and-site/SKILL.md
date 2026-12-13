@@ -9,6 +9,7 @@ description: Keep arthacalc's public API minimal — only user-facing calculator
 | Kind | `@export` | `@keywords internal` | In `_pkgdown.yml` |
 |---|---|---|---|
 | Calculator (`tax_payable`, future `gst_*`, `loan_*`) | yes | no | yes |
+| Public contract for front ends (`check_*_rows`, `*_template`, `*_rates_used`, working and overview functions, `supported_years`, `calculator_registry`) | yes | no | yes, in its own section |
 | Helper (`make_slab_adjustments`) | no | yes | no |
 | Rule table (`tax_slabs`, `tax_surcharges`, `tax_limits`, `gst_rates`, `rule_sources`) | no | yes | no |
 | S3 method (`print.ITR`, `tax_payable.default`) | yes (registration only) | yes (except methods documented under the generic's `@rdname`) | no |

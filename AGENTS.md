@@ -18,7 +18,7 @@ devtools::install()
 ```
 CI (`.github/workflows`): R-CMD-check, test-coverage, pkgdown on push/PR to main/master.
 
-This package has no app or user interface code. Any front end lives in a separate repository and only shows what this package's functions return.
+This package has no app or user interface code. Any front end lives in a separate repository and only shows what this package's exported functions return. The public contract is the calculators, `calculator_registry()` (`R/registry.R`), the row-check, template, working and overview functions, and the shared fixtures in `inst/fixtures/`. Add a calculator to the registry and to the fixtures when you add it.
 
 ## 📏 Rules
 1. Rules live in CSV files in `data-raw/`, built into `R/sysdata.rda` by `Rscript data-raw/make_data.R`; prefer changing data over adding branching logic.

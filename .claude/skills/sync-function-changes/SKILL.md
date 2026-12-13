@@ -8,7 +8,7 @@ description: After adding, changing, renaming, or removing any R function or dat
 Run this checklist whenever a function, S3 method, or rule table in `R/` is added, changed, renamed, or removed. Work through every item; say "n/a" explicitly for those that don't apply.
 
 ## 1. Decide visibility first (see `manage-exports-and-site`)
-Only `tax_payable()` (and future calculators) is public. Everything else is internal.
+The calculators, `schedule()`, `calculator_registry()` and the public contract (functions front ends use: row checks, templates, working and overview figures) are public. Everything else is internal. A front end pins a core version, so renaming or removing a contract function needs a `NEWS.md` note.
 - Public: roxygen `@export`, listed in `_pkgdown.yml`.
 - Internal helper / rule table / S3 method: **no `@export`** (S3 methods keep `@export` only for registration), add `@keywords internal`, **not** in `_pkgdown.yml`.
 

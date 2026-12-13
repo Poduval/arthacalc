@@ -6,6 +6,7 @@
 
 ## ✨ New features
 
+* 🔌 New `calculator_registry()`: every calculator described as plain data (inputs, labels, defaults, output columns), so an app or a web service builds its forms from one list. The row checks (`check_tax_rows()`, `check_gst_rows()`), file templates, working, rates used, overview and planning functions, `supported_years()`, `rule_version()` and `hra_cities()` are now exported, as the public contract for front ends. Shared hand-computed test cases are in `inst/fixtures/`.
 * 🎨 New hex sticker and website icons: a calculator with a rupee sign.
 * 🧾 New `gst_calculator()`: adds GST to a price or extracts it from an inclusive price, split into CGST and SGST or charged as IGST, with optional rupee rounding.
 * ⚖️ New `compare_regimes()`: tax under both regimes, the cheaper one, and the break-even deduction.

@@ -110,7 +110,13 @@ cat("done\n")'
    The check does not see tables or files without the `_calculator` suffix, so also search the new file for other calculators' table names.
 4. Run each worked example through the installed function (`devtools::load_all()`) and show expected against actual.
 
-## 9. Documentation
+## 9. Registry and fixtures
+
+- Add the calculator's entry to `calculator_registry()` in `R/registry.R`: id, title, group, description, search keywords, the function, its inputs (type, label, default, choices, help) and its output columns. `test-contract.R` runs every entry on its defaults.
+- Add one or two hand-computed cases to `inst/fixtures/contract_cases.csv` (inputs as JSON, the output column, the expected figure, the tolerance and how it was worked out). Front ends and any API run the same file.
+- Any row check, template, working or overview function a front end should use is exported and listed in `_pkgdown.yml`.
+
+## 10. Documentation
 
 Run `sync-function-changes` and `manage-exports-and-site`. Confirm each:
 
@@ -119,7 +125,7 @@ Run `sync-function-changes` and `manage-exports-and-site`. Confirm each:
 - `dev/docs/<topic>.md` and the table in `dev/docs/README.md`; `dev/todos/calculators.md`
 - `CLAUDE.md` and `AGENTS.md`
 
-## 10. Final gate
+## 11. Final gate
 
 ```sh
 air format . && air format . --check
