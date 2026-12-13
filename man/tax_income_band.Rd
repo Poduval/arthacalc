@@ -17,4 +17,3 @@ a factor of the bands of \code{income_band_labels()}
 \description{
 Income band of each income
 }
-\keyword{internal}

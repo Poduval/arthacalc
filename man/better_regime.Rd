@@ -16,4 +16,3 @@ better_regime(difference)
 \description{
 Which regime has the lower tax
 }
-\keyword{internal}

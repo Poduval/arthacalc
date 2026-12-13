@@ -22,4 +22,3 @@ the smallest whole rupee of deductions, \code{NA} where \code{income} is missing
 found by halving the range, as old regime tax never rises when
 deductions rise
 }
-\keyword{internal}

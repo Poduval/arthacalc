@@ -15,4 +15,3 @@ one share for each row, \code{NA} where there is no income
 \description{
 Tax as a share of income
 }
-\keyword{internal}

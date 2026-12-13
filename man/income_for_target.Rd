@@ -42,4 +42,3 @@ a rupee. An error if no income up to 100 crore reaches it.
 Inverts \code{tax_payable()}: the smallest whole rupee of income
 whose take-home, tax or effective tax rate reaches the target.
 }
-\keyword{internal}

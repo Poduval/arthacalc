@@ -19,4 +19,3 @@ a data frame with the grouping column and the columns of
 \description{
 GST totals by one grouping
 }
-\keyword{internal}

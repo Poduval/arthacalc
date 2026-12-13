@@ -31,6 +31,12 @@
 #'
 #' * [cagr()]: compound annual growth rate.
 #'
+#' @section For apps and other tools:
+#' [calculator_registry()] describes every calculator as plain data. Row checks
+#' such as [check_tax_rows()], file templates such as [tax_template()], and the
+#' working and overview functions give a front end everything it shows. The
+#' functions are listed on the reference page.
+#'
 #' Advance tax and capital gains are planned.
 #'
 #' @keywords internal

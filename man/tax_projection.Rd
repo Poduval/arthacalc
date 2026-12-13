@@ -39,4 +39,3 @@ applies one year's rules to every year ahead. Nothing is guessed: with no
 growth the income and deductions stay as they are, and the rules year is
 always stated.
 }
-\keyword{internal}

@@ -17,4 +17,3 @@ out of the rest), \code{annual_income}, \code{tax_value}, \code{average_tax},
 \description{
 Headline figures of a tax result
 }
-\keyword{internal}

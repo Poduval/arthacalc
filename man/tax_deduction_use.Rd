@@ -16,4 +16,3 @@ the columns of \code{tax_deduction_limits()} with \code{declared}, \code{allowed
 \description{
 How much of each deduction limit is used
 }
-\keyword{internal}

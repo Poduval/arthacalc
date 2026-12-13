@@ -35,4 +35,3 @@ to twice the income given (at least 20 lakh), including that income
 \description{
 Tax over a range of incomes
 }
-\keyword{internal}

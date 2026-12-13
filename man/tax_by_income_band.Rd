@@ -21,4 +21,3 @@ a data frame of \code{band}, \code{taxpayers}, \code{annual_income}, \code{tax_v
 \description{
 Tax by income band
 }
-\keyword{internal}

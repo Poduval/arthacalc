@@ -20,4 +20,3 @@ column of the row numbers of \code{x}
 \description{
 Things worth noticing in a set of taxpayers
 }
-\keyword{internal}

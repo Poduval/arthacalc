@@ -18,4 +18,3 @@ finds every row that \code{\link[=tax_payable]{tax_payable()}} would reject, so 
 others can still be worked out. Numbers held as text, as in an uploaded
 file, are converted in the rows returned.
 }
-\keyword{internal}

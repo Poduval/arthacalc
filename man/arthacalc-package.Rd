@@ -28,6 +28,14 @@ price.
 \item \code{\link[=sip_value]{sip_value()}}: value of a monthly investment (SIP).
 \item \code{\link[=cagr]{cagr()}}: compound annual growth rate.
 }
+}
+
+\section{For apps and other tools}{
+
+\code{\link[=calculator_registry]{calculator_registry()}} describes every calculator as plain data. Row checks
+such as \code{\link[=check_tax_rows]{check_tax_rows()}}, file templates such as \code{\link[=tax_template]{tax_template()}}, and the
+working and overview functions give a front end everything it shows. The
+functions are listed on the reference page.
 
 Advance tax and capital gains are planned.
 }

@@ -20,27 +20,71 @@ template:
       </script>
 
 # arthacalc is a collection of calculators. Add each new public calculator
-# as its own section below (e.g. "GST", "Loans"). Only exported, user-facing
-# functions belong here. Internal helpers, data tables and S3 methods carry
+# as its own section below (e.g. "GST", "Loans"). Only exported functions belong here. Internal helpers, data tables and S3 methods carry
 # `@keywords internal`, which pkgdown hides from the index automatically.
 # See .claude/skills/sync-function-changes/SKILL.md.
 reference:
   - title: Overview
     contents:
       - arthacalc-package
+  - title: Calculator registry
+    desc: A plain description of every calculator, for apps and other tools.
+    contents:
+      - calculator_registry
+  - title: Rules
+    desc: The years and the version of the rule data.
+    contents:
+      - supported_years
+      - rule_version
   - title: Income tax
     desc: Income tax calculation (old vs new regime).
     contents:
       - tax_payable
       - compare_regimes
+  - title: "Income tax: checks and working"
+    desc: Check rows, get a file template, and see how a figure was reached.
+    contents:
+      - check_tax_rows
+      - tax_template
+      - tax_breakdown
+      - tax_waterfall
+      - tax_curve
+      - tax_rates_used
+      - tax_deduction_limits
+      - tax_deduction_use
+      - better_regime
+      - break_even_deduction
+  - title: "Income tax: overview and planning"
+    desc: Figures, insights and what-if tables for many people or many years.
+    contents:
+      - tax_indicators
+      - tax_insights
+      - tax_by
+      - tax_by_income_band
+      - tax_income_band
+      - tax_surcharge_band
+      - tax_effective_rate
+      - tax_top_slab_rate
+      - tax_history_totals
+      - tax_by_year_sensitivity
+      - income_for_target
+      - relief_points
+      - tax_projection
   - title: HRA exemption
     desc: The tax free part of House Rent Allowance (old regime).
     contents:
       - hra_exemption
+      - hra_cities
   - title: GST
     desc: Add GST to a price or extract it from an inclusive price.
     contents:
       - gst_calculator
+      - check_gst_rows
+      - gst_template
+      - gst_rates_used
+      - gst_indicators
+      - gst_insights
+      - gst_by
   - title: "Loan scheduler"
     desc: EMI, prepayment and repayment schedule.
     contents:

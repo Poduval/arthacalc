@@ -18,4 +18,3 @@ deductions is the taxable amount.
 \description{
 Working of a tax result, step by step
 }
-\keyword{internal}

@@ -23,4 +23,3 @@ slabs apply), \code{rule} (\code{slab}, \code{surcharge} or a rule of \code{tax_
 \description{
 Rules used by a tax result, with their sources
 }
-\keyword{internal}

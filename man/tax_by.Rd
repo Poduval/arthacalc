@@ -20,4 +20,3 @@ figure are left out
 \description{
 Tax totals by regime or surcharge band
 }
-\keyword{internal}

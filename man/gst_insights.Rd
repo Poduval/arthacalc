@@ -19,4 +19,3 @@ of the row numbers of \code{result}
 \description{
 Things worth noticing in a set of invoices
 }
-\keyword{internal}

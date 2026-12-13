@@ -14,4 +14,3 @@ and \code{example} (text; the example values make one valid row)
 what each column of the input of \code{\link[=gst_calculator]{gst_calculator()}} holds, for
 the template and its guide
 }
-\keyword{internal}

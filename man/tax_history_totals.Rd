@@ -20,4 +20,3 @@ a data frame of the grouping columns, \code{entries}, \code{annual_income},
 \description{
 Tax totals by year and source
 }
-\keyword{internal}

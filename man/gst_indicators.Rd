@@ -17,4 +17,3 @@ taxable value)
 \description{
 Headline figures of a GST result
 }
-\keyword{internal}

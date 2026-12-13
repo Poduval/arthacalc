@@ -18,4 +18,3 @@ are \code{NA} for a rate that was not in force.
 \description{
 GST rates used by a result, with their sources
 }
-\keyword{internal}
