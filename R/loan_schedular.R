@@ -230,7 +230,8 @@ amortise <- function(loans, prepayments, prepay_mode, keep = FALSE) {
   emi <- loan_emi(balance, rate, loans$months)
   interest_total <- prepaid_total <- months_paid <- numeric(n)
   last <- if (n > 0) max(loans$months) else 0
-  rows <- vector("list", if (keep) last else 0)
+  # what each month adds to the schedule, joined once after the last month
+  kept <- vector("list", if (keep) last else 0)
   loan <- match(prepayments$id, loans$id)
 
   for (m in seq_len(last)) {
@@ -238,23 +239,26 @@ amortise <- function(loans, prepayments, prepay_mode, keep = FALSE) {
     if (!any(open)) {
       break
     }
-    interest <- ifelse(open, balance * rate, 0)
-    principal <- ifelse(open, pmin(emi - interest, balance), 0)
-    principal <- ifelse(open & m == loans$months, balance, principal)
+    interest <- balance * rate
+    interest[!open] <- 0
+    principal <- pmin(emi - interest, balance)
+    principal[!open] <- 0
+    final <- open & m == loans$months
+    principal[final] <- balance[final]
     left <- balance - principal
     left[left < 1e-6] <- 0
 
     extra <- numeric(n)
     due <- prepayments$month == m
     extra[loan[due]] <- prepayments$amount[due]
-    extra <- ifelse(open, pmin(extra, left), 0)
+    extra <- pmin(extra, left)
+    extra[!open] <- 0
     left <- left - extra
     left[left < 1e-6] <- 0
 
     if (keep) {
-      rows[[m]] <- data.frame(
-        id = loans$id[open],
-        month = rep(m, sum(open)),
+      kept[[m]] <- list(
+        loan = which(open),
         opening_balance = balance[open],
         emi = (interest + principal)[open],
         interest = interest[open],
@@ -275,11 +279,30 @@ amortise <- function(loans, prepayments, prepay_mode, keep = FALSE) {
       loans$months[lower] - m
     )
   }
+  rows <- NULL
+  if (keep) {
+    kept <- kept[lengths(kept) > 0]
+    column <- function(name) unlist(lapply(kept, `[[`, name), use.names = FALSE)
+    month <- rep(
+      seq_along(kept),
+      vapply(kept, function(k) length(k$loan), integer(1))
+    )
+    rows <- data.frame(
+      id = loans$id[column("loan")],
+      month = month,
+      opening_balance = column("opening_balance"),
+      emi = column("emi"),
+      interest = column("interest"),
+      principal = column("principal"),
+      prepayment = column("prepayment"),
+      closing_balance = column("closing_balance")
+    )
+  }
   list(
     interest = interest_total,
     prepaid = prepaid_total,
     months_paid = months_paid,
-    rows = if (keep) do.call(rbind, rows)
+    rows = rows
   )
 }
 
@@ -321,29 +344,43 @@ schedule.LOAN <- function(x, by = "month", ...) {
   rows <- rows[order(match(rows$id, loans$id), rows$month), ]
   row.names(rows) <- NULL
 
-  start <- as.POSIXlt(loans$start_date[match(rows$id, loans$id)])
-  count <- (start$year + 1900) * 12 + start$mon + rows$month - 1
-  year <- count %/% 12
-  month <- count %% 12 + 1
+  # the month of each row, from the start month of its loan
+  start <- as.POSIXlt(loans$start_date)
+  start_count <- (start$year + 1900) * 12 + start$mon
+  count <- start_count[match(rows$id, loans$id)] + rows$month - 1
   if (by == "month") {
-    rows$date <- as.Date(ifelse(
-      is.na(count),
+    # one date to work out for each distinct month, not for each row
+    months <- unique(count)
+    first_of <- ifelse(
+      is.na(months),
       NA_character_,
-      sprintf("%d-%02d-01", year, month)
-    ))
+      sprintf("%d-%02d-01", months %/% 12, months %% 12 + 1)
+    )
+    rows$date <- as.Date(first_of)[match(count, months)]
     return(rows)
   }
   if (anyNA(count)) {
     stop("A yearly schedule needs `start_date`")
   }
-  rows$financial_year <- year - (month < 4)
-  plyr::ddply(rows, c("id", "financial_year"), function(d) {
-    data.frame(
-      interest = sum(d$interest),
-      principal = sum(d$principal),
-      prepayment = sum(d$prepayment)
-    )
-  })
+  rows$financial_year <- count %/% 12 - (count %% 12 + 1 < 4)
+  # totals by loan and year, in the order of the ids and then the years
+  loan_rank <- match(rows$id, sort(unique(rows$id)))
+  year_rank <- rows$financial_year - min(rows$financial_year)
+  key <- loan_rank * (max(year_rank) + 1) + year_rank
+  group <- match(key, sort(unique(key)))
+  totals <- rowsum(
+    as.matrix(rows[c("interest", "principal", "prepayment")]),
+    group
+  )
+  first <- match(seq_len(nrow(totals)), group)
+  data.frame(
+    id = rows$id[first],
+    financial_year = rows$financial_year[first],
+    interest = totals[, "interest"],
+    principal = totals[, "principal"],
+    prepayment = totals[, "prepayment"],
+    row.names = NULL
+  )
 }
 
 # ==== METHODS ====
