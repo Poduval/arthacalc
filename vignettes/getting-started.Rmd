@@ -1,0 +1,138 @@
+---
+title: "Getting started with arthacalc"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Getting started with arthacalc}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 3.6)
+```
+
+arthacalc is a set of simple financial calculators for India. Every calculator
+works the same way:
+
+1. Give it one value, or a table of many people or bills.
+2. Get a table back, with the working and not only the final number.
+3. Use `print()`, `summary()` and `plot()` on the result.
+
+All amounts are in rupees. The results are estimates for learning, not
+professional advice.
+
+```{r}
+library(arthacalc)
+```
+
+## Income tax
+
+`tax_payable()` works out income tax under the new regime (the default) or the
+old one, for the financial year you choose (`2026` means FY 2026-27).
+
+```{r}
+tax_payable(1150000)
+tax_payable(1150000, tax_regime = "old")
+```
+
+For many people, or for investments, give a table. Only `id` and
+`annual_income` are needed.
+
+```{r}
+people <- data.frame(
+  id = 1:3,
+  annual_income = c(800000, 1500000, 3000000),
+  tax_regime = c("new", "old", "new"),
+  declared_80C = c(0, 150000, 0)
+)
+result <- tax_payable(people)
+result
+```
+
+```{r}
+summary(result)
+plot(result)
+```
+
+### Old or new regime?
+
+`compare_regimes()` shows which regime is cheaper and the deductions at which
+the old one would catch up.
+
+```{r}
+compare_regimes(1500000)
+```
+
+### House Rent Allowance
+
+`hra_exemption()` gives the tax free part of HRA (old regime). Pass it on to
+the tax calculators as `exempt_HRA`.
+
+```{r}
+rent <- hra_exemption(600000, hra_received = 300000, rent_paid = 360000, city = "Pune")
+rent
+```
+
+## GST
+
+`gst_calculator()` adds GST to a price, or takes it out of a price that already
+includes it. You give the rate.
+
+```{r}
+gst_calculator(10000, rate = 18)
+gst_calculator(11800, rate = 18, inclusive = TRUE, supply_type = "inter")
+```
+
+## Loans
+
+`loan_schedular()` gives the EMI and the repayment schedule. `schedule()`
+sums it up by year or by financial year.
+
+```{r}
+loan <- loan_schedular(1000000, annual_rate = 9, months = 60, start_date = "2026-05-05")
+loan
+schedule(loan, by = "year")
+```
+
+## Property, filing and gratuity
+
+```{r}
+house_property_income(360000, municipal_tax = 20000, loan_interest = 500000, tax_regime = "old")
+late_filing_cost(1200000, tax_unpaid = 20000, filing_date = "2026-09-15", financial_year = 2025)
+gratuity_payable(50000, years = 7)
+```
+
+## Interest and investments
+
+```{r}
+interest_value(100000, rate = 10, years = 3, type = "compound")
+lumpsum_value(100000, rate = 12, years = 5)
+sip <- sip_value(10000, rate = 12, years = 10)
+sip
+cagr(100000, end_value = 200000, years = 5)
+```
+
+```{r}
+plot(sip)
+```
+
+## For apps and other tools
+
+`calculator_registry()` describes every calculator (inputs, labels, defaults and
+output columns) as plain data, so a front end can build its forms from one
+list. Row checks such as `check_tax_rows()` find the rows a calculator would
+reject, so the others can still be worked out.
+
+```{r}
+names(calculator_registry())
+check_tax_rows(data.frame(id = 1:2, annual_income = c(1000000, -5)))
+```
+
+## Where to go next
+
+- The [reference page](../reference/index.html) lists every function with
+  examples.
+- Each calculator has a concept note with its rules and sources, in
+  `dev/docs/` on [GitHub](https://github.com/Poduval/arthacalc).
