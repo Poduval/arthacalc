@@ -103,9 +103,12 @@ house_property_income.data.frame <- function(x, ...) {
   key <- paste(x$tax_regime, x$financial_year)
   first <- !duplicated(key)
   rules <- Map(property_rules, x$tax_regime[first], x$financial_year[first])
-  names(rules) <- key[first]
+  set_of_row <- match(key, key[first])
+  # a rule is read once for each regime and year present, then copied to its rows
   rule <- function(name) {
-    unname(vapply(key, function(k) rules[[k]][[name]], numeric(1)))
+    vapply(rules, function(r) r[[name]], numeric(1), USE.NAMES = FALSE)[
+      set_of_row
+    ]
   }
 
   nav <- net_annual_value(x$annual_rent, ifelse(own, 0, x$municipal_tax))

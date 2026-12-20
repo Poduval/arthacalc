@@ -80,10 +80,20 @@ late_filing_cost.data.frame <- function(x, ...) {
     if (is.null(year) || !is.numeric(year) || anyNA(year)) {
       stop("Give `due_date` or `financial_year`")
     }
-    x$due_date <- as.Date(sprintf("%d-07-31", as.integer(year) + 1L))
+    due_year <- unique(as.integer(year))
+    x$due_date <- as.Date(sprintf("%d-07-31", due_year + 1L))[
+      match(as.integer(year), due_year)
+    ]
   }
   as_day <- function(value, name) {
-    day <- as.Date(as.character(value), format = "%Y-%m-%d")
+    if (inherits(value, "Date")) {
+      day <- value
+    } else {
+      # dates repeat, so each distinct text is read once
+      distinct <- unique(as.character(value))
+      read <- as.Date(distinct, format = "%Y-%m-%d")
+      day <- read[match(as.character(value), distinct)]
+    }
     if (anyNA(day)) {
       stop("`", name, "` must be a date, as YYYY-MM-DD")
     }
@@ -91,8 +101,8 @@ late_filing_cost.data.frame <- function(x, ...) {
   }
   due <- as_day(x$due_date, "due_date")
   filed <- as_day(x$filing_date, "filing_date")
-  last <- as.Date(paste0(format(due, "%Y"), "-12-31", recycle0 = TRUE))
-  if (any(filed > last)) {
+  # filed in a later year than the due date is filed after 31 December
+  if (any(as.POSIXlt(filed)$year > as.POSIXlt(due)$year)) {
     stop("A return cannot be filed late after 31 December of the year due")
   }
   months <- months_late(due, filed)
@@ -183,7 +193,7 @@ late_rule <- function(name, due) {
     },
     numeric(1)
   )
-  value[match(due, days)]
+  value[match(as.numeric(due), as.numeric(days))]
 }
 
 # ==== METHODS ====

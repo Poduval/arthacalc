@@ -94,14 +94,12 @@ gratuity_payable.data.frame <- function(x, ...) {
     "`received` must be zero or a positive number" = all(is.na(x$received)) ||
       (is.numeric(x$received) && all(x$received >= 0, na.rm = TRUE))
   )
-  rules <- lapply(unique(x$financial_year), gratuity_rules)
-  names(rules) <- unique(x$financial_year)
+  years_present <- unique(x$financial_year)
+  rules <- lapply(years_present, gratuity_rules)
+  year_of_row <- match(x$financial_year, years_present)
+  # a rule is read once for each year present, then copied to its rows
   rule <- function(name) {
-    unname(vapply(
-      as.character(x$financial_year),
-      function(year) rules[[year]][[name]],
-      numeric(1)
-    ))
+    vapply(rules, function(r) r[[name]], numeric(1))[year_of_row]
   }
   counted <- gratuity_years(x$years, x$covered)
   formula <- ifelse(

@@ -420,13 +420,20 @@ gst_rates_used <- function(result = NULL) {
     gst_rates[c("rate", details)]
   } else {
     used <- unique(as.data.frame(result)[c("invoice_date", "rate")])
-    held <- lapply(seq_len(nrow(used)), function(i) {
-      on_date <- rule_lookup(gst_rates, used$invoice_date[i])
-      on_date[match(used$rate[i], on_date$rate), details]
-    })
+    # the rates in force are read once for each date, then matched by date and
+    # rate; a rate that was not in force gets a row of `NA`
+    days <- unique(used$invoice_date)
+    in_force_on <- lapply(days, function(day) rule_lookup(gst_rates, day))
+    day_of_row <- rep(seq_along(days), vapply(in_force_on, nrow, integer(1)))
+    on_dates <- do.call(rbind, in_force_on)
+    hit <- match(
+      paste(match(used$invoice_date, days), used$rate),
+      paste(day_of_row, on_dates$rate)
+    )
+    held <- on_dates[hit, details]
     used$in_force <- gst_rate_in_force(used$rate, used$invoice_date)
     if (nrow(used) > 0) {
-      cbind(used, do.call(rbind, held))
+      cbind(used, held)
     } else {
       cbind(used, gst_rates[0, details])
     }
