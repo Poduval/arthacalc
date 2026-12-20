@@ -51,6 +51,7 @@ These can change your results or break old code.
 
 ## 🔧 Behind the scenes
 
+* ⚡ Faster for large inputs and for a service that answers many small requests: rules for a regime and year are worked out once and kept, `compare_regimes()` finds the break-even deduction with far fewer passes (100,000 rows in about 1 second, was 6), `schedule()` builds its table without one data frame per month (a yearly schedule of 5,000 loans in under a second, was 17), and `late_filing_cost()`, `gratuity_payable()` and `house_property_income()` read each date or rule once, not once for each row. The results are unchanged.
 * 🗄️ Rules are stored inside the package with effective dates and a source for each figure (`rule_sources`). The cess rate is now data too.
 * 🧪 More tests: tax table checks, whole-range properties and investment deductions.
 * 🗂️ Standard R package layout: maintainer material is in `dev/` (left out of the build) and the change log is `NEWS.md`.
