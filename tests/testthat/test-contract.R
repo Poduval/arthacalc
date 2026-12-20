@@ -93,3 +93,21 @@ test_that("the public support functions are exported", {
       exports
   ))
 })
+
+test_that("rule_version is the latest day a rule was recorded", {
+  expect_match(rule_version(), "^\\d{4}-\\d{2}-\\d{2}$")
+  expect_identical(
+    rule_version(),
+    as.character(max(
+      tax_slabs$recorded_on,
+      tax_surcharges$recorded_on,
+      tax_limits$recorded_on,
+      tax_senior_slabs$recorded_on,
+      gst_rates$recorded_on,
+      hra_limits$recorded_on,
+      gratuity_limits$recorded_on,
+      house_property_limits$recorded_on,
+      late_filing_limits$recorded_on
+    ))
+  )
+})
