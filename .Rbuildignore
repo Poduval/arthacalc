@@ -13,3 +13,4 @@
 (^|/)\.DS_Store$
 (^|/)Rplots\.pdf$
 ^data-raw$
+^cran-comments\.md$

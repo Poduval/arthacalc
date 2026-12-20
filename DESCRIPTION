@@ -1,5 +1,5 @@
 Package: arthacalc
-Title: Financial calculators
+Title: Financial Calculators for India
 Version: 0.0.1
 Authors@R: 
     person("Rakesh", "Poduval", , "poduval.rakesh@icloud.com", role = c("aut", "cre", "cph"))
@@ -13,6 +13,7 @@ License: GPL (>= 2)
 Depends: 
     R (>= 4.1.0)
 Encoding: UTF-8
+Language: en-GB
 LazyData: TRUE
 Roxygen: list(markdown = TRUE)
 Imports: 
@@ -23,6 +24,7 @@ Imports:
 Suggests: 
     grDevices,
     jsonlite,
+    spelling,
     testthat (>= 3.1.5),
     withr
 Config/testthat/edition: 3
