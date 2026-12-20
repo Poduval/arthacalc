@@ -38,17 +38,16 @@ Tax logic, including `tax_rules()` and `supported_years()`, is in `R/tax_calcula
 - Formatting: `air` (config in `air.toml`). Run `air format .` before committing; `air format . --check` must pass. Use the native `|>` pipe (package needs R >= 4.1.0) — never `%>%`.
 - Uses `plyr` (join/mutate/rename) — keep using it for consistency; don't mix in dplyr. Reason: dplyr is a heavy dependency that would bloat the package, while plyr is light. The vendored Posit skills show dplyr examples; translate them to plyr.
 - New globals used in NSE (`plyr::mutate`) must be added to the `globalVariables` list at the top of the R file.
-- Layout follows the standard R package structure. Everything that is not part of the package (maintainer scripts, dev notes, scratch material) goes in `dev/`, which is excluded from the build (`.Rbuildignore`); the one exception is `data-raw/` in the root (rule CSVs and `make_data.R`, also excluded), the usual R place for data sources. `dev/release` is where tarballs are built (untracked). Don't treat these as source. Don't add new top-level folders for such material. `docs/` is not used for hand-written notes. The changelog is `NEWS.md`.
+- Layout follows the standard R package structure. Everything that is not part of the package (maintainer scripts, dev notes, scratch material) goes in `dev/`, which is excluded from the build (`.Rbuildignore`); the one exception is `data-raw/` in the root (rule CSVs and `make_data.R`, also excluded), the usual R place for data sources. `dev/release` is where tarballs are built (untracked). Don't treat these as source. Don't add new top-level folders for such material. `docs/` is not used for hand-written notes. The changelog is `NEWS.md`. `vignettes/` (standard R) holds the "Getting started" guide; when a calculator is added or changed, update it too.
 - Always ignore `.DS_Store` (untracked; never stage/commit it) and `.Rproj.user`.
 
 ## 🚧 Known issues / traps (verify before relying on them)
-- `DESCRIPTION` has `License: GPL (>= 2)` and declares Imports (`plyr`, `stats`, `utils`); keep them (see usethis note below). `dev/make_package.R` is stale vs. this — don't re-run it. Check with `devtools::check()`.
+- `DESCRIPTION` has `License: GPL (>= 2)` and declares Imports (`plyr`, `stats`, `utils`); keep them (see usethis note below). Check with `devtools::check()`.
 - Examples of the public calculators run during check; the internal `make_slab_adjustments()` example is `\dontrun`.
 - Data covers FY 2023-24 to 2026-27 (`2023`–`2026`); other years are an error. The default year `2026` is still written in the function code.
 - Tests live in `tests/testthat/` (testthat 3e; `devtools::test()`), all hand-computed. The cess (applied in its own `mutate()` step — `plyr::mutate` re-evaluates a repeated name) and the `c("ITR","data.frame")` class order (needed for `print.ITR`, which calls `print.data.frame` directly to avoid recursion) are covered by tests.
 - There is no `data/` folder: the tables are internal (`R/sysdata.rda`), not exported datasets.
 - `usethis::use_testthat()` rewrites DESCRIPTION (it reset License and dropped Imports/URL once) — always `git diff DESCRIPTION` after running usethis helpers.
-- `dev/make_package.R` is a one-time/maintainer scaffold script (builds to `dev/release/`) — don't run it wholesale; it rewrites DESCRIPTION and licences.
 
 ## 🔁 Workflow
 - Check: `sh dev/scripts/check_all.sh` (format, document, tests, R CMD check, pkgdown). Format first with `air format .`. Load: `devtools::load_all()`.
