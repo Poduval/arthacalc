@@ -7,6 +7,7 @@
 ## ✨ New features
 
 * 🔌 New `calculator_registry()`: every calculator described as plain data (inputs, labels, defaults, output columns), so an app or a web service builds its forms from one list. The row checks (`check_tax_rows()`, `check_gst_rows()`), file templates, working, rates used, overview and planning functions, `supported_years()`, `rule_version()` and `hra_cities()` are now exported, as the public contract for front ends. Shared hand-computed test cases are in `inst/fixtures/`.
+* 📘 New vignette, "Getting started with arthacalc": a tour of every calculator with examples, shown on the website under Articles.
 * 🎨 New hex sticker and website icons: a calculator with a rupee sign.
 * 🧾 New `gst_calculator()`: adds GST to a price or extracts it from an inclusive price, split into CGST and SGST or charged as IGST, with optional rupee rounding.
 * ⚖️ New `compare_regimes()`: tax under both regimes, the cheaper one, and the break-even deduction.
@@ -57,13 +58,13 @@ These can change your results or break old code.
 * 🗂️ Standard R package layout: maintainer material is in `dev/` (left out of the build) and the change log is `NEWS.md`.
 * 🧪 Tests added with testthat (`tests/testthat/`).
 * 📚 Added concept notes in `dev/docs/`, including the tax rules and sources in `income-tax.md`.
-* 📖 The documents now present arthacalc as a set of calculators, with tables of contents, diagrams and simpler language.
+* 📖 The documents now present arthacalc as a set of calculators, with tables of contents, diagrams and simpler language. Every concept note in `dev/docs/` has a contents line and a diagram, and the README has a calculator map and an investment growth chart.
+* 🧪 The row checks, templates, working and overview functions and `supported_years()` now have examples, which also run during the package check.
 * 🌐 The website now draws the diagrams, hides internal help pages, and no longer keeps old or agent-only files.
 
 ## 📌 Backlog
 
 * 🧮 Advance tax and capital gains
 * 📄 A cheat sheet
-* 📘 A vignette (guide) with examples
 * 💡 A vignette that explains the ideas used in the package
 * 🔗 Links to the reference documents

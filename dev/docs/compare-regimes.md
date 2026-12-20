@@ -5,7 +5,26 @@ Which regime costs less, and how much you would need to claim for the old one to
 > [!NOTE]
 > These are estimates for learning, not professional tax advice.
 
+**📑 Contents:** [How it works](#-how-it-works) · [Worked example](#-worked-example) · [Using it](#-using-it) · [Left out](#-left-out) · [Sources](#-sources)
+
 ## 🧮 How it works
+
+```mermaid
+flowchart LR
+    A["👤 Income and<br/>deductions"] --> B["🆕 Tax, new regime"]
+    A --> C["🏛️ Tax, old regime"]
+    B --> D{"⚖️ Which is lower?"}
+    C --> D
+    D --> E["✅ Better regime<br/>and tax saving"]
+    D --> F["🎯 Break-even<br/>deduction"]
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,color:#0D47A1;
+    classDef step fill:#FFF8E1,stroke:#FB8C00,color:#E65100;
+    classDef out fill:#E8F5E9,stroke:#43A047,color:#1B5E20;
+    class A input;
+    class B,C,D step;
+    class E,F out;
+```
 
 Tax is worked out under both regimes with the rules of `tax_payable()` (see [income-tax.md](income-tax.md)). The **break-even deduction** is the smallest whole rupee of deductions and exemptions, not counting the standard deduction, at which the old regime tax is no more than the new regime tax. It is found by halving the range.
 

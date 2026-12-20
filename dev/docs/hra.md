@@ -5,7 +5,25 @@ How much of a House Rent Allowance (HRA) is free of tax. Source labels are defin
 > [!NOTE]
 > These are estimates for learning, not professional tax advice.
 
+**📑 Contents:** [The rule](#-the-rule) · [Worked examples](#-worked-examples) · [Using it](#-using-it) · [Left out](#-left-out) · [Sources](#-sources)
+
 ## 🔄 The rule
+
+```mermaid
+flowchart LR
+    A["🏠 HRA received"] --> D{"✂️ Least of<br/>the three"}
+    B["💸 Rent paid<br/>less 10% of salary"] --> D
+    C["🏙️ 50% or 40%<br/>of salary"] --> D
+    D --> E["✅ Exempt HRA"]
+    D --> F["🧾 Taxable HRA<br/>(the rest)"]
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,color:#0D47A1;
+    classDef step fill:#FFF8E1,stroke:#FB8C00,color:#E65100;
+    classDef out fill:#E8F5E9,stroke:#43A047,color:#1B5E20;
+    class A,B,C input;
+    class D step;
+    class E,F out;
+```
 
 The exemption exists in the **old regime only**. It is the least of:
 

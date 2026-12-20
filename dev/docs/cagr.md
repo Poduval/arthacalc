@@ -5,7 +5,23 @@ The steady yearly rate that turns a starting value into an end value.
 > [!NOTE]
 > These are estimates for learning, not investment advice.
 
+**📑 Contents:** [How it works](#-how-it-works) · [Worked example](#-worked-example) · [Using it](#-using-it) · [Left out](#-left-out) · [Sources](#-sources)
+
 ## 🧮 How it works
+
+```mermaid
+flowchart LR
+    A["💼 Start value"] --> C["📐 (end ÷ start)<br/>^(1 ÷ years) − 1"]
+    B["🏁 End value<br/>and years"] --> C
+    C --> D["📊 Growth rate<br/>per year"]
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,color:#0D47A1;
+    classDef step fill:#FFF8E1,stroke:#FB8C00,color:#E65100;
+    classDef out fill:#E8F5E9,stroke:#43A047,color:#1B5E20;
+    class A,B input;
+    class C step;
+    class D out;
+```
 
 ```
 cagr = (end / start)^(1 / years) − 1

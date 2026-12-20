@@ -5,7 +5,24 @@ What an amount invested once may grow to. The return is your assumption, not a p
 > [!NOTE]
 > These are illustrations, not investment advice.
 
+**📑 Contents:** [How it works](#-how-it-works) · [Worked example](#-worked-example) · [Using it](#-using-it) · [Left out](#-left-out) · [Sources](#-sources)
+
 ## 🧮 How it works
+
+```mermaid
+flowchart LR
+    A["💰 Amount invested once"] --> D["📐 amount × (1 + r)^t"]
+    B["📈 Yearly return"] --> D
+    C["⏳ Years"] --> D
+    D --> E["🏁 Value at the end<br/>and gain"]
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,color:#0D47A1;
+    classDef step fill:#FFF8E1,stroke:#FB8C00,color:#E65100;
+    classDef out fill:#E8F5E9,stroke:#43A047,color:#1B5E20;
+    class A,B,C input;
+    class D step;
+    class E out;
+```
 
 ```
 value = amount · (1 + r)^t

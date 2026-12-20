@@ -5,7 +5,25 @@ Taxable income, or loss, from one property in one year.
 > [!NOTE]
 > These are estimates for learning, not professional tax advice.
 
+**📑 Contents:** [How it works](#-how-it-works) · [Worked example](#-worked-example) · [Using it](#-using-it) · [Left out](#-left-out) · [Sources](#-sources)
+
 ## 🧮 How it works
+
+```mermaid
+flowchart LR
+    A["🏘️ Rent received"] --> B["➖ Municipal tax"]
+    B --> C["📉 30% standard<br/>deduction"]
+    C --> D["🏦 Home loan<br/>interest"]
+    D --> E["📊 Income or loss<br/>from the property"]
+    E --> F["🔁 Set off up to ₹2 lakh<br/>(old regime)"]
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,color:#0D47A1;
+    classDef step fill:#FFF8E1,stroke:#FB8C00,color:#E65100;
+    classDef out fill:#E8F5E9,stroke:#43A047,color:#1B5E20;
+    class A input;
+    class B,C,D step;
+    class E,F out;
+```
 
 | Step | Let out | Self occupied |
 |---|---|---|

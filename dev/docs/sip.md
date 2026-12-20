@@ -5,7 +5,24 @@ What the same amount invested every month may grow to. The return is your assump
 > [!NOTE]
 > These are illustrations, not investment advice.
 
+**📑 Contents:** [How it works](#-how-it-works) · [Worked example](#-worked-example) · [Using it](#-using-it) · [Left out](#-left-out) · [Sources](#-sources)
+
 ## 🧮 How it works
+
+```mermaid
+flowchart LR
+    A["💸 Monthly amount"] --> D["📐 A × ((1 + i)^n − 1) ÷ i × (1 + i)"]
+    B["📈 Yearly return<br/>÷ 12 = i"] --> D
+    C["⏳ Months n"] --> D
+    D --> E["🏁 Value at the end,<br/>amount invested and gain"]
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,color:#0D47A1;
+    classDef step fill:#FFF8E1,stroke:#FB8C00,color:#E65100;
+    classDef out fill:#E8F5E9,stroke:#43A047,color:#1B5E20;
+    class A,B,C input;
+    class D step;
+    class E out;
+```
 
 With monthly rate `i = r / 12` and `n` months, paid at the **start** of each month:
 

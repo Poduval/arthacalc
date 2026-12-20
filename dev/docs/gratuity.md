@@ -5,7 +5,26 @@ The gratuity due for years of service, and how much of it is free of tax.
 > [!NOTE]
 > These are estimates for learning, not professional tax or legal advice. All rules here are **Secondary** (see `gratuity_secondary` in `rule_sources.csv`).
 
+**📑 Contents:** [How it works](#-how-it-works) · [Worked example](#-worked-example) · [Using it](#-using-it) · [Left out](#-left-out) · [Sources](#-sources)
+
 ## 🧮 How it works
+
+```mermaid
+flowchart LR
+    A["💵 Monthly wages<br/>and years of service"] --> B{"📜 Covered by the<br/>Gratuity Act?"}
+    B -->|Yes| C["15 ÷ 26 × wages × years"]
+    B -->|No| D["½ × wages × years"]
+    C --> E["🏅 Gratuity payable"]
+    D --> E
+    E --> F["🧾 Tax free part:<br/>least of formula, received, ₹20 lakh"]
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,color:#0D47A1;
+    classDef step fill:#FFF8E1,stroke:#FB8C00,color:#E65100;
+    classDef out fill:#E8F5E9,stroke:#43A047,color:#1B5E20;
+    class A input;
+    class B,C,D step;
+    class E,F out;
+```
 
 | Employee | Formula | Years counted |
 |---|---|---|

@@ -5,7 +5,25 @@ Simple or compound interest on an amount, at a rate you supply.
 > [!NOTE]
 > These are estimates for learning, not financial advice.
 
+**📑 Contents:** [How it works](#-how-it-works) · [Worked example](#-worked-example) · [Using it](#-using-it) · [Left out](#-left-out) · [Sources](#-sources)
+
 ## 🧮 How it works
+
+```mermaid
+flowchart LR
+    A["💰 Amount, rate<br/>and years"] --> B{"➗ Simple or<br/>compound?"}
+    B -->|Simple| C["P × r × t"]
+    B -->|Compound| D["P × ((1 + r÷m)^(m×t) − 1)"]
+    C --> E["📈 Interest and<br/>final amount"]
+    D --> E
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,color:#0D47A1;
+    classDef step fill:#FFF8E1,stroke:#FB8C00,color:#E65100;
+    classDef out fill:#E8F5E9,stroke:#43A047,color:#1B5E20;
+    class A input;
+    class B,C,D step;
+    class E out;
+```
 
 With principal `P`, yearly rate `r`, `t` years and `m` additions a year:
 

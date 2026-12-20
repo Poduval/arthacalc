@@ -83,6 +83,21 @@ Money maths made easy. Work out **income tax**, **HRA**, **GST**, **loans** and 
 
 Each calculator is explained on the [reference page](https://poduval.github.io/arthacalc/reference/index.html) of the package website.
 
+```mermaid
+flowchart LR
+    P["📦 arthacalc"] --> T["🧮 Tax<br/>tax_payable · compare_regimes<br/>hra_exemption · house_property_income<br/>late_filing_cost · gratuity_payable"]
+    P --> G["🧾 GST<br/>gst_calculator"]
+    P --> L["🏦 Loans<br/>loan_schedular · schedule"]
+    P --> S["📈 Savings<br/>interest_value · lumpsum_value<br/>sip_value · cagr"]
+    L -.->|home-loan interest| T
+    HRA["🏠 hra_exemption"] -.->|exempt_HRA| T
+
+    classDef root fill:#E3F2FD,stroke:#1E88E5,color:#0D47A1;
+    classDef grp fill:#FFF8E1,stroke:#FB8C00,color:#E65100;
+    class P root;
+    class T,G,L,S grp;
+```
+
 ---
 
 ## 📦 Installation
@@ -329,6 +344,8 @@ cagr(100000, end_value = 200000, years = 5)
 tax_payable(1000000, tax_regime = "old", age = 65)
 ```
 
+<img src="man/figures/investment-growth.png" alt="Line chart: Rs 10,000 a month at 12% a year grows to about Rs 1 crore in 20 years, against Rs 24 lakh put in." width="100%" />
+
 The rules and what is left out are in the [concept notes](https://github.com/Poduval/arthacalc/blob/main/dev/docs/README.md).
 
 ---
@@ -427,10 +444,10 @@ The legal rate depends on the HSN (goods) or SAC (services) code of the item. Th
 timeline
     title arthacalc journey
     section Done
-        v0.0.1 : 🧮 Income tax calculator : 🧾 GST calculator : 📊 Summary and charts
+        v0.0.1 : 🧮 Income tax calculator : 🧾 GST calculator : 📊 Summary and charts : 📘 Getting-started guide
     section Planned
         Calculators : 🧮 Advance tax : 📉 Capital gains
-        Insights : 📘 Guides and cheat sheet
+        Insights : 🧾 Cheat sheet and idea guide
         References : 🔗 Links to official rules
 ```
 
@@ -441,7 +458,8 @@ timeline
 - [x] 🏦 Loan, house property, late filing, gratuity, interest and investment calculators
 - [ ] 🧮 Advance tax and 📉 capital gains
 - [x] 📊 `summary()` and `plot()` methods
-- [ ] 📘 Vignettes (guides with examples) and a cheat sheet
+- [x] 📘 A getting-started vignette (guide with examples)
+- [ ] 🧾 A cheat sheet and a vignette on the ideas behind the package
 
 More calculators are being considered, such as advance tax, capital gains and retirement. See the [full calculator to-do list](https://github.com/Poduval/arthacalc/blob/main/dev/todos/calculators.md).
 
@@ -462,6 +480,7 @@ More calculators are being considered, such as advance tax, capital gains and re
 |---|---|
 | 🧾 Understand the tax rules used here | [Income tax notes](https://github.com/Poduval/arthacalc/blob/main/dev/docs/income-tax.md) |
 | 🧾 Understand the GST rules used here | [GST concept note](https://github.com/Poduval/arthacalc/blob/main/dev/docs/gst.md) |
+| 🚀 Follow a guided tour with examples | [Getting started](https://poduval.github.io/arthacalc/articles/getting-started.html) |
 | 💡 Read the idea behind each calculator | [Concept notes](https://github.com/Poduval/arthacalc/blob/main/dev/docs/README.md) |
 | 🆕 See what changed | [Change log](https://github.com/Poduval/arthacalc/blob/main/NEWS.md) |
 

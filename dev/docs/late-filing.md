@@ -5,7 +5,26 @@ What a late income tax return costs in fee and interest.
 > [!NOTE]
 > These are estimates for learning, not professional tax advice.
 
+**📑 Contents:** [How it works](#-how-it-works) · [Worked example](#-worked-example) · [Using it](#-using-it) · [Left out](#-left-out) · [Sources](#-sources)
+
 ## 🧮 How it works
+
+```mermaid
+flowchart LR
+    A["📅 Filing date<br/>and due date"] --> B["⏱️ Months late"]
+    C["💼 Total income"] --> D["💸 Fee under 234F"]
+    B --> E["📈 Interest under 234A<br/>1% a month"]
+    F["🧾 Tax unpaid"] --> E
+    D --> G["⏰ Cost of<br/>filing late"]
+    E --> G
+
+    classDef input fill:#E3F2FD,stroke:#1E88E5,color:#0D47A1;
+    classDef step fill:#FFF8E1,stroke:#FB8C00,color:#E65100;
+    classDef out fill:#E8F5E9,stroke:#43A047,color:#1B5E20;
+    class A,C,F input;
+    class B,D,E step;
+    class G out;
+```
 
 | Part | Rule | Label |
 |---|---|---|
