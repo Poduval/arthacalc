@@ -240,11 +240,11 @@ tax_payable.data.frame <- function(x, ...) {
 
   if (length(investment_declarations) > 0) {
     labelled <- lapply(investment_declarations, function(column) {
-      # formatC() takes the whole column at once; trimws() drops its padding
-      amount <- trimws(
-        formatC(as.numeric(x[[column]]), digits = 7, format = "fg")
-      )
-      paste0(sub("^declared_", "", column), ":", amount)
+      # formatC() takes the distinct amounts at once; trimws() drops its padding
+      amount <- as.numeric(x[[column]])
+      distinct <- unique(amount)
+      text <- trimws(formatC(distinct, digits = 7, format = "fg"))
+      paste0(sub("^declared_", "", column), ":", text[match(amount, distinct)])
     })
     output$investments_declared <- do.call(paste, c(labelled, sep = ","))
 
@@ -255,12 +255,18 @@ tax_payable.data.frame <- function(x, ...) {
   }
 
   # calculation of payable tax ====
-  key_vars <- c("tax_regime", "financial_year", "age_from")
   x$age_from <- if (has_age) senior_age_from(x$age) else rep(0, n)
 
   ## rules for each regime and financial year present ====
   ## one pass per rule set, not per row, so large inputs stay fast
-  rule_set <- paste(x$tax_regime, x$financial_year, x$age_from)
+  regime_code <- match(x$tax_regime, unique(x$tax_regime))
+  year_code <- match(x$financial_year, unique(x$financial_year))
+  age_code <- match(x$age_from, unique(x$age_from))
+  rule_set <- factor(
+    regime_code +
+      max(regime_code) * (year_code - 1L) +
+      max(regime_code) * max(year_code) * (age_code - 1L)
+  )
   groups <- split(seq_len(n), rule_set)
   rules <- lapply(groups, function(rows) {
     first <- rows[1]
@@ -275,18 +281,15 @@ tax_payable.data.frame <- function(x, ...) {
     result
   }
 
-  # the single value rules, one row per rule set, joined on once
-  limits <- do.call(
-    rbind,
-    lapply(names(groups), function(set) {
-      first <- groups[[set]][1]
-      cbind(x[first, key_vars], rules[[set]]$limits)
-    })
-  )
+  # the single value rules, one row per rule set, copied to each of its rows
+  limits <- do.call(rbind, lapply(rules, function(set) set$limits))
+  set_of_row <- as.integer(rule_set)
+  for (rule in names(limits)) {
+    x[[rule]] <- limits[[rule]][set_of_row]
+  }
 
   ## standard deduction ====
   xx <- x |>
-    plyr::join(limits, by = key_vars, type = "left") |>
     plyr::mutate(
       limit_under_basic_exmption = standard_deduction,
       taxable_amount = less_deduction(annual_income, limit_under_basic_exmption)
@@ -646,6 +649,14 @@ stop_unsupported <- function(value, name, supported) {
 #' @keywords internal
 #'
 tax_rules <- function(regime, financial_year, age_from = 0) {
+  remembered(
+    paste("tax_rules", regime, financial_year, age_from),
+    function() work_out_tax_rules(regime, financial_year, age_from)
+  )
+}
+
+# the work behind `tax_rules()`, done once for each regime, year and age band
+work_out_tax_rules <- function(regime, financial_year, age_from) {
   as_on <- as.Date(paste0(financial_year, "-04-01"))
   in_force <- function(table) {
     d <- rule_lookup(table, as_on)
@@ -675,6 +686,11 @@ tax_rules <- function(regime, financial_year, age_from = 0) {
 #' @export
 #'
 supported_years <- function() {
+  remembered("supported_years", work_out_supported_years)
+}
+
+# the work behind `supported_years()`, done once
+work_out_supported_years <- function() {
   year <- function(date) as.integer(format(date, "%Y"))
   years <- seq(
     min(year(tax_slabs$effective_from)),
@@ -746,8 +762,9 @@ compare_regimes.data.frame <- function(x, ...) {
   if ("tax_regime" %in% names(x)) {
     warning("Ignoring `tax_regime`: both regimes are worked out")
   }
-  new <- tax_payable.data.frame(replace_regime(x, "new"))
-  old <- tax_payable.data.frame(replace_regime(x, "old"))
+  taxes <- regime_taxes(x)
+  new <- taxes$new
+  old <- taxes$old
 
   allowed <- function(column) {
     value <- if (column %in% names(old)) old[[column]] else rep(0, nrow(old))
@@ -772,6 +789,20 @@ compare_regimes.data.frame <- function(x, ...) {
     )
   )
   structure(output, class = c("REGIME", "data.frame"))
+}
+
+#' The same taxpayers under both regimes
+#' @description the two runs of [tax_payable()] that [compare_regimes()] and the
+#'   tax insights need, without the break-even search that only the first wants
+#' @param x input of `tax_payable()`; any `tax_regime` column is not used
+#' @return a list of `new` and `old`, each the result of [tax_payable()]
+#' @keywords internal
+#'
+regime_taxes <- function(x) {
+  list(
+    new = tax_payable.data.frame(replace_regime(x, "new")),
+    old = tax_payable.data.frame(replace_regime(x, "old"))
+  )
 }
 
 #' The same taxpayers under one regime
@@ -815,24 +846,50 @@ break_even_deduction <- function(income, financial_year, target, age) {
   if (length(known) == 0) {
     return(result)
   }
-  reaches <- function(deduction) {
+  # tax over the target at each deduction: it reaches the target at 0.005 or less
+  excess <- function(rows, deduction) {
     old <- tax_payable.data.frame(data.frame(
-      id = seq_along(known),
-      annual_income = pmax(0, income[known] - deduction),
-      financial_year = financial_year[known],
+      id = seq_along(rows),
+      annual_income = pmax(0, income[known][rows] - deduction),
+      financial_year = financial_year[known][rows],
       tax_regime = "old",
-      age = age[known]
+      age = age[known][rows]
     ))
-    old$tax_value <= target[known] + 0.005
+    old$tax_value - target[known][rows]
   }
-  # `low` never reaches the target and `high` always does
-  low <- rep(-1, length(known))
+  # `low` never reaches the target and `high` always does (no income, no tax). A
+  # row that needs no deduction is settled by the first pass; only the rows not
+  # yet narrowed to one rupee are worked out again.
+  low <- rep(0, length(known))
   high <- ceiling(income[known])
-  while (any(high - low > 1)) {
-    middle <- ifelse(high - low > 1, floor((low + high) / 2), high)
-    enough <- reaches(middle)
-    high <- ifelse(enough, middle, high)
-    low <- ifelse(enough, low, middle)
+  excess_low <- excess(seq_along(known), 0)
+  excess_high <- -target[known]
+  settled <- excess_low <= 0.005
+  high[settled] <- 0
+  open <- which(!settled & high - low > 1)
+  pass <- 0
+  while (length(open) > 0) {
+    pass <- pass + 1
+    below <- low[open]
+    above <- high[open]
+    # Tax is nearly a straight line between its breakpoints, so aim for where
+    # the line through both ends crosses the target; halve every third pass so
+    # that a jump in the tax cannot slow the search. The bracket, not the
+    # guess, decides the answer, so it is the same whichever guess is used.
+    guess <- if (pass %% 3 == 0) {
+      floor((below + above) / 2)
+    } else {
+      share <- excess_low[open] / (excess_low[open] - excess_high[open])
+      floor(below + (above - below) * share)
+    }
+    guess <- pmin(pmax(guess, below + 1), above - 1)
+    gap <- excess(open, guess)
+    enough <- gap <= 0.005
+    high[open[enough]] <- guess[enough]
+    excess_high[open[enough]] <- gap[enough]
+    low[open[!enough]] <- guess[!enough]
+    excess_low[open[!enough]] <- gap[!enough]
+    open <- open[high[open] - low[open] > 1]
   }
   result[known] <- high
   result
@@ -1590,10 +1647,8 @@ tax_insights <- function(x, margin = 50000) {
   n <- nrow(result)
 
   # saving by moving to the cheaper regime; any warning was given above
-  both <- suppressWarnings(compare_regimes.data.frame(
-    x[names(x) != "tax_regime"]
-  ))
-  saving <- result$tax_value - pmin(both$tax_new, both$tax_old)
+  both <- suppressWarnings(regime_taxes(x[names(x) != "tax_regime"]))
+  saving <- result$tax_value - pmin(both$new$tax_value, both$old$tax_value)
   cheaper <- which(saving > 0.005)
 
   room <- rep(0, n)
@@ -1625,11 +1680,12 @@ tax_insights <- function(x, margin = 50000) {
       rules$limits$rebate_87a_income_limit,
       rules$surcharges$income_min
     )
-    near[rows] <- vapply(
-      result$taxable_amount[rows],
-      function(amount) any(abs(amount - thresholds) <= margin),
-      logical(1)
-    )
+    amount <- result$taxable_amount[rows]
+    close <- logical(length(rows))
+    for (threshold in thresholds) {
+      close <- close | (abs(amount - threshold) <= margin) %in% TRUE
+    }
+    near[rows] <- close
   }
   unused <- which(room > 0 & result$tax_value > 0)
   near <- which(near)
@@ -1970,8 +2026,8 @@ relief_points <- function(
     x <- base("new", incomes)
     x$id <- seq_along(incomes)
     x$tax_regime <- NULL
-    both <- suppressWarnings(compare_regimes.data.frame(x))
-    both$tax_new - both$tax_old
+    both <- suppressWarnings(regime_taxes(x))
+    both$new$tax_value - both$old$tax_value
   }
   grid <- seq(0, 5e7, by = 50000)
   sign_now <- sign(gap(grid))

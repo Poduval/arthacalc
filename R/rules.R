@@ -32,7 +32,35 @@ rule_lookup <- function(table, as_on) {
   }
   keys <- intersect(c("rule", "regime", "age_from", "rate"), names(d))
   recorded <- as.numeric(d$recorded_on)
-  d[recorded == stats::ave(recorded, d[keys], FUN = max), ]
+  # the latest `recorded_on` of each rule, from one sort: no grouping machinery
+  label <- do.call(paste, c(unname(as.list(d[keys])), sep = "\r"))
+  group <- match(label, label)
+  by_group <- order(group, recorded)
+  last <- !duplicated(group[by_group], fromLast = TRUE)
+  latest <- numeric(length(recorded))
+  latest[group[by_group][last]] <- recorded[by_group][last]
+  d[recorded == latest[group], ]
+}
+
+# What is worked out from the rule tables stays the same while the package is
+# loaded, so it is worked out once (see `remembered()`).
+rule_cache <- new.env(parent = emptyenv())
+
+#' Keep a result that cannot change while the package is loaded
+#' @description the rule tables are fixed data, so what is worked out from them
+#' for one regime and year need not be worked out again on every call
+#' @param key a single string naming the result
+#' @param compute a function of no arguments, called on the first request
+#' @return what `compute()` returned the first time
+#' @keywords internal
+#' @noRd
+remembered <- function(key, compute) {
+  found <- rule_cache[[key]]
+  if (is.null(found)) {
+    found <- compute()
+    rule_cache[[key]] <- found
+  }
+  found
 }
 
 #' Version of the rule data
