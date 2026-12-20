@@ -16,6 +16,10 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with arthacalc</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -64,6 +68,908 @@ slabs apply), <code>rule</code> (<code>slab</code>, <code>surcharge</code> or a 
 <code>source_id</code>, <code>title</code>, <code>url</code> and <code>label</code></p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">tax_rates_used</span><span class="op">(</span><span class="fu"><a href="tax_payable.html">tax_payable</a></span><span class="op">(</span><span class="fl">1500000</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    financial_year regime age_from                         rule income_min</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            2026    new        0                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2            2026    new        0                         slab    4.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3            2026    new        0                         slab    8.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4            2026    new        0                         slab    1.2e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5            2026    new        0                         slab    1.6e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6            2026    new        0                         slab    2.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7            2026    new        0                         slab    2.4e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8            2026    new        0                    surcharge    5.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9            2026    new        0                    surcharge    1.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10           2026    new        0                    surcharge    2.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11           2026    new        0           standard_deduction         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12           2026    new        0               rebate_87a_max         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13           2026    new        0      rebate_87a_income_limit         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14           2026    new        0   rebate_87a_marginal_relief         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15           2026    new        0                    cess_rate         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16           2026    new        0      employer_nps_rate_other         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17           2026    new        0 employer_nps_rate_government         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    income_max   value effective_from effective_to             source_id</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1      400000 0.0e+00     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      800000 5.0e-02     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     1200000 1.0e-01     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     1600000 1.5e-01     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     2000000 2.0e-01     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     2400000 2.5e-01     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7          NA 3.0e-01     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8          NA 1.0e-01     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9          NA 1.5e-01     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10         NA 2.5e-01     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11         NA 7.5e+04     2024-04-01   2027-03-31      cleartax_apr2024</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12         NA 6.0e+04     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13         NA 1.2e+06     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14         NA 1.0e+00     2024-04-01   2027-03-31       cleartax_115bac</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15         NA 4.0e-02     2023-04-01   2027-03-31       itd_computation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16         NA 1.4e-01     2026-04-01   2027-03-31 businesstoday_nps2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17         NA 1.4e-01     2026-04-01   2027-03-31 businesstoday_nps2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                title</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1              Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2              Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3              Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4              Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5              Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6              Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7              Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                 No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                 No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                Changes from April 2024 (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12             Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13             Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14               Section 115BAC explained (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15                Computation of tax for individuals</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 Employer NPS in tax year 2026-27 (Business Today)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 Employer NPS in tax year 2026-27 (Business Today)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                                                          url</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                                                                                                                                                                      &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                                                                                                                  https://cleartax.in/s/income-tax-changes-from-april-2024</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12           https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13           https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14                                                                                                     https://cleartax.in/s/section-115bac-features-new-tax-regime-benefits</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15                                                                                                   https://www.incometaxindia.gov.in/w/computation-of-tax-for-individual-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16 https://businesstoday.in/personal-finance/retirement-planning/story/how-employer-contributions-to-nps-can-push-effective-tax-free-income-to-rs13-5-lakh-536714-2026-06-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17 https://businesstoday.in/personal-finance/retirement-planning/story/how-employer-contributions-to-nps-can-push-effective-tax-free-income-to-rs13-5-lakh-536714-2026-06-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         label</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17  Secondary</span>
+<span class="r-in"><span><span class="fu">tax_rates_used</span><span class="op">(</span>age <span class="op">=</span> <span class="fl">65</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     financial_year regime age_from                         rule income_min</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1               NA    new        0                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2               NA    new        0                         slab    3.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3               NA    new        0                         slab    6.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4               NA    new        0                         slab    9.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5               NA    new        0                         slab    1.2e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6               NA    new        0                         slab    1.5e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7               NA    new        0                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8               NA    new        0                         slab    3.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9               NA    new        0                         slab    7.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10              NA    new        0                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11              NA    new        0                         slab    1.2e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12              NA    new        0                         slab    1.5e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13              NA    new        0                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14              NA    new        0                         slab    4.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15              NA    new        0                         slab    8.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16              NA    new        0                         slab    1.2e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17              NA    new        0                         slab    1.6e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18              NA    new        0                         slab    2.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19              NA    new        0                         slab    2.4e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20              NA    new        0                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21              NA    new        0                         slab    4.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22              NA    new        0                         slab    8.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23              NA    new        0                         slab    1.2e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24              NA    new        0                         slab    1.6e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25              NA    new        0                         slab    2.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26              NA    new        0                         slab    2.4e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27              NA    old        0                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28              NA    old        0                         slab    2.5e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29              NA    old        0                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30              NA    old        0                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31              NA    old        0                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32              NA    old        0                         slab    2.5e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33              NA    old        0                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34              NA    old        0                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35              NA    old        0                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36              NA    old        0                         slab    2.5e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37              NA    old        0                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38              NA    old        0                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 39              NA    old        0                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 40              NA    old        0                         slab    2.5e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 41              NA    old        0                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 42              NA    old        0                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 43              NA    new        0                    surcharge    5.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 44              NA    new        0                    surcharge    5.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 45              NA    new        0                    surcharge    1.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46              NA    new        0                    surcharge    1.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 47              NA    new        0                    surcharge    2.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 48              NA    new        0                    surcharge    2.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 49              NA    new        0                    surcharge    5.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50              NA    new        0                    surcharge    1.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 51              NA    new        0                    surcharge    2.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 52              NA    new        0                    surcharge    5.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 53              NA    new        0                    surcharge    1.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 54              NA    new        0                    surcharge    2.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 55              NA    old        0                    surcharge    5.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 56              NA    old        0                    surcharge    5.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 57              NA    old        0                    surcharge    1.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 58              NA    old        0                    surcharge    1.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 59              NA    old        0                    surcharge    2.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 60              NA    old        0                    surcharge    2.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 61              NA    old        0                    surcharge    5.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 62              NA    old        0                    surcharge    5.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 63              NA    old        0                    surcharge    5.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 64              NA    old        0                    surcharge    1.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 65              NA    old        0                    surcharge    2.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 66              NA    old        0                    surcharge    5.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 67              NA    old        0                    surcharge    5.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 68              NA    old        0                    surcharge    1.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 69              NA    old        0                    surcharge    2.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 70              NA    old        0                    surcharge    5.0e+07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 71              NA    new        0           standard_deduction         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 72              NA    new        0           standard_deduction         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 73              NA    old        0           standard_deduction         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 74              NA    new        0               rebate_87a_max         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 75              NA    new        0               rebate_87a_max         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 76              NA    new        0               rebate_87a_max         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 77              NA    new        0      rebate_87a_income_limit         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 78              NA    new        0      rebate_87a_income_limit         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 79              NA    new        0      rebate_87a_income_limit         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 80              NA    new        0      rebate_87a_income_limit         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 81              NA    new        0   rebate_87a_marginal_relief         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 82              NA    new        0   rebate_87a_marginal_relief         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 83              NA    old        0               rebate_87a_max         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 84              NA    old        0               rebate_87a_max         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 85              NA    old        0               rebate_87a_max         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 86              NA    old        0               rebate_87a_max         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 87              NA    old        0      rebate_87a_income_limit         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 88              NA    old        0      rebate_87a_income_limit         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 89              NA    old        0      rebate_87a_income_limit         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90              NA    old        0      rebate_87a_income_limit         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 91              NA    old        0   rebate_87a_marginal_relief         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 92              NA    new        0                    cess_rate         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 93              NA    old        0                    cess_rate         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 94              NA    old        0                deduction_NPS         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 95              NA    old        0                deduction_NPS         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 96              NA    old        0                deduction_NPS         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 97              NA    old        0                deduction_NPS         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 98              NA    old        0                deduction_80C         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 99              NA    old        0                deduction_80C         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 100             NA    old        0                deduction_80C         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 101             NA    old        0                deduction_80C         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 102             NA    old        0                deduction_80D         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 103             NA    old        0                deduction_80D         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 104             NA    old        0                deduction_80D         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 105             NA    old        0                deduction_80D         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 106             NA    old        0                deduction_24B         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 107             NA    old        0                deduction_24B         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 108             NA    old        0                deduction_24B         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 109             NA    old        0                deduction_24B         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 110             NA    old        0              deduction_80TTA         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 111             NA    old        0              deduction_80TTA         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 112             NA    old        0              deduction_80TTA         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 113             NA    new        0      employer_nps_rate_other         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 114             NA    new        0      employer_nps_rate_other         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 115             NA    new        0      employer_nps_rate_other         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 116             NA    new        0      employer_nps_rate_other         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 117             NA    new        0 employer_nps_rate_government         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 118             NA    new        0 employer_nps_rate_government         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 119             NA    new        0 employer_nps_rate_government         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 120             NA    new        0 employer_nps_rate_government         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 121             NA    old        0      employer_nps_rate_other         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 122             NA    old        0      employer_nps_rate_other         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 123             NA    old        0      employer_nps_rate_other         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 124             NA    old        0      employer_nps_rate_other         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 125             NA    old        0 employer_nps_rate_government         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 126             NA    old        0 employer_nps_rate_government         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 127             NA    old        0 employer_nps_rate_government         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 128             NA    old        0 employer_nps_rate_government         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 129             NA    old        0              deduction_80TTB         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 130             NA    old        0              deduction_80TTB         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 131             NA    old        0              deduction_80TTB         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 132             NA    old        0              deduction_80TTB         NA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 133             NA    old       60                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 134             NA    old       60                         slab    3.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 135             NA    old       60                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 136             NA    old       60                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 137             NA    old       80                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 138             NA    old       80                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 139             NA    old       80                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 140             NA    old       60                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 141             NA    old       60                         slab    3.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 142             NA    old       60                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 143             NA    old       60                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 144             NA    old       80                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 145             NA    old       80                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 146             NA    old       80                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 147             NA    old       60                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 148             NA    old       60                         slab    3.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 149             NA    old       60                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 150             NA    old       60                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 151             NA    old       80                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 152             NA    old       80                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 153             NA    old       80                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 154             NA    old       60                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 155             NA    old       60                         slab    3.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 156             NA    old       60                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 157             NA    old       60                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 158             NA    old       80                         slab    0.0e+00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 159             NA    old       80                         slab    5.0e+05</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 160             NA    old       80                         slab    1.0e+06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     income_max    value effective_from effective_to             source_id</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       300000 0.00e+00     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2       600000 5.00e-02     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3       900000 1.00e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4      1200000 1.50e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5      1500000 2.00e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6           NA 3.00e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7       300000 0.00e+00     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8       700000 5.00e-02     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9      1000000 1.00e-01     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10     1200000 1.50e-01     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11     1500000 2.00e-01     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12          NA 3.00e-01     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13      400000 0.00e+00     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14      800000 5.00e-02     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15     1200000 1.00e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16     1600000 1.50e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17     2000000 2.00e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18     2400000 2.50e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19          NA 3.00e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20      400000 0.00e+00     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21      800000 5.00e-02     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22     1200000 1.00e-01     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23     1600000 1.50e-01     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24     2000000 2.00e-01     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25     2400000 2.50e-01     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26          NA 3.00e-01     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27      250000 0.00e+00     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28      500000 5.00e-02     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29     1000000 2.00e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30          NA 3.00e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31      250000 0.00e+00     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32      500000 5.00e-02     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33     1000000 2.00e-01     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34          NA 3.00e-01     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35      250000 0.00e+00     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36      500000 5.00e-02     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37     1000000 2.00e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38          NA 3.00e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 39      250000 0.00e+00     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 40      500000 5.00e-02     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 41     1000000 2.00e-01     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 42          NA 3.00e-01     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 43          NA 1.00e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 44          NA 1.00e-01     2024-04-01   2025-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 45          NA 1.50e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46          NA 1.50e-01     2024-04-01   2025-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 47          NA 2.50e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 48          NA 2.50e-01     2024-04-01   2025-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 49          NA 1.00e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50          NA 1.50e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 51          NA 2.50e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 52          NA 1.00e-01     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 53          NA 1.50e-01     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 54          NA 2.50e-01     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 55          NA 1.00e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 56          NA 1.00e-01     2024-04-01   2025-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 57          NA 1.50e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 58          NA 1.50e-01     2024-04-01   2025-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 59          NA 2.50e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 60          NA 2.50e-01     2024-04-01   2025-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 61          NA 3.70e-01     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 62          NA 3.70e-01     2024-04-01   2025-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 63          NA 1.00e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 64          NA 1.50e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 65          NA 2.50e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 66          NA 3.70e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 67          NA 1.00e-01     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 68          NA 1.50e-01     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 69          NA 2.50e-01     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 70          NA 3.70e-01     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 71          NA 5.00e+04     2023-04-01   2024-03-31       cleartax_115bac</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 72          NA 7.50e+04     2024-04-01   2027-03-31      cleartax_apr2024</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 73          NA 5.00e+04     2023-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 74          NA 2.50e+04     2023-04-01   2025-03-31       cleartax_115bac</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 75          NA 6.00e+04     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 76          NA 6.00e+04     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 77          NA 7.00e+05     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 78          NA 7.00e+05     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 79          NA 1.20e+06     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 80          NA 1.20e+06     2026-04-01   2027-03-31     upstox_budget2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 81          NA 1.00e+00     2023-04-01   2024-03-31     highlights_fa2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 82          NA 1.00e+00     2024-04-01   2027-03-31       cleartax_115bac</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 83          NA 1.25e+04     2023-04-01   2024-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 84          NA 1.25e+04     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 85          NA 1.25e+04     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 86          NA 1.25e+04     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 87          NA 5.00e+05     2023-04-01   2024-03-31           memo_fb2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 88          NA 5.00e+05     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 89          NA 5.00e+05     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90          NA 5.00e+05     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 91          NA 0.00e+00     2023-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 92          NA 4.00e-02     2023-04-01   2027-03-31       itd_computation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 93          NA 4.00e-02     2023-04-01   2027-03-31       itd_computation</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 94          NA 5.00e+04     2023-04-01   2024-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 95          NA 5.00e+04     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 96          NA 5.00e+04     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 97          NA 5.00e+04     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 98          NA 1.50e+05     2023-04-01   2024-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 99          NA 1.50e+05     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 100         NA 1.50e+05     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 101         NA 1.50e+05     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 102         NA 1.00e+05     2023-04-01   2024-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 103         NA 1.00e+05     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 104         NA 1.00e+05     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 105         NA 1.00e+05     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 106         NA 2.00e+05     2023-04-01   2024-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 107         NA 2.00e+05     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 108         NA 2.00e+05     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 109         NA 2.00e+05     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 110         NA 1.00e+04     2023-04-01   2025-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 111         NA 1.00e+04     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 112         NA 1.00e+04     2026-04-01   2027-03-31              unlisted</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 113         NA 1.00e-01     2023-04-01   2024-03-31 businesstoday_nps2024</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 114         NA 1.40e-01     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 115         NA 1.40e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 116         NA 1.40e-01     2026-04-01   2027-03-31 businesstoday_nps2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 117         NA 1.40e-01     2023-04-01   2024-03-31 businesstoday_nps2024</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 118         NA 1.40e-01     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 119         NA 1.40e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 120         NA 1.40e-01     2026-04-01   2027-03-31 businesstoday_nps2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 121         NA 1.00e-01     2023-04-01   2024-03-31 businesstoday_nps2024</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 122         NA 1.00e-01     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 123         NA 1.00e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 124         NA 1.00e-01     2026-04-01   2027-03-31 businesstoday_nps2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 125         NA 1.40e-01     2023-04-01   2024-03-31 businesstoday_nps2024</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 126         NA 1.40e-01     2024-04-01   2025-03-31            itd_ay2526</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 127         NA 1.40e-01     2025-04-01   2026-03-31            itd_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 128         NA 1.40e-01     2026-04-01   2027-03-31 businesstoday_nps2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 129         NA 5.00e+04     2023-04-01   2024-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 130         NA 5.00e+04     2024-04-01   2025-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 131         NA 5.00e+04     2025-04-01   2026-03-31     itd_senior_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 132         NA 5.00e+04     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 133     300000 0.00e+00     2023-04-01   2024-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 134     500000 5.00e-02     2023-04-01   2024-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 135    1000000 2.00e-01     2023-04-01   2024-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 136         NA 3.00e-01     2023-04-01   2024-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 137     500000 0.00e+00     2023-04-01   2024-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 138    1000000 2.00e-01     2023-04-01   2024-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 139         NA 3.00e-01     2023-04-01   2024-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 140     300000 0.00e+00     2024-04-01   2025-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 141     500000 5.00e-02     2024-04-01   2025-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 142    1000000 2.00e-01     2024-04-01   2025-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 143         NA 3.00e-01     2024-04-01   2025-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 144     500000 0.00e+00     2024-04-01   2025-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 145    1000000 2.00e-01     2024-04-01   2025-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 146         NA 3.00e-01     2024-04-01   2025-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 147     300000 0.00e+00     2025-04-01   2026-03-31     itd_senior_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 148     500000 5.00e-02     2025-04-01   2026-03-31     itd_senior_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 149    1000000 2.00e-01     2025-04-01   2026-03-31     itd_senior_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 150         NA 3.00e-01     2025-04-01   2026-03-31     itd_senior_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 151     500000 0.00e+00     2025-04-01   2026-03-31     itd_senior_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 152    1000000 2.00e-01     2025-04-01   2026-03-31     itd_senior_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 153         NA 3.00e-01     2025-04-01   2026-03-31     itd_senior_ay2627</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 154     300000 0.00e+00     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 155     500000 5.00e-02     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 156    1000000 2.00e-01     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 157         NA 3.00e-01     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 158     500000 0.00e+00     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 159    1000000 2.00e-01     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 160         NA 3.00e-01     2026-04-01   2027-03-31      cleartax_old_new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                       title</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1              Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2              Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3              Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4              Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5              Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6              Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                          Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                          Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                          Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20                    Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21                    Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22                    Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23                    Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24                    Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25                    Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26                    Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 39                             Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 40                             Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 41                             Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 42                             Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 43             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 44                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 45             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 47             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 48                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 49                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 51                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 52                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 53                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 54                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 55             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 56                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 57             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 58                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 59             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 60                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 61             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 62                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 63                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 64                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 65                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 66                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 67                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 68                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 69                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 70                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 71                      Section 115BAC explained (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 72                       Changes from April 2024 (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 73                             Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 74                      Section 115BAC explained (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 75                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 76                    Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 77             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 78                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 79                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 80                    Budget 2026: slabs unchanged (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 81  Highlights of Finance Act, 2023 (Income Tax Department)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 82                      Section 115BAC explained (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 83                             Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 84                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 85                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 86                             Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 87             Memorandum explaining the Finance Bill, 2023</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 88                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 89                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90                             Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 91                             Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 92                       Computation of tax for individuals</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 93                       Computation of tax for individuals</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 94                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 95                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 96                         Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 97                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 98                       No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 99                         Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 100                        Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 101                      No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 102                      No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 103                        Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 104                        Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 105                      No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 106                      No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 107                        Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 108                        Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 109                      No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 110                      No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 111                        Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 112                      No source recorded for this period</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 113  Budget 2024 raises employer NPS limit (Business Today)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 114                        Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 115                        Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 116       Employer NPS in tax year 2026-27 (Business Today)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 117  Budget 2024 raises employer NPS limit (Business Today)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 118                        Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 119                        Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 120       Employer NPS in tax year 2026-27 (Business Today)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 121  Budget 2024 raises employer NPS limit (Business Today)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 122                        Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 123                        Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 124       Employer NPS in tax year 2026-27 (Business Today)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 125  Budget 2024 raises employer NPS limit (Business Today)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 126                        Salaried individuals, AY 2025-26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 127                        Salaried individuals, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 128       Employer NPS in tax year 2026-27 (Business Today)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 129                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 130                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 131            Senior and super senior citizens, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 132                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 133                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 134                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 135                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 136                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 137                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 138                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 139                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 140                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 141                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 142                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 143                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 144                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 145                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 146                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 147            Senior and super senior citizens, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 148            Senior and super senior citizens, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 149            Senior and super senior citizens, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 150            Senior and super senior citizens, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 151            Senior and super senior citizens, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 152            Senior and super senior citizens, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 153            Senior and super senior citizens, AY 2026-27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 154                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 155                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 156                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 157                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 158                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 159                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 160                            Old vs new regime (ClearTax)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                                                                           url</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                                                                                                   https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                                                                                                   https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                                                                                                   https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                                                                                                                   https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                                                                                                   https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                                                                                                                   https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                                                                                               https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                                                                                                               https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                                                               https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20                            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21                            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22                            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23                            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24                            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25                            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26                            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 39                                                                                                                                     https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 40                                                                                                                                     https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 41                                                                                                                                     https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 42                                                                                                                                     https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 43                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 44                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 45                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 47                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 48                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 49                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 51                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 52                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 53                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 54                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 55                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 56                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 57                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 58                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 59                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 60                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 61                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 62                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 63                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 64                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 65                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 66                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 67                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 68                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 69                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 70                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 71                                                                                                                      https://cleartax.in/s/section-115bac-features-new-tax-regime-benefits</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 72                                                                                                                                   https://cleartax.in/s/income-tax-changes-from-april-2024</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 73                                                                                                                                     https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 74                                                                                                                      https://cleartax.in/s/section-115bac-features-new-tax-regime-benefits</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 75                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 76                            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 77                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 78                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 79                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 80                            https://upstox.com/news/personal-finance/tax/budget-2026-no-change-in-income-tax-slab-this-year-here-are-the-details-of-new-and-old-tax-regimes/article-188679/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 81                                                         https://www.incometaxindia.gov.in/documents/20117/14614782/Highlights-of-Finance-Act-2023.pdf/60ae4c1d-f3df-f820-b8ef-f7d795ddc767</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 82                                                                                                                      https://cleartax.in/s/section-115bac-features-new-tax-regime-benefits</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 83                                                                                                                                     https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 84                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 85                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 86                                                                                                                                     https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 87                                                                                                                                  https://www.indiabudget.gov.in/budget2023-24/doc/memo.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 88                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 89                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90                                                                                                                                     https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 91                                                                                                                                     https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 92                                                                                                                    https://www.incometaxindia.gov.in/w/computation-of-tax-for-individual-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 93                                                                                                                    https://www.incometaxindia.gov.in/w/computation-of-tax-for-individual-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 94                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 95                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 96                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 97                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 98                                                                                                                                                                                       &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 99                                                                                                              https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 100                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 101                                                                                                                                                                                      &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 102                                                                                                                                                                                      &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 103                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 104                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 105                                                                                                                                                                                      &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 106                                                                                                                                                                                      &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 107                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 108                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 109                                                                                                                                                                                      &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 110                                                                                                                                                                                      &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 111                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 112                                                                                                                                                                                      &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 113 https://www.businesstoday.in/union-budget/story/union-budget-2024-nps-contribution-limit-for-employers-in-private-sector-raised-to-14-from-10-of-employees-basic-salary-438364-2024-07-23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 114                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 115                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 116                 https://businesstoday.in/personal-finance/retirement-planning/story/how-employer-contributions-to-nps-can-push-effective-tax-free-income-to-rs13-5-lakh-536714-2026-06-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 117 https://www.businesstoday.in/union-budget/story/union-budget-2024-nps-contribution-limit-for-employers-in-private-sector-raised-to-14-from-10-of-employees-basic-salary-438364-2024-07-23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 118                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 119                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 120                 https://businesstoday.in/personal-finance/retirement-planning/story/how-employer-contributions-to-nps-can-push-effective-tax-free-income-to-rs13-5-lakh-536714-2026-06-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 121 https://www.businesstoday.in/union-budget/story/union-budget-2024-nps-contribution-limit-for-employers-in-private-sector-raised-to-14-from-10-of-employees-basic-salary-438364-2024-07-23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 122                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 123                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 124                 https://businesstoday.in/personal-finance/retirement-planning/story/how-employer-contributions-to-nps-can-push-effective-tax-free-income-to-rs13-5-lakh-536714-2026-06-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 125 https://www.businesstoday.in/union-budget/story/union-budget-2024-nps-contribution-limit-for-employers-in-private-sector-raised-to-14-from-10-of-employees-basic-salary-438364-2024-07-23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 126                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 127                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 128                 https://businesstoday.in/personal-finance/retirement-planning/story/how-employer-contributions-to-nps-can-push-effective-tax-free-income-to-rs13-5-lakh-536714-2026-06-13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 129                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 130                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 131                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 132                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 133                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 134                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 135                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 136                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 137                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 138                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 139                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 140                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 141                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 142                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 143                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 144                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 145                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 146                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 147                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 148                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 149                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 150                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 151                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 152                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 153                                                                                                             https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 154                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 155                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 156                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 157                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 158                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 159                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 160                                                                                                                                    https://cleartax.in/s/old-tax-regime-vs-new-tax-regime</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          label</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8     Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 31    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 32    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 33    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 34    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 35    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 36    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 37    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 38    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 39   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 40   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 41   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 42   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 43    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 44  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 45    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 46  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 47    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 48  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 49    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 50    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 51    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 52  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 53  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 54  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 55    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 56  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 57    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 58  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 59    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 60  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 61    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 62  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 63    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 64    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 65    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 66    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 67  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 68  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 69  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 70  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 71   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 72   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 73   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 74   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 75    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 76   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 77    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 78    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 79    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 80   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 81    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 82   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 83   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 84    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 85    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 86   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 87    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 88    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 89    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 91   Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 92    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 93    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 94  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 95    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 96    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 97  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 98  Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 99    Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 100   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 101 Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 102 Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 103   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 104   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 105 Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 106 Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 107   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 108   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 109 Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 110 Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 111   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 112 Unverified</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 113  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 114   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 115   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 116  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 117  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 118   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 119   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 120  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 121  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 122   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 123   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 124  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 125  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 126   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 127   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 128  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 129  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 130  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 131   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 132  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 133  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 134  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 135  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 136  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 137  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 138  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 139  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 140  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 141  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 142  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 143  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 144  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 145  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 146  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 147   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 148   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 149   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 150   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 151   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 152   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 153   Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 154  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 155  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 156  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 157  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 158  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 159  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 160  Secondary</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

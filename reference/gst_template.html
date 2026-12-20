@@ -18,6 +18,10 @@ the template and its guide"><meta property="og:image" content="https://poduval.g
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with arthacalc</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -50,6 +54,33 @@ the template and its guide</p>
 and <code>example</code> (text; the example values make one valid row)</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">gst_template</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         column required</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1           id     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2       amount     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         rate     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    inclusive    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  supply_type    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 invoice_date    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                          meaning</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                                 A name for the row, such as an invoice number.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                             The price in rupees: before GST, or with GST if inclusive is TRUE.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                           GST rate in percent, such as 18. You choose it from the HSN or SAC code of the item.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                    TRUE if the amount already includes GST, FALSE if GST is to be added. The default is FALSE.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 intra for a sale within a state (CGST and SGST), inter for a sale between states (IGST). The default is intra.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  The invoice date, written YYYY-MM-DD. A rate not in force on that date gives a warning. The default is today.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      example</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    INV-001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2      10000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         18</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4      FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5      intra</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2026-04-01</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

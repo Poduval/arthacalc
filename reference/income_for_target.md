@@ -60,3 +60,12 @@ a one row data frame of `type`, `target`, `annual_income`, `tax_value`,
 [`tax_payable()`](https://poduval.github.io/arthacalc/reference/tax_payable.md)
 at that income, so take-home can exceed the target by under a rupee. An
 error if no income up to 100 crore reaches it.
+
+## Examples
+
+``` r
+# the income that leaves a take-home pay of 15 lakh
+income_for_target(1500000, type = "take_home")
+#>        type  target annual_income tax_value take_home effective_rate gap
+#> 1 take_home 1500000       1615522  115521.4   1500001     0.07150719  NA
+```

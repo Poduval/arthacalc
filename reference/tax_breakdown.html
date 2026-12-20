@@ -16,6 +16,10 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with arthacalc</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -57,6 +61,31 @@ rupees. Deductions are the amounts actually taken off, so that income less
 deductions is the taxable amount.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">tax_breakdown</span><span class="op">(</span><span class="fu"><a href="tax_payable.html">tax_payable</a></span><span class="op">(</span><span class="fl">1500000</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    id             component income_min income_max rate  amount</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   1         annual_income         NA         NA   NA 1500000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   1    standard_deduction         NA         NA   NA   75000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   1         hra_exemption         NA         NA   NA       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   1 investment_deductions         NA         NA   NA       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   1        taxable_amount         NA         NA   NA 1425000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   1                  slab          0     400000 0.00       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   1                  slab     400000     800000 0.05   20000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8   1                  slab     800000    1200000 0.10   40000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   1                  slab    1200000    1600000 0.15   33750</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10  1                  slab    1600000    2000000 0.20       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  1                  slab    2000000    2400000 0.25       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12  1                  slab    2400000         NA 0.30       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13  1  tax_from_income_slab         NA         NA   NA   93750</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14  1            rebate_87A         NA         NA   NA       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15  1             surcharge         NA         NA   NA       0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16  1                  cess         NA         NA   NA    3750</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17  1             tax_value         NA         NA   NA   97500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18  1             after_tax         NA         NA   NA 1402500</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

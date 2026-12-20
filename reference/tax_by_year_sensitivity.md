@@ -34,3 +34,19 @@ a data frame of `financial_year`, `tax_same_pay`, `effective_rate`,
 `break_even_deduction`, `change_rules` (from the previous year, `NA` for
 the first) and, with `actual`, `tax_actual`, `change_total` and
 `change_pay`
+
+## Examples
+
+``` r
+tax_by_year_sensitivity(data.frame(id = 1, annual_income = 1500000))
+#>   financial_year tax_same_pay effective_rate tax_new tax_old better_regime
+#> 1           2023       145600     0.09706667  145600  257400           new
+#> 2           2024       130000     0.08666667  130000  257400           new
+#> 3           2025        97500     0.06500000   97500  257400           new
+#> 4           2026        97500     0.06500000   97500  257400           new
+#>   break_even_deduction change_rules
+#> 1               358334           NA
+#> 2               408334       -15600
+#> 3               543750       -32500
+#> 4               543750            0
+```

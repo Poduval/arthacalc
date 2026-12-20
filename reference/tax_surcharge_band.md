@@ -19,3 +19,10 @@ tax_surcharge_band(result)
 
 the surcharge rate of the band, 0 below the first, `NA` where the
 taxable amount is missing
+
+## Examples
+
+``` r
+tax_surcharge_band(tax_payable(c(1500000, 6000000)))
+#> [1] 0.0 0.1
+```

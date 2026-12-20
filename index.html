@@ -37,6 +37,12 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
+<li><a class="dropdown-item" href="articles/getting-started.html">Getting started with arthacalc</a></li>
+  </ul>
+</li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -227,15 +233,27 @@
 </tbody>
 </table>
 <p>Each calculator is explained on the <a href="https://poduval.github.io/arthacalc/reference/index.html">reference page</a> of the package website.</p>
+<pre class="mermaid"><code>flowchart LR
+    P["📦 arthacalc"] --&gt; T["🧮 Tax&lt;br/&gt;tax_payable · compare_regimes&lt;br/&gt;hra_exemption · house_property_income&lt;br/&gt;late_filing_cost · gratuity_payable"]
+    P --&gt; G["🧾 GST&lt;br/&gt;gst_calculator"]
+    P --&gt; L["🏦 Loans&lt;br/&gt;loan_schedular · schedule"]
+    P --&gt; S["📈 Savings&lt;br/&gt;interest_value · lumpsum_value&lt;br/&gt;sip_value · cagr"]
+    L -.-&gt;|home-loan interest| T
+    HRA["🏠 hra_exemption"] -.-&gt;|exempt_HRA| T
+
+    classDef root fill:#E3F2FD,stroke:#1E88E5,color:#0D47A1;
+    classDef grp fill:#FFF8E1,stroke:#FB8C00,color:#E65100;
+    class P root;
+    class T,G,L,S grp;</code></pre>
 <hr>
 </div>
 <div class="section level2">
 <h2 id="package-installation">📦 Installation<a class="anchor" aria-label="anchor" href="#package-installation"></a>
 </h2>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"Poduval/arthacalc"</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://poduval.github.io/arthacalc/">arthacalc</a></span><span class="op">)</span></span></code></pre></div>
 <blockquote>
 <p>💡 Requires <strong>R ≥ 4.1.0</strong> and the <a href="https://CRAN.R-project.org/package=plyr" class="external-link"><code>plyr</code></a> package.</p>
@@ -249,7 +267,7 @@
 <div class="section level3">
 <h3 id="bust_in_silhouette-a-single-taxpayer">👤 A single taxpayer<a class="anchor" aria-label="anchor" href="#bust_in_silhouette-a-single-taxpayer"></a>
 </h3>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># New regime (default), FY 2026-27 (default)</span></span>
 <span><span class="fu"><a href="reference/tax_payable.html">tax_payable</a></span><span class="op">(</span><span class="fl">1150000</span><span class="op">)</span></span>
 <span></span>
@@ -259,7 +277,7 @@
 <div class="section level3">
 <h3 id="busts_in_silhouette-many-taxpayers-at-once">👥 Many taxpayers at once<a class="anchor" aria-label="anchor" href="#busts_in_silhouette-many-taxpayers-at-once"></a>
 </h3>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">people</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id            <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>,</span>
 <span>  annual_income <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1400000</span>, <span class="fl">2000000</span>, <span class="fl">3000000</span><span class="op">)</span></span>
@@ -270,7 +288,7 @@
 <div class="section level3">
 <h3 id="briefcase-with-investments-old-regime">💼 With investments (old regime)<a class="anchor" aria-label="anchor" href="#briefcase-with-investments-old-regime"></a>
 </h3>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">person</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id            <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  annual_income <span class="op">=</span> <span class="fl">1500000</span>,</span>
@@ -288,7 +306,7 @@
 <h2 id="bar_chart-summary-and-charts">📊 Summary and charts<a class="anchor" aria-label="anchor" href="#bar_chart-summary-and-charts"></a>
 </h2>
 <p>Every result works with <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>, <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tax_payable.html">tax_payable</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">800000</span>, <span class="fl">1500000</span>, <span class="fl">3000000</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span>  <span class="co"># totals for each financial year and regime</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span>     <span class="co"># tax and income after tax</span></span>
@@ -683,7 +701,7 @@
 <div class="section level2">
 <h2 id="balance_scale-compare-regimes-and-hra">⚖️ Compare regimes and HRA<a class="anchor" aria-label="anchor" href="#balance_scale-compare-regimes-and-hra"></a>
 </h2>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># which regime is cheaper, and the deductions at which the old one catches up</span></span>
 <span><span class="fu"><a href="reference/compare_regimes.html">compare_regimes</a></span><span class="op">(</span><span class="fl">1500000</span><span class="op">)</span></span>
 <span></span>
@@ -705,7 +723,7 @@
 <div class="section level2">
 <h2 id="bank-loans-property-filing-and-savings">🏦 Loans, property, filing and savings<a class="anchor" aria-label="anchor" href="#bank-loans-property-filing-and-savings"></a>
 </h2>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">loan</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/loan_schedular.html">loan_schedular</a></span><span class="op">(</span><span class="fl">1000000</span>, annual_rate <span class="op">=</span> <span class="fl">9</span>, months <span class="op">=</span> <span class="fl">60</span>, start_date <span class="op">=</span> <span class="st">"2026-05-05"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/schedule.html">schedule</a></span><span class="op">(</span><span class="va">loan</span>, by <span class="op">=</span> <span class="st">"year"</span><span class="op">)</span>  <span class="co"># interest for each financial year</span></span>
 <span></span>
@@ -720,6 +738,7 @@
 <span></span>
 <span><span class="co"># senior citizens: give the age</span></span>
 <span><span class="fu"><a href="reference/tax_payable.html">tax_payable</a></span><span class="op">(</span><span class="fl">1000000</span>, tax_regime <span class="op">=</span> <span class="st">"old"</span>, age <span class="op">=</span> <span class="fl">65</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/investment-growth.png" alt="Line chart: Rs 10,000 a month at 12% a year grows to about Rs 1 crore in 20 years, against Rs 24 lakh put in." width="100%"></p>
 <p>The rules and what is left out are in the <a href="https://github.com/Poduval/arthacalc/blob/main/dev/docs/README.md" class="external-link">concept notes</a>.</p>
 <hr>
 </div>
@@ -727,7 +746,7 @@
 <h2 id="receipt-gst-calculator">🧾 GST calculator<a class="anchor" aria-label="anchor" href="#receipt-gst-calculator"></a>
 </h2>
 <p><code><a href="reference/gst_calculator.html">gst_calculator()</a></code> adds GST to a price, or takes it out of a price that already includes it. You give the rate, because the legal rate depends on the HSN or SAC code of the item.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Add 18% within a state: CGST 900 + SGST 900, total 11800</span></span>
 <span><span class="fu"><a href="reference/gst_calculator.html">gst_calculator</a></span><span class="op">(</span><span class="fl">10000</span>, rate <span class="op">=</span> <span class="fl">18</span><span class="op">)</span></span>
 <span></span>
@@ -952,10 +971,10 @@
 <pre class="mermaid"><code>timeline
     title arthacalc journey
     section Done
-        v0.0.1 : 🧮 Income tax calculator : 🧾 GST calculator : 📊 Summary and charts
+        v0.0.1 : 🧮 Income tax calculator : 🧾 GST calculator : 📊 Summary and charts : 📘 Getting-started guide
     section Planned
         Calculators : 🧮 Advance tax : 📉 Capital gains
-        Insights : 📘 Guides and cheat sheet
+        Insights : 🧾 Cheat sheet and idea guide
         References : 🔗 Links to official rules</code></pre>
 <ul class="task-list">
 <li><label><input type="checkbox" checked>🧮 Income tax calculator, <code><a href="reference/tax_payable.html">tax_payable()</a></code></label></li>
@@ -965,7 +984,8 @@
 <li><label><input type="checkbox" checked>🏦 Loan, house property, late filing, gratuity, interest and investment calculators</label></li>
 <li><label><input type="checkbox">🧮 Advance tax and 📉 capital gains</label></li>
 <li><label><input type="checkbox" checked>📊 <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods</label></li>
-<li><label><input type="checkbox">📘 Vignettes (guides with examples) and a cheat sheet</label></li>
+<li><label><input type="checkbox" checked>📘 A getting-started vignette (guide with examples)</label></li>
+<li><label><input type="checkbox">🧾 A cheat sheet and a vignette on the ideas behind the package</label></li>
 </ul>
 <p>More calculators are being considered, such as advance tax, capital gains and retirement. See the <a href="https://github.com/Poduval/arthacalc/blob/main/dev/todos/calculators.md" class="external-link">full calculator to-do list</a>.</p>
 <hr>
@@ -1001,6 +1021,10 @@
 <tr>
 <td>🧾 Understand the GST rules used here</td>
 <td><a href="https://github.com/Poduval/arthacalc/blob/main/dev/docs/gst.md" class="external-link">GST concept note</a></td>
+</tr>
+<tr>
+<td>🚀 Follow a guided tour with examples</td>
+<td><a href="https://poduval.github.io/arthacalc/articles/getting-started.html">Getting started</a></td>
 </tr>
 <tr>
 <td>💡 Read the idea behind each calculator</td>

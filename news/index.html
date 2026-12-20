@@ -16,6 +16,10 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with arthacalc</a></li>
+  </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -38,6 +42,7 @@
 <div class="section level3">
 <h3 id="sparkles-new-features-0-0-1">✨ New features<a class="anchor" aria-label="anchor" href="#sparkles-new-features-0-0-1"></a></h3>
 <ul><li>🔌 New <code><a href="../reference/calculator_registry.html">calculator_registry()</a></code>: every calculator described as plain data (inputs, labels, defaults, output columns), so an app or a web service builds its forms from one list. The row checks (<code><a href="../reference/check_tax_rows.html">check_tax_rows()</a></code>, <code><a href="../reference/check_gst_rows.html">check_gst_rows()</a></code>), file templates, working, rates used, overview and planning functions, <code><a href="../reference/supported_years.html">supported_years()</a></code>, <code><a href="../reference/rule_version.html">rule_version()</a></code> and <code><a href="../reference/hra_cities.html">hra_cities()</a></code> are now exported, as the public contract for front ends. Shared hand-computed test cases are in <code>inst/fixtures/</code>.</li>
+<li>📘 New vignette, “Getting started with arthacalc”: a tour of every calculator with examples, shown on the website under Articles.</li>
 <li>🎨 New hex sticker and website icons: a calculator with a rupee sign.</li>
 <li>🧾 New <code><a href="../reference/gst_calculator.html">gst_calculator()</a></code>: adds GST to a price or extracts it from an inclusive price, split into CGST and SGST or charged as IGST, with optional rupee rounding.</li>
 <li>⚖️ New <code><a href="../reference/compare_regimes.html">compare_regimes()</a></code>: tax under both regimes, the cheaper one, and the break-even deduction.</li>
@@ -92,14 +97,14 @@
 <li>🗂️ Standard R package layout: maintainer material is in <code>dev/</code> (left out of the build) and the change log is <code>NEWS.md</code>.</li>
 <li>🧪 Tests added with testthat (<code>tests/testthat/</code>).</li>
 <li>📚 Added concept notes in <code>dev/docs/</code>, including the tax rules and sources in <code>income-tax.md</code>.</li>
-<li>📖 The documents now present arthacalc as a set of calculators, with tables of contents, diagrams and simpler language.</li>
+<li>📖 The documents now present arthacalc as a set of calculators, with tables of contents, diagrams and simpler language. Every concept note in <code>dev/docs/</code> has a contents line and a diagram, and the README has a calculator map and an investment growth chart.</li>
+<li>🧪 The row checks, templates, working and overview functions and <code><a href="../reference/supported_years.html">supported_years()</a></code> now have examples, which also run during the package check.</li>
 <li>🌐 The website now draws the diagrams, hides internal help pages, and no longer keeps old or agent-only files.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="pushpin-backlog-0-0-1">📌 Backlog<a class="anchor" aria-label="anchor" href="#pushpin-backlog-0-0-1"></a></h3>
 <ul><li>🧮 Advance tax and capital gains</li>
 <li>📄 A cheat sheet</li>
-<li>📘 A vignette (guide) with examples</li>
 <li>💡 A vignette that explains the ideas used in the package</li>
 <li>🔗 Links to the reference documents</li>
 </ul></div>

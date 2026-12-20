@@ -25,3 +25,17 @@ check_gst_rows(x)
 a list of `good`, the rows without errors, and `errors`, a data frame
 with the columns `row` (`NA` for a missing column), `column` and
 `reason`
+
+## Examples
+
+``` r
+check_gst_rows(data.frame(id = 1, amount = 100, rate = 18))
+#> $good
+#>   id amount rate
+#> 1  1    100   18
+#> 
+#> $errors
+#> [1] row    column reason
+#> <0 rows> (or 0-length row.names)
+#> 
+```

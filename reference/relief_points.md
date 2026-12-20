@@ -46,3 +46,14 @@ a data frame of `point` (a sentence), `kind` (`"rebate"`, `"surcharge"`
 or `"regime"`), `income` and `distance` (the point less `income`, `NA`
 without it), in order of income. A point that does not exist for the
 year and regime is left out.
+
+## Examples
+
+``` r
+relief_points()
+#>                     point      kind   income distance
+#> 1     The 87A rebate ends    rebate  1345589       NA
+#> 2 Surcharge of 10% starts surcharge  5075001       NA
+#> 3 Surcharge of 15% starts surcharge 10075001       NA
+#> 4 Surcharge of 25% starts surcharge 20075001       NA
+```

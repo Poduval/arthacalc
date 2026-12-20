@@ -24,6 +24,8 @@ scenes](#id_-behind-the-scenes) · [Backlog](#id_-backlog)
   [`hra_cities()`](https://poduval.github.io/arthacalc/reference/hra_cities.md)
   are now exported, as the public contract for front ends. Shared
   hand-computed test cases are in `inst/fixtures/`.
+- 📘 New vignette, “Getting started with arthacalc”: a tour of every
+  calculator with examples, shown on the website under Articles.
 - 🎨 New hex sticker and website icons: a calculator with a rupee sign.
 - 🧾 New
   [`gst_calculator()`](https://poduval.github.io/arthacalc/reference/gst_calculator.md):
@@ -157,7 +159,12 @@ These can change your results or break old code.
 - 📚 Added concept notes in `dev/docs/`, including the tax rules and
   sources in `income-tax.md`.
 - 📖 The documents now present arthacalc as a set of calculators, with
-  tables of contents, diagrams and simpler language.
+  tables of contents, diagrams and simpler language. Every concept note
+  in `dev/docs/` has a contents line and a diagram, and the README has a
+  calculator map and an investment growth chart.
+- 🧪 The row checks, templates, working and overview functions and
+  [`supported_years()`](https://poduval.github.io/arthacalc/reference/supported_years.md)
+  now have examples, which also run during the package check.
 - 🌐 The website now draws the diagrams, hides internal help pages, and
   no longer keeps old or agent-only files.
 
@@ -165,6 +172,5 @@ These can change your results or break old code.
 
 - 🧮 Advance tax and capital gains
 - 📄 A cheat sheet
-- 📘 A vignette (guide) with examples
 - 💡 A vignette that explains the ideas used in the package
 - 🔗 Links to the reference documents

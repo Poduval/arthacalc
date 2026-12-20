@@ -18,3 +18,10 @@ better_regime(difference)
 
 `"new"`, `"old"` or `"same"` (within half a paisa), `NA` where
 `difference` is missing
+
+## Examples
+
+``` r
+better_regime(c(-5000, 0, 8000))
+#> [1] "new"  "same" "old" 
+```

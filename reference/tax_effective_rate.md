@@ -18,3 +18,10 @@ tax_effective_rate(result)
 ## Value
 
 one share for each row, `NA` where there is no income
+
+## Examples
+
+``` r
+tax_effective_rate(tax_payable(c(800000, 1500000, 3000000)))
+#> [1] 0.0000 0.0650 0.1586
+```

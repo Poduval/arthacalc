@@ -18,6 +18,10 @@ template and its guide"><meta property="og:image" content="https://poduval.githu
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with arthacalc</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -50,6 +54,60 @@ template and its guide</p>
 and <code>example</code> (text; the example values make one valid row)</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">tax_template</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             column required</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1               id     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    annual_income     TRUE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   financial_year    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       tax_regime    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5              age    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     declared_NPS    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     declared_80C    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8     declared_80D    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     declared_24B    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10  declared_80TTA    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11  declared_80TTB    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12 declared_80CCD2    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13        basic_da    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14   employer_type    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15      exempt_HRA    FALSE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                               meaning</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                                         A name for the row, such as an employee number. Each one must be different.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                                                        Salary income for the year, in rupees, before any deduction.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                       The year the financial year starts in: 2026 means 2026-27. Supported: 2023, 2024, 2025, 2026.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                                                                                                     new or old. The default is new.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                   Age in years. From 60 the senior citizen slabs apply in the old regime, and 80TTB replaces 80TTA.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                                                                        Own NPS contribution, 80CCD(1B), in rupees. Old regime only.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                                                                           Savings and investments, 80C, in rupees. Old regime only.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                                                                                                  Health insurance, 80D, in rupees. Old regime only.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                                              Home loan interest, 24(b), in rupees. Old regime only.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                                                                             Savings account interest, 80TTA, in rupees. Under 60. Old regime only.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11                                                                              Deposit interest, 80TTB, in rupees. Age 60 and over. Old regime only.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12 Employer NPS contribution, 80CCD(2), in rupees. Counts in both regimes, up to a share of basic salary; then basic_da and employer_type are needed.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13                                                Basic salary plus dearness allowance for the year, in rupees. Needed when declared_80CCD2 is given.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14                         other or government. Decides the share of basic salary that counts for employer NPS. Needed when declared_80CCD2 is given.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15                                                                             The tax free part of house rent allowance, in rupees. Old regime only.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    example</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     A001</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  1200000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     2026</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4      new</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       30</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6    50000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   150000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8    25000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9   200000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10    5000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12   60000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13  600000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14   other</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15  100000</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

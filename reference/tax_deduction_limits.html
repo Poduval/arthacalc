@@ -16,6 +16,10 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with arthacalc</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -59,6 +63,18 @@
     <p>a data frame of <code>column</code> (of <code><a href="tax_payable.html">tax_payable()</a></code>), <code>section</code> and <code>limit</code></p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">tax_deduction_limits</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           column section  limit</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   declared_NPS     NPS  50000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   declared_80C     80C 150000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   declared_80D     80D 100000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4   declared_24B     24B 200000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 declared_80TTA   80TTA  10000</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

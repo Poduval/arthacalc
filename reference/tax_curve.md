@@ -49,3 +49,15 @@ a data frame of `annual_income`, `tax_value`, `effective_rate` and
 `marginal_rate` (the tax on each further rupee up to the next point),
 from 0 to twice the income given (at least 20 lakh), including that
 income
+
+## Examples
+
+``` r
+head(tax_curve(1500000, points = 5))
+#>   annual_income tax_value effective_rate marginal_rate
+#> 1             0         0             NA        0.0000
+#> 2        750000         0      0.0000000        0.1300
+#> 3       1500000     97500      0.0650000        0.2080
+#> 4       2250000    253500      0.1126667        0.2964
+#> 5       3000000    475800      0.1586000        0.2964
+```

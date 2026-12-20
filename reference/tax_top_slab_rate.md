@@ -18,3 +18,10 @@ tax_top_slab_rate(result)
 ## Value
 
 the rate of the highest slab holding any income, 0 if there is none
+
+## Examples
+
+``` r
+tax_top_slab_rate(tax_payable(c(800000, 3000000)))
+#> [1] 0.3
+```

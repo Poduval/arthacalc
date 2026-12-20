@@ -16,6 +16,10 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with arthacalc</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -57,6 +61,25 @@ each <code>invoice_date</code> and <code>rate</code>, also giving <code>in_force
 are <code>NA</code> for a rate that was not in force.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">bills</span> <span class="op">&lt;-</span> <span class="fu"><a href="gst_calculator.html">gst_calculator</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10000</span>, <span class="fl">1000</span><span class="op">)</span>, rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">18</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">gst_rates_used</span><span class="op">(</span><span class="va">bills</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   invoice_date rate in_force          note effective_from effective_to</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   2026-12-20   18     TRUE standard rate     2017-07-01         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   2026-12-20    5     TRUE    merit rate     2017-07-01         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        source_id                                            title</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 gst_council_56 56th GST Council press release, 3 September 2025</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 gst_council_56 56th GST Council press release, 3 September 2025</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                  url</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      label</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 Official</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 Official</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

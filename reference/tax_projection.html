@@ -22,6 +22,10 @@ always stated."><meta property="og:image" content="https://poduval.github.io/art
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/getting-started.html">Getting started with arthacalc</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -94,6 +98,25 @@ defaults to the financial year of <code>x</code></p></dd>
 <code>tax_value</code>, <code>take_home</code>, <code>effective_rate</code> and <code>total_tax</code> (running)</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">tax_projection</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fl">1</span>, annual_income <span class="op">=</span> <span class="fl">1500000</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  years_ahead <span class="op">=</span> <span class="fl">3</span>, income_growth <span class="op">=</span> <span class="fl">0.05</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   year rules_year annual_income investments tax_value take_home effective_rate</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026       2026       1500000           0     97500   1402500     0.06500000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2027       2026       1575000           0    109200   1465800     0.06933333</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2028       2026       1653750           0    121485   1532265     0.07346032</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2029       2026       1736438           0    137579   1598859     0.07923061</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   total_tax</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     97500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    206700</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    328185</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    465764</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

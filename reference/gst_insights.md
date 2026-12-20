@@ -24,3 +24,16 @@ gst_insights(result, largest = 10)
 a data frame with one row for each insight: `insight`, `sentence`,
 `count`, `amount` (their total with GST, rupees) and `rows`, a list
 column of the row numbers of `result`
+
+## Examples
+
+``` r
+bills <- gst_calculator(c(10000, 1000), rate = c(18, 5))
+gst_insights(bills)
+#>             insight                                                  sentence
+#> 1 rate_not_in_force 0 invoices use a rate that was not in force on their date
+#> 2  largest_invoices                               2 largest invoices by total
+#>   count amount rows
+#> 1     0      0     
+#> 2     2  12850 1, 2
+```
