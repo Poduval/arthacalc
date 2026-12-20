@@ -10,6 +10,20 @@ scenes](#id_-behind-the-scenes) · [Backlog](#id_-backlog)
 
 ### ✨ New features
 
+- 🔌 New
+  [`calculator_registry()`](https://poduval.github.io/arthacalc/reference/calculator_registry.md):
+  every calculator described as plain data (inputs, labels, defaults,
+  output columns), so an app or a web service builds its forms from one
+  list. The row checks
+  ([`check_tax_rows()`](https://poduval.github.io/arthacalc/reference/check_tax_rows.md),
+  [`check_gst_rows()`](https://poduval.github.io/arthacalc/reference/check_gst_rows.md)),
+  file templates, working, rates used, overview and planning functions,
+  [`supported_years()`](https://poduval.github.io/arthacalc/reference/supported_years.md),
+  [`rule_version()`](https://poduval.github.io/arthacalc/reference/rule_version.md)
+  and
+  [`hra_cities()`](https://poduval.github.io/arthacalc/reference/hra_cities.md)
+  are now exported, as the public contract for front ends. Shared
+  hand-computed test cases are in `inst/fixtures/`.
 - 🎨 New hex sticker and website icons: a calculator with a rupee sign.
 - 🧾 New
   [`gst_calculator()`](https://poduval.github.io/arthacalc/reference/gst_calculator.md):
@@ -118,6 +132,20 @@ These can change your results or break old code.
 
 ### 🔧 Behind the scenes
 
+- ⚡ Faster for large inputs and for a service that answers many small
+  requests: rules for a regime and year are worked out once and kept,
+  [`compare_regimes()`](https://poduval.github.io/arthacalc/reference/compare_regimes.md)
+  finds the break-even deduction with far fewer passes (100,000 rows in
+  about 1 second, was 6),
+  [`schedule()`](https://poduval.github.io/arthacalc/reference/schedule.md)
+  builds its table without one data frame per month (a yearly schedule
+  of 5,000 loans in under a second, was 17), and
+  [`late_filing_cost()`](https://poduval.github.io/arthacalc/reference/late_filing_cost.md),
+  [`gratuity_payable()`](https://poduval.github.io/arthacalc/reference/gratuity_payable.md)
+  and
+  [`house_property_income()`](https://poduval.github.io/arthacalc/reference/house_property_income.md)
+  read each date or rule once, not once for each row. The results are
+  unchanged.
 - 🗄️ Rules are stored inside the package with effective dates and a
   source for each figure (`rule_sources`). The cess rate is now data
   too.

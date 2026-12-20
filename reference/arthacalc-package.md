@@ -42,6 +42,16 @@ people at once) and returns a transparent, step-by-step result.
 - [`cagr()`](https://poduval.github.io/arthacalc/reference/cagr.md):
   compound annual growth rate.
 
+## For apps and other tools
+
+[`calculator_registry()`](https://poduval.github.io/arthacalc/reference/calculator_registry.md)
+describes every calculator as plain data. Row checks such as
+[`check_tax_rows()`](https://poduval.github.io/arthacalc/reference/check_tax_rows.md),
+file templates such as
+[`tax_template()`](https://poduval.github.io/arthacalc/reference/tax_template.md),
+and the working and overview functions give a front end everything it
+shows. The functions are listed on the reference page.
+
 Advance tax and capital gains are planned.
 
 ## See also

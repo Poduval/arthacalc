@@ -9,11 +9,11 @@
 Source:
 [`DESCRIPTION`](https://github.com/Poduval/arthacalc/blob/main/DESCRIPTION)
 
-Poduval R (2026). *arthacalc: Financial calculators*. R package version
-0.0.1, <https://poduval.github.io/arthacalc/>.
+Poduval R (2026). *arthacalc: Financial Calculators for India*. R
+package version 0.0.1, <https://poduval.github.io/arthacalc/>.
 
     @Manual{,
-      title = {arthacalc: Financial calculators},
+      title = {arthacalc: Financial Calculators for India},
       author = {Rakesh Poduval},
       year = {2026},
       note = {R package version 0.0.1},
