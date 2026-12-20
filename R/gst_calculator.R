@@ -267,6 +267,9 @@ gst_split <- function(gst, supply_type, round_tax = FALSE) {
 #' @param x input of `gst_calculator()` as a data frame
 #' @return a list of `good`, the rows without errors, and `errors`, a data frame
 #'   with the columns `row` (`NA` for a missing column), `column` and `reason`
+#' @examples
+#' check_gst_rows(data.frame(id = 1, amount = 100, rate = 18))
+#'
 #' @export
 #'
 check_gst_rows <- function(x) {
@@ -340,6 +343,9 @@ check_gst_rows <- function(x) {
 #'   the template and its guide
 #' @return a data frame of `column`, `required` (`TRUE` or `FALSE`), `meaning`
 #'   and `example` (text; the example values make one valid row)
+#' @examples
+#' gst_template()
+#'
 #' @export
 #'
 gst_template <- function() {
@@ -412,6 +418,10 @@ gst_flag <- function(rows, column, reason) {
 #'   `source_id`, `title`, `url` and `label`. With a result there is one row for
 #'   each `invoice_date` and `rate`, also giving `in_force`; the other columns
 #'   are `NA` for a rate that was not in force.
+#' @examples
+#' bills <- gst_calculator(c(10000, 1000), rate = c(18, 5))
+#' gst_rates_used(bills)
+#'
 #' @export
 #'
 gst_rates_used <- function(result = NULL) {
@@ -449,6 +459,10 @@ gst_rates_used <- function(result = NULL) {
 #' @return a one row data frame of `invoices`, `taxable_value`, `cgst`, `sgst`,
 #'   `igst`, `gst_value`, `total` and `average_rate` (GST as a percentage of the
 #'   taxable value)
+#' @examples
+#' bills <- gst_calculator(c(10000, 1000), rate = c(18, 5))
+#' gst_indicators(bills)
+#'
 #' @export
 #'
 gst_indicators <- function(result) {
@@ -471,6 +485,11 @@ gst_indicators <- function(result) {
 #'   `"supply_type"`
 #' @return a data frame with the grouping column and the columns of
 #'   `gst_indicators()`, in order of the group
+#' @examples
+#' bills <- gst_calculator(c(10000, 1000), rate = c(18, 5))
+#' gst_by(bills)
+#' gst_by(bills, by = "supply_type")
+#'
 #' @export
 #'
 gst_by <- function(result, by = c("rate", "month", "supply_type")) {
@@ -495,6 +514,10 @@ gst_by <- function(result, by = c("rate", "month", "supply_type")) {
 #' @return a data frame with one row for each insight: `insight`, `sentence`,
 #'   `count`, `amount` (their total with GST, rupees) and `rows`, a list column
 #'   of the row numbers of `result`
+#' @examples
+#' bills <- gst_calculator(c(10000, 1000), rate = c(18, 5))
+#' gst_insights(bills)
+#'
 #' @export
 #'
 gst_insights <- function(result, largest = 10) {

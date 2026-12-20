@@ -18,3 +18,8 @@ are \code{NA} for a rate that was not in force.
 \description{
 GST rates used by a result, with their sources
 }
+\examples{
+bills <- gst_calculator(c(10000, 1000), rate = c(18, 5))
+gst_rates_used(bills)
+
+}

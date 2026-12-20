@@ -26,3 +26,7 @@ year's rules to them. Given the tax actually paid in each year, it splits
 each year's change from the one before into the part due to the rules (the
 change for the same pay) and the part due to pay.
 }
+\examples{
+tax_by_year_sensitivity(data.frame(id = 1, annual_income = 1500000))
+
+}

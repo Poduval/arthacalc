@@ -20,3 +20,13 @@ figure are left out
 \description{
 Tax totals by regime or surcharge band
 }
+\examples{
+result <- tax_payable(data.frame(
+  id = 1:3,
+  annual_income = c(800000, 1500000, 6000000),
+  tax_regime = c("new", "old", "new")
+))
+tax_by(result)
+tax_by(result, by = "surcharge_band")
+
+}

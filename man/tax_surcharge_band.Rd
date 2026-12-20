@@ -16,3 +16,7 @@ taxable amount is missing
 \description{
 Surcharge band of each taxpayer
 }
+\examples{
+tax_surcharge_band(tax_payable(c(1500000, 6000000)))
+
+}

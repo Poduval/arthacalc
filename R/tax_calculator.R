@@ -683,6 +683,9 @@ work_out_tax_rules <- function(regime, financial_year, age_from) {
 
 #' Financial years with tax rules
 #' @return the years, each given as the year it starts in
+#' @examples
+#' supported_years()
+#'
 #' @export
 #'
 supported_years <- function() {
@@ -820,6 +823,9 @@ replace_regime <- function(x, regime) {
 #' @param difference new regime tax less old regime tax
 #' @return `"new"`, `"old"` or `"same"` (within half a paisa), `NA` where
 #'   `difference` is missing
+#' @examples
+#' better_regime(c(-5000, 0, 8000))
+#'
 #' @export
 #'
 better_regime <- function(difference) {
@@ -838,6 +844,10 @@ better_regime <- function(difference) {
 #' @param target tax to match, one for each `income`
 #' @param age ages, one for each `income`
 #' @return the smallest whole rupee of deductions, `NA` where `income` is missing
+#' @examples
+#' # deductions at which the old regime tax falls to the new regime tax
+#' break_even_deduction(1500000, financial_year = 2026, target = 97500, age = 30)
+#'
 #' @export
 #'
 break_even_deduction <- function(income, financial_year, target, age) {
@@ -904,6 +914,10 @@ break_even_deduction <- function(income, financial_year, target, age) {
 #' @param x input of `tax_payable()` as a data frame
 #' @return a list of `good`, the rows without errors, and `errors`, a data frame
 #'   with the columns `row` (`NA` for a missing column), `column` and `reason`
+#' @examples
+#' rows <- data.frame(id = 1:2, annual_income = c(1000000, -5))
+#' check_tax_rows(rows)
+#'
 #' @export
 #'
 check_tax_rows <- function(x) {
@@ -1007,6 +1021,9 @@ check_tax_rows <- function(x) {
 #'   template and its guide
 #' @return a data frame of `column`, `required` (`TRUE` or `FALSE`), `meaning`
 #'   and `example` (text; the example values make one valid row)
+#' @examples
+#' tax_template()
+#'
 #' @export
 #'
 tax_template <- function() {
@@ -1149,6 +1166,9 @@ tax_number <- function(value) {
 #'   `income_max`, `rate` (the last three for the slabs only) and `amount` in
 #'   rupees. Deductions are the amounts actually taken off, so that income less
 #'   deductions is the taxable amount.
+#' @examples
+#' tax_breakdown(tax_payable(1500000))
+#'
 #' @export
 #'
 tax_breakdown <- function(result) {
@@ -1247,6 +1267,10 @@ tax_breakdown <- function(result) {
 #'   slabs apply), `rule` (`slab`, `surcharge` or a rule of `tax_limits`),
 #'   `income_min`, `income_max`, `value`, `effective_from`, `effective_to`,
 #'   `source_id`, `title`, `url` and `label`
+#' @examples
+#' tax_rates_used(tax_payable(1500000))
+#' tax_rates_used(age = 65)
+#'
 #' @export
 #'
 tax_rates_used <- function(result = NULL, age = NULL) {
@@ -1346,6 +1370,9 @@ tax_rates_used <- function(result = NULL, age = NULL) {
 #' Tax as a share of income
 #' @param result a result of `tax_payable()`
 #' @return one share for each row, `NA` where there is no income
+#' @examples
+#' tax_effective_rate(tax_payable(c(800000, 1500000, 3000000)))
+#'
 #' @export
 #'
 tax_effective_rate <- function(result) {
@@ -1360,6 +1387,9 @@ tax_effective_rate <- function(result) {
 #' @param result a result of `tax_payable()`
 #' @return the surcharge rate of the band, 0 below the first, `NA` where the
 #'   taxable amount is missing
+#' @examples
+#' tax_surcharge_band(tax_payable(c(1500000, 6000000)))
+#'
 #' @export
 #'
 tax_surcharge_band <- function(result) {
@@ -1388,6 +1418,9 @@ tax_surcharge_band <- function(result) {
 #' @return a one row data frame of `taxpayers`, `missing` (no income, and left
 #'   out of the rest), `annual_income`, `tax_value`, `average_tax`,
 #'   `median_tax`, `effective_rate` and `share_zero_tax`
+#' @examples
+#' tax_indicators(tax_payable(c(800000, 1500000, 3000000)))
+#'
 #' @export
 #'
 tax_indicators <- function(result) {
@@ -1426,6 +1459,9 @@ income_band_labels <- function(breaks = c(0, 5e5, 1e6, 2e6, 5e6, 1e7, Inf)) {
 #' @param income incomes in rupees
 #' @param breaks band limits in rupees; each band includes its upper limit
 #' @return a factor of the bands of `income_band_labels()`
+#' @examples
+#' tax_income_band(c(300000, 1200000, 6000000))
+#'
 #' @export
 #'
 tax_income_band <- function(
@@ -1445,6 +1481,9 @@ tax_income_band <- function(
 #' @param breaks band limits in rupees; each band includes its upper limit
 #' @return a data frame of `band`, `taxpayers`, `annual_income`, `tax_value` and
 #'   `effective_rate`, one row per band
+#' @examples
+#' tax_by_income_band(tax_payable(c(800000, 1500000, 3000000)))
+#'
 #' @export
 #'
 tax_by_income_band <- function(
@@ -1473,6 +1512,15 @@ tax_by_income_band <- function(
 #' @return a data frame of the group (named `by`), `taxpayers`, `annual_income`,
 #'   `tax_value` and `effective_rate`, in order of the group; rows with no tax
 #'   figure are left out
+#' @examples
+#' result <- tax_payable(data.frame(
+#'   id = 1:3,
+#'   annual_income = c(800000, 1500000, 6000000),
+#'   tax_regime = c("new", "old", "new")
+#' ))
+#' tax_by(result)
+#' tax_by(result, by = "surcharge_band")
+#'
 #' @export
 #'
 tax_by <- function(result, by = c("regime", "surcharge_band")) {
@@ -1508,6 +1556,9 @@ tax_by <- function(result, by = c("regime", "surcharge_band")) {
 #' @return a data frame of `annual_income`, `tax_value`, `effective_rate` and
 #'   `marginal_rate` (the tax on each further rupee up to the next point), from 0
 #'   to twice the income given (at least 20 lakh), including that income
+#' @examples
+#' head(tax_curve(1500000, points = 5))
+#'
 #' @export
 #'
 tax_curve <- function(
@@ -1551,6 +1602,9 @@ tax_curve <- function(
 #' @param age age, or `NULL` for under 60: 80TTA is for those under 60 and
 #'   80TTB for those 60 and over
 #' @return a data frame of `column` (of `tax_payable()`), `section` and `limit`
+#' @examples
+#' tax_deduction_limits()
+#'
 #' @export
 #'
 tax_deduction_limits <- function(financial_year = 2026, age = NULL) {
@@ -1571,6 +1625,13 @@ tax_deduction_limits <- function(financial_year = 2026, age = NULL) {
 #' @param x one row of input of `tax_payable()`
 #' @return the columns of `tax_deduction_limits()` with `declared`, `allowed`
 #'   (capped at the limit) and `share` (of the limit used)
+#' @examples
+#' person <- data.frame(
+#'   id = 1, annual_income = 1500000, tax_regime = "old",
+#'   declared_80C = 100000
+#' )
+#' tax_deduction_use(person)
+#'
 #' @export
 #'
 tax_deduction_use <- function(x) {
@@ -1594,6 +1655,9 @@ tax_deduction_use <- function(x) {
 #' @param result one row of a result of `tax_payable()`
 #' @return a data frame of `step`, `base` (where the bar starts) and `amount`
 #'   (its height); deductions of nothing are left out
+#' @examples
+#' tax_waterfall(tax_payable(1500000))
+#'
 #' @export
 #'
 tax_waterfall <- function(result) {
@@ -1624,6 +1688,9 @@ tax_waterfall <- function(result) {
 #' Highest slab rate reached
 #' @param result one row of a result of `tax_payable()`
 #' @return the rate of the highest slab holding any income, 0 if there is none
+#' @examples
+#' tax_top_slab_rate(tax_payable(c(800000, 3000000)))
+#'
 #' @export
 #'
 tax_top_slab_rate <- function(result) {
@@ -1639,6 +1706,9 @@ tax_top_slab_rate <- function(result) {
 #' @return a data frame with one row for each insight: `insight`, `sentence`,
 #'   `count`, `amount` (rupees, `NA` where there is none) and `rows`, a list
 #'   column of the row numbers of `x`
+#' @examples
+#' tax_insights(tax_payable(c(800000, 1500000, 3000000)))
+#'
 #' @export
 #'
 tax_insights <- function(x, margin = 50000) {
@@ -1754,6 +1824,13 @@ tax_history <- function(x, years = supported_years()) {
 #' @return a data frame of the grouping columns, `entries`, `annual_income`,
 #'   `tax_value`, `take_home` and `effective_rate` (tax as a share of income,
 #'   `NA` where there is no income), in order of year and source
+#' @examples
+#' history <- data.frame(
+#'   financial_year = c(2025, 2026), annual_income = 1500000,
+#'   tax_value = c(105000, 97500)
+#' )
+#' tax_history_totals(history, by = "financial_year")
+#'
 #' @export
 #'
 tax_history_totals <- function(history, by = c("financial_year", "source")) {
@@ -1806,6 +1883,9 @@ tax_history_totals <- function(history, by = c("financial_year", "source")) {
 #'   `tax_new` and `tax_old` (both regimes), `better_regime`,
 #'   `break_even_deduction`, `change_rules` (from the previous year, `NA` for the
 #'   first) and, with `actual`, `tax_actual`, `change_total` and `change_pay`
+#' @examples
+#' tax_by_year_sensitivity(data.frame(id = 1, annual_income = 1500000))
+#'
 #' @export
 #'
 tax_by_year_sensitivity <- function(
@@ -1855,6 +1935,10 @@ tax_by_year_sensitivity <- function(
 #'   `current_income`, `NA` without it). The figures are those of
 #'   `tax_payable()` at that income, so take-home can exceed the target by under
 #'   a rupee. An error if no income up to 100 crore reaches it.
+#' @examples
+#' # the income that leaves a take-home pay of 15 lakh
+#' income_for_target(1500000, type = "take_home")
+#'
 #' @export
 #'
 income_for_target <- function(
@@ -1960,6 +2044,9 @@ income_for_taxable <- function(amount, base) {
 #'   `"surcharge"` or `"regime"`), `income` and `distance` (the point less
 #'   `income`, `NA` without it), in order of income. A point that does not exist
 #'   for the year and regime is left out.
+#' @examples
+#' relief_points()
+#'
 #' @export
 #'
 relief_points <- function(
@@ -2073,6 +2160,12 @@ relief_points <- function(
 #' @return a data frame of `year` (the financial year each row stands for),
 #'   `rules_year`, `annual_income`, `investments` (the declared deductions),
 #'   `tax_value`, `take_home`, `effective_rate` and `total_tax` (running)
+#' @examples
+#' tax_projection(
+#'   data.frame(id = 1, annual_income = 1500000),
+#'   years_ahead = 3, income_growth = 0.05
+#' )
+#'
 #' @export
 #'
 tax_projection <- function(

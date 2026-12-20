@@ -39,3 +39,10 @@ applies one year's rules to every year ahead. Nothing is guessed: with no
 growth the income and deductions stay as they are, and the rules year is
 always stated.
 }
+\examples{
+tax_projection(
+  data.frame(id = 1, annual_income = 1500000),
+  years_ahead = 3, income_growth = 0.05
+)
+
+}

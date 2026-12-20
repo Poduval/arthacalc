@@ -19,3 +19,8 @@ of the row numbers of \code{result}
 \description{
 Things worth noticing in a set of invoices
 }
+\examples{
+bills <- gst_calculator(c(10000, 1000), rate = c(18, 5))
+gst_insights(bills)
+
+}

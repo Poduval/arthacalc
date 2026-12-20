@@ -20,3 +20,7 @@ column of the row numbers of \code{x}
 \description{
 Things worth noticing in a set of taxpayers
 }
+\examples{
+tax_insights(tax_payable(c(800000, 1500000, 3000000)))
+
+}

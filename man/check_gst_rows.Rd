@@ -19,3 +19,7 @@ the others can still be worked out. Numbers and \code{TRUE}/\code{FALSE} held as
 text, as in an uploaded file, are converted in the rows returned. A rate
 not in force is not an error.
 }
+\examples{
+check_gst_rows(data.frame(id = 1, amount = 100, rate = 18))
+
+}

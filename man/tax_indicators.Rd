@@ -17,3 +17,7 @@ out of the rest), \code{annual_income}, \code{tax_value}, \code{average_tax},
 \description{
 Headline figures of a tax result
 }
+\examples{
+tax_indicators(tax_payable(c(800000, 1500000, 3000000)))
+
+}

@@ -18,3 +18,7 @@ a data frame of \code{column} (of \code{tax_payable()}), \code{section} and \cod
 \description{
 Deductions open to an old regime taxpayer
 }
+\examples{
+tax_deduction_limits()
+
+}

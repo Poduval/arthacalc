@@ -17,3 +17,7 @@ a factor of the bands of \code{income_band_labels()}
 \description{
 Income band of each income
 }
+\examples{
+tax_income_band(c(300000, 1200000, 6000000))
+
+}

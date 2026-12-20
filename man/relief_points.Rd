@@ -35,3 +35,7 @@ The income at which the 87A rebate ends, at which each surcharge
 band starts, and at which the old and new regimes cost the same, for the
 deductions given.
 }
+\examples{
+relief_points()
+
+}

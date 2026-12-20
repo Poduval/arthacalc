@@ -16,3 +16,11 @@ the columns of \code{tax_deduction_limits()} with \code{declared}, \code{allowed
 \description{
 How much of each deduction limit is used
 }
+\examples{
+person <- data.frame(
+  id = 1, annual_income = 1500000, tax_regime = "old",
+  declared_80C = 100000
+)
+tax_deduction_use(person)
+
+}

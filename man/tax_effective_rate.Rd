@@ -15,3 +15,7 @@ one share for each row, \code{NA} where there is no income
 \description{
 Tax as a share of income
 }
+\examples{
+tax_effective_rate(tax_payable(c(800000, 1500000, 3000000)))
+
+}

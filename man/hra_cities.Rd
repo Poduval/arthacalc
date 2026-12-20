@@ -15,3 +15,7 @@ the names of the cities that get a larger share of salary, in order
 \description{
 Cities with their own HRA share
 }
+\examples{
+hra_cities()
+
+}

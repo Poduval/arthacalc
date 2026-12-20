@@ -14,3 +14,7 @@ and \code{example} (text; the example values make one valid row)
 what each column of the input of \code{\link[=tax_payable]{tax_payable()}} holds, for the
 template and its guide
 }
+\examples{
+tax_template()
+
+}

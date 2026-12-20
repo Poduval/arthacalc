@@ -35,3 +35,7 @@ to twice the income given (at least 20 lakh), including that income
 \description{
 Tax over a range of incomes
 }
+\examples{
+head(tax_curve(1500000, points = 5))
+
+}

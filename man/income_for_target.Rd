@@ -42,3 +42,8 @@ a rupee. An error if no income up to 100 crore reaches it.
 Inverts \code{tax_payable()}: the smallest whole rupee of income
 whose take-home, tax or effective tax rate reaches the target.
 }
+\examples{
+# the income that leaves a take-home pay of 15 lakh
+income_for_target(1500000, type = "take_home")
+
+}

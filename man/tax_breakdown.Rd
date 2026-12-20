@@ -18,3 +18,7 @@ deductions is the taxable amount.
 \description{
 Working of a tax result, step by step
 }
+\examples{
+tax_breakdown(tax_payable(1500000))
+
+}

@@ -22,3 +22,8 @@ the smallest whole rupee of deductions, \code{NA} where \code{income} is missing
 found by halving the range, as old regime tax never rises when
 deductions rise
 }
+\examples{
+# deductions at which the old regime tax falls to the new regime tax
+break_even_deduction(1500000, financial_year = 2026, target = 97500, age = 30)
+
+}

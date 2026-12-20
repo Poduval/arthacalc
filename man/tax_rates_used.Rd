@@ -23,3 +23,8 @@ slabs apply), \code{rule} (\code{slab}, \code{surcharge} or a rule of \code{tax_
 \description{
 Rules used by a tax result, with their sources
 }
+\examples{
+tax_rates_used(tax_payable(1500000))
+tax_rates_used(age = 65)
+
+}

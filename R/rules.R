@@ -67,6 +67,9 @@ remembered <- function(key, compute) {
 #' @description the day the latest rule row of any calculator was recorded, so
 #' that a run can say which rules it used and a rerun can tell if they moved
 #' @return a character date, such as `"2026-12-11"`
+#' @examples
+#' rule_version()
+#'
 #' @export
 #'
 rule_version <- function() {

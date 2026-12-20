@@ -13,3 +13,7 @@ a character date, such as \code{"2026-12-11"}
 the day the latest rule row of any calculator was recorded, so
 that a run can say which rules it used and a rerun can tell if they moved
 }
+\examples{
+rule_version()
+
+}

@@ -12,3 +12,7 @@ the years, each given as the year it starts in
 \description{
 Financial years with tax rules
 }
+\examples{
+supported_years()
+
+}

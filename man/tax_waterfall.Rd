@@ -16,3 +16,7 @@ a data frame of \code{step}, \code{base} (where the bar starts) and \code{amount
 \description{
 Bars of a waterfall from income to take-home
 }
+\examples{
+tax_waterfall(tax_payable(1500000))
+
+}

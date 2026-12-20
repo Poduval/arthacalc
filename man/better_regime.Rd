@@ -16,3 +16,7 @@ better_regime(difference)
 \description{
 Which regime has the lower tax
 }
+\examples{
+better_regime(c(-5000, 0, 8000))
+
+}

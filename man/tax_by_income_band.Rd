@@ -21,3 +21,7 @@ a data frame of \code{band}, \code{taxpayers}, \code{annual_income}, \code{tax_v
 \description{
 Tax by income band
 }
+\examples{
+tax_by_income_band(tax_payable(c(800000, 1500000, 3000000)))
+
+}

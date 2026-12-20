@@ -20,3 +20,11 @@ a data frame of the grouping columns, \code{entries}, \code{annual_income},
 \description{
 Tax totals by year and source
 }
+\examples{
+history <- data.frame(
+  financial_year = c(2025, 2026), annual_income = 1500000,
+  tax_value = c(105000, 97500)
+)
+tax_history_totals(history, by = "financial_year")
+
+}

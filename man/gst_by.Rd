@@ -19,3 +19,9 @@ a data frame with the grouping column and the columns of
 \description{
 GST totals by one grouping
 }
+\examples{
+bills <- gst_calculator(c(10000, 1000), rate = c(18, 5))
+gst_by(bills)
+gst_by(bills, by = "supply_type")
+
+}

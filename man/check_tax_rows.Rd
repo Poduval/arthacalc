@@ -18,3 +18,8 @@ finds every row that \code{\link[=tax_payable]{tax_payable()}} would reject, so 
 others can still be worked out. Numbers held as text, as in an uploaded
 file, are converted in the rows returned.
 }
+\examples{
+rows <- data.frame(id = 1:2, annual_income = c(1000000, -5))
+check_tax_rows(rows)
+
+}
