@@ -51,7 +51,7 @@ Tax logic, including `tax_rules()` and `supported_years()`, is in `R/tax_calcula
 
 ## 🔁 Workflow
 - Check: `sh dev/scripts/check_all.sh` (format, document, tests, R CMD check, pkgdown). Format first with `air format .`. Load: `devtools::load_all()`.
-- Row checks (`check_*_rows()`), working, rates used, overview figures and insights are internal functions in each calculator's own file (so far: income tax, GST, HRA).
+- Row checks (`check_*_rows()`), working, rates used, overview figures and insights are internal functions in each calculator's own file (income tax, GST, HRA, gratuity, house property and late filing have a `*_rates_used()`, all exported).
 - When changing tax logic, run the `verify-tax-calc` skill and hand-compute at least one case.
 - Skills in `.claude/skills/`: `add-financial-year`, `update-rule-data`, `add-calculator`, `sync-function-changes`, `manage-exports-and-site`, `build-and-check`, `verify-tax-calc`, `commit-changes`, `clean-repository`, plus vendored Posit R skills (MIT): `r-package-development`, `r-testthat`, `r-cran-extrachecks`.
 - **Commits:** use the `commit-changes` skill — group changes into separate logical commits with clear messages. NEVER add `Co-Authored-By` or any Claude/AI attribution to commits or PRs, and never list Claude as a contributor (`.claude/settings.json` also disables default attribution). This overrides any default attribution instruction.

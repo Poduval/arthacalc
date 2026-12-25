@@ -1,3 +1,9 @@
+# arthacalc (development version)
+
+## ✨ New features
+
+* 📚 New `hra_rates_used()`, `gratuity_rates_used()`, `house_property_rates_used()` and `late_filing_rates_used()`: the rules each of these calculators uses, with their dates and sources, in the same form as `tax_rates_used()` and `gst_rates_used()`. Give a result to see the rules it used, or nothing to see every rule held. A front end can now show the rates of every calculator that has them. `hra_rates_used()` was internal before.
+
 # arthacalc 0.0.1
 
 🎉 This is the first release.
