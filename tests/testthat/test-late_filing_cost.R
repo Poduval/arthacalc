@@ -59,3 +59,19 @@ test_that("print, summary and plot", {
   expect_error(plot(res[0, ]), "Nothing")
   expect_error(plot(res["id"]), "columns")
 })
+
+test_that("late filing rates used are those in force on the due date", {
+  result <- late_filing_cost(
+    1200000,
+    tax_unpaid = 20000,
+    filing_date = "2026-09-15",
+    financial_year = 2025
+  )
+  used <- late_filing_rates_used(result)
+  expect_equal(used$due_date, rep(as.Date("2026-07-31"), 5))
+  expect_equal(used$value[used$rule == "fee"], 5000)
+  expect_equal(used$value[used$rule == "interest_per_month"], 0.01)
+  expect_false(anyNA(used$label))
+  expect_equal(nrow(late_filing_rates_used()), nrow(late_filing_limits))
+  expect_true(all(is.na(late_filing_rates_used()$due_date)))
+})

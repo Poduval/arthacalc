@@ -156,6 +156,36 @@ gratuity_rules <- function(financial_year) {
   stats::setNames(d$value, d$rule)
 }
 
+#' Gratuity rules used by a result, with their sources
+#' @param result a result of `gratuity_payable()`, or `NULL` for every rule held
+#' @return a data frame of `financial_year` (`NA` when `result` is `NULL`),
+#'   `rule`, `value`, `effective_from`, `effective_to`, `source_id`, `title`,
+#'   `url` and `label`; the rules are those in force on 1 April of each
+#'   `financial_year` in `result`
+#' @examples
+#' library(arthacalc)
+#' gratuity_rates_used(gratuity_payable(50000, years = 7))
+#' gratuity_rates_used()
+#'
+#' @export
+#'
+gratuity_rates_used <- function(result = NULL) {
+  columns <- c("rule", "value", "effective_from", "effective_to", "source_id")
+  if (is.null(result)) {
+    return(with_sources(cbind(
+      financial_year = rep(NA_real_, nrow(gratuity_limits)),
+      gratuity_limits[columns]
+    )))
+  }
+  years <- unique(result$financial_year)
+  rules_used(
+    gratuity_limits,
+    data.frame(financial_year = years),
+    as.Date(paste0(years, "-04-01")),
+    columns
+  )
+}
+
 # ==== METHODS ====
 
 #' print.GRATUITY

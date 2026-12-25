@@ -168,6 +168,47 @@ property_rules <- function(tax_regime, financial_year) {
   stats::setNames(d$value, d$rule)
 }
 
+#' House property rules used by a result, with their sources
+#' @param result a result of `house_property_income()`, or `NULL` for every rule
+#'   held
+#' @return a data frame of `financial_year` (`NA` when `result` is `NULL`),
+#'   `regime`, `rule`, `value`, `effective_from`, `effective_to`, `source_id`,
+#'   `title`, `url` and `label`; the rules are those in force on 1 April of each
+#'   `financial_year` and `tax_regime` in `result`
+#' @examples
+#' library(arthacalc)
+#' house_property_rates_used(house_property_income(360000, tax_regime = "old"))
+#' house_property_rates_used()
+#'
+#' @export
+#'
+house_property_rates_used <- function(result = NULL) {
+  columns <- c(
+    "rule",
+    "value",
+    "effective_from",
+    "effective_to",
+    "source_id"
+  )
+  if (is.null(result)) {
+    return(with_sources(cbind(
+      financial_year = rep(NA_real_, nrow(house_property_limits)),
+      house_property_limits[c("regime", columns)]
+    )))
+  }
+  keys <- unique(data.frame(
+    financial_year = result$financial_year,
+    regime = result$tax_regime
+  ))
+  rules_used(
+    house_property_limits,
+    keys,
+    as.Date(paste0(keys$financial_year, "-04-01")),
+    columns,
+    by = "regime"
+  )
+}
+
 # ==== METHODS ====
 
 #' print.HOUSE

@@ -46,3 +46,17 @@ test_that("print, summary and plot", {
   expect_error(plot(res[0, ]), "Nothing")
   expect_error(plot(res["id"]), "columns")
 })
+
+test_that("gratuity rates used come with their sources", {
+  used <- gratuity_rates_used(gratuity_payable(50000, years = 7))
+  expect_equal(used$financial_year, rep(2026, 4))
+  expect_equal(used$value[used$rule == "exemption_limit"], 2000000)
+  expect_equal(used$value[used$rule == "covered_days"], 15)
+  expect_false(anyNA(used$label))
+  expect_equal(nrow(gratuity_rates_used()), nrow(gratuity_limits))
+  expect_true(all(is.na(gratuity_rates_used()$financial_year)))
+  expect_equal(
+    nrow(gratuity_rates_used(gratuity_payable(50000, years = 7)[0, ])),
+    0
+  )
+})

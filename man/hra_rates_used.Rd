@@ -12,9 +12,15 @@ hra_rates_used(result = NULL)
 \value{
 a data frame of \code{financial_year} (\code{NA} when \code{result} is \code{NULL}),
 \code{rule}, \code{value}, \code{effective_from}, \code{effective_to}, \code{source_id}, \code{title},
-\code{url} and \code{label}
+\code{url} and \code{label}; the rules are those in force on 1 April of each
+\code{financial_year} in \code{result}
 }
 \description{
 HRA rules used by a result, with their sources
 }
-\keyword{internal}
+\examples{
+library(arthacalc)
+hra_rates_used(hra_exemption(600000, 300000, 360000, "Pune"))
+hra_rates_used()
+
+}

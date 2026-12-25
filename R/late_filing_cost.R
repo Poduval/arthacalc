@@ -196,6 +196,36 @@ late_rule <- function(name, due) {
   value[match(as.numeric(due), as.numeric(days))]
 }
 
+#' Late filing rules used by a result, with their sources
+#' @param result a result of `late_filing_cost()`, or `NULL` for every rule held
+#' @return a data frame of `due_date` (`NA` when `result` is `NULL`), `rule`,
+#'   `value`, `effective_from`, `effective_to`, `source_id`, `title`, `url` and
+#'   `label`; the rules are those in force on each `due_date` in `result`
+#' @examples
+#' library(arthacalc)
+#' late_filing_rates_used(late_filing_cost(1200000, tax_unpaid = 20000,
+#'   filing_date = "2026-09-15", financial_year = 2025))
+#' late_filing_rates_used()
+#'
+#' @export
+#'
+late_filing_rates_used <- function(result = NULL) {
+  columns <- c("rule", "value", "effective_from", "effective_to", "source_id")
+  if (is.null(result)) {
+    return(with_sources(cbind(
+      due_date = rep(as.Date(NA), nrow(late_filing_limits)),
+      late_filing_limits[columns]
+    )))
+  }
+  days <- unique(result$due_date)
+  rules_used(
+    late_filing_limits,
+    data.frame(due_date = days),
+    days,
+    columns
+  )
+}
+
 # ==== METHODS ====
 
 #' print.LATEFILE

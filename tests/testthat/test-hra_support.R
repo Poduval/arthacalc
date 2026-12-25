@@ -37,3 +37,12 @@ test_that("HRA figures and rates for the overview", {
   expect_false(anyNA(used$label))
   expect_equal(nrow(hra_rates_used()), nrow(hra_limits))
 })
+
+test_that("HRA rates used keep the year of each result row", {
+  result <- hra_exemption(600000, 300000, 360000, "Pune")
+  used <- hra_rates_used(result)
+  expect_equal(unique(used$financial_year), 2026)
+  # Pune is an eligible city only from FY 2026-27
+  expect_equal(used$value[used$rule == "salary_share_pune"], 0.5)
+  expect_equal(nrow(hra_rates_used(result[0, ])), 0)
+})

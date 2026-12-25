@@ -75,6 +75,7 @@ reference:
     contents:
       - hra_exemption
       - hra_cities
+      - hra_rates_used
   - title: GST
     desc: Add GST to a price or extract it from an inclusive price.
     contents:
@@ -94,14 +95,17 @@ reference:
     desc: Income or loss from a property.
     contents:
       - house_property_income
+      - house_property_rates_used
   - title: "Late filing cost"
     desc: Late fee and interest on a late return.
     contents:
       - late_filing_cost
+      - late_filing_rates_used
   - title: "Gratuity"
     desc: Gratuity and its tax exemption.
     contents:
       - gratuity_payable
+      - gratuity_rates_used
   - title: "Interest"
     desc: Simple and compound interest.
     contents:

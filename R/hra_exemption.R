@@ -322,35 +322,30 @@ hra_flag <- function(rows, column, reason) {
 #' @param result a result of `hra_exemption()`, or `NULL` for every rule held
 #' @return a data frame of `financial_year` (`NA` when `result` is `NULL`),
 #'   `rule`, `value`, `effective_from`, `effective_to`, `source_id`, `title`,
-#'   `url` and `label`
-#' @keywords internal
+#'   `url` and `label`; the rules are those in force on 1 April of each
+#'   `financial_year` in `result`
+#' @examples
+#' library(arthacalc)
+#' hra_rates_used(hra_exemption(600000, 300000, 360000, "Pune"))
+#' hra_rates_used()
+#'
+#' @export
 #'
 hra_rates_used <- function(result = NULL) {
-  columns <- c(
-    "rule",
-    "value",
-    "effective_from",
-    "effective_to",
-    "source_id"
-  )
-  output <- if (is.null(result)) {
-    cbind(
+  columns <- c("rule", "value", "effective_from", "effective_to", "source_id")
+  if (is.null(result)) {
+    return(with_sources(cbind(
       financial_year = rep(NA_real_, nrow(hra_limits)),
       hra_limits[columns]
-    )
-  } else {
-    do.call(
-      rbind,
-      lapply(unique(result$financial_year), function(year) {
-        d <- rule_lookup(hra_limits, as.Date(paste0(year, "-04-01")))
-        cbind(financial_year = rep(year, nrow(d)), d[columns])
-      })
-    )
+    )))
   }
-  source <- match(output$source_id, rule_sources$source_id)
-  output <- cbind(output, rule_sources[source, c("title", "url", "label")])
-  rownames(output) <- NULL
-  output
+  years <- unique(result$financial_year)
+  rules_used(
+    hra_limits,
+    data.frame(financial_year = years),
+    as.Date(paste0(years, "-04-01")),
+    columns
+  )
 }
 
 #' Headline figures of an HRA result

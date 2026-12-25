@@ -66,3 +66,26 @@ test_that("print, summary and plot", {
   expect_error(plot(res[0, ]), "Nothing")
   expect_error(plot(res["id"]), "columns")
 })
+
+test_that("house property rates used are those of the regime and year", {
+  used <- house_property_rates_used(
+    house_property_income(360000, tax_regime = "old", financial_year = 2025)
+  )
+  expect_true(all(used$regime == "old"))
+  expect_equal(used$financial_year, rep(2025, 4))
+  expect_equal(used$value[used$rule == "self_occupied_interest_limit"], 200000)
+  new <- house_property_rates_used(house_property_income(360000))
+  expect_equal(new$value[new$rule == "self_occupied_interest_limit"], 0)
+  both <- house_property_rates_used(
+    house_property_income(
+      data.frame(
+        id = 1:2,
+        annual_rent = 360000,
+        tax_regime = c("old", "new")
+      )
+    )
+  )
+  expect_equal(nrow(both), 8)
+  expect_false(anyNA(both$label))
+  expect_equal(nrow(house_property_rates_used()), nrow(house_property_limits))
+})

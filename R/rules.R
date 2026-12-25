@@ -42,6 +42,49 @@ rule_lookup <- function(table, as_on) {
   d[recorded == latest[group], ]
 }
 
+#' The rules in force for each of some keys, with their sources
+#' @description the part of `hra_rates_used()` and its like that is the same for
+#' every calculator: read the rules in force on a date for each key (a year, a
+#' regime, a due date), and add the title, link and label of each source
+#' @param table a rule table, as for `rule_lookup()`
+#' @param keys a data frame with one row for each key; its columns come first in
+#'   the output
+#' @param as_on the date the rules apply on, one for each row of `keys`
+#' @param columns the columns of `table` to give
+#' @param by columns of `keys` that must equal the same column of `table`, such
+#'   as `"regime"`
+#' @return a data frame of the columns of `keys`, then `columns`, then `title`,
+#'   `url` and `label`; no rows where `keys` has none
+#' @keywords internal
+#' @noRd
+rules_used <- function(table, keys, as_on, columns, by = character()) {
+  parts <- lapply(seq_len(nrow(keys)), function(i) {
+    d <- rule_lookup(table, as_on[i])
+    for (column in by) {
+      d <- d[d[[column]] == keys[[column]][i], ]
+    }
+    cbind(keys[rep(i, nrow(d)), , drop = FALSE], d[columns])
+  })
+  output <- if (length(parts) > 0) {
+    do.call(rbind, parts)
+  } else {
+    cbind(keys, table[0, columns])
+  }
+  with_sources(output)
+}
+
+#' Add the title, link and label of each source
+#' @param output a data frame with a `source_id` column
+#' @return `output` with `title`, `url` and `label`, and row names reset
+#' @keywords internal
+#' @noRd
+with_sources <- function(output) {
+  source <- match(output$source_id, rule_sources$source_id)
+  output <- cbind(output, rule_sources[source, c("title", "url", "label")])
+  rownames(output) <- NULL
+  output
+}
+
 # What is worked out from the rule tables stays the same while the package is
 # loaded, so it is worked out once (see `remembered()`).
 rule_cache <- new.env(parent = emptyenv())
