@@ -2,7 +2,7 @@
 
 **📑 Contents:** [Architecture](#-architecture) · [Conventions](#-conventions) · [Known issues](#-known-issues--traps-verify-before-relying-on-them) · [Workflow](#-workflow)
 
-R package (`arthacalc` 0.0.1, GPL-2, author Rakesh Poduval) that is a **collection** of simple financial calculators for India — not a tax-only package. Calculators: `tax_payable()` (income tax, old vs new regime), `compare_regimes()` (in `R/tax_calculator.R`, as it runs `tax_payable()`), `hra_exemption()`, `gst_calculator()`, `loan_schedular()` (with `schedule()`), `house_property_income()`, `late_filing_cost()`, `gratuity_payable()`, `interest_value()`, `lumpsum_value()`, `sip_value()` and `cagr()`, each in `R/<name>.R`. Advance tax and capital gains are backlog (see `NEWS.md`).
+R package (`arthacalc` 0.0.2, GPL-2, author Rakesh Poduval) that is a **collection** of simple financial calculators for India — not a tax-only package. Calculators: `tax_payable()` (income tax, old vs new regime), `compare_regimes()` (in `R/tax_calculator.R`, as it runs `tax_payable()`), `hra_exemption()`, `gst_calculator()`, `loan_schedular()` (with `schedule()`), `house_property_income()`, `late_filing_cost()`, `gratuity_payable()`, `interest_value()`, `lumpsum_value()`, `sip_value()` and `cagr()`, each in `R/<name>.R`. Advance tax and capital gains are backlog (see `NEWS.md`).
 
 See [AGENTS.md](AGENTS.md) for the tool-agnostic agent guide.
 

@@ -1,6 +1,6 @@
 Package: arthacalc
 Title: Financial Calculators for India
-Version: 0.0.1
+Version: 0.0.2
 Authors@R: 
     person("Rakesh", "Poduval", , "poduval.rakesh@icloud.com", role = c("aut", "cre", "cph"))
 Description: A collection of easy to use financial calculators for India.

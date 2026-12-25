@@ -1,4 +1,4 @@
-# arthacalc (development version)
+# arthacalc 0.0.2
 
 ## ✨ New features
 

@@ -11,7 +11,7 @@ Money maths made easy. Work out **income tax**, **HRA**, **GST**, **loans** and 
 <p>
   <a href="https://poduval.github.io/arthacalc/"><img src="https://img.shields.io/badge/docs-pkgdown-blue?logo=readthedocs&logoColor=white" alt="Documentation site" /></a>
   <a href="https://github.com/Poduval/arthacalc/actions/workflows/check-standard.yaml"><img src="https://github.com/Poduval/arthacalc/actions/workflows/check-standard.yaml/badge.svg" alt="R-CMD-check" /></a>
-  <img src="https://img.shields.io/badge/version-0.0.1-blue?logo=semanticweb&logoColor=white" alt="Version 0.0.1" />
+  <img src="https://img.shields.io/badge/version-0.0.2-blue?logo=semanticweb&logoColor=white" alt="Version 0.0.2" />
   <img src="https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276DC3?logo=r&logoColor=white" alt="R &gt;= 4.1.0" />
   <img src="https://img.shields.io/badge/license-GPL%20%28%E2%89%A5%202%29-green?logo=gnu&logoColor=white" alt="License GPL (&gt;= 2)" />
   <img src="https://img.shields.io/badge/status-early%20development-orange" alt="Status: early development" />
@@ -445,6 +445,7 @@ timeline
     title arthacalc journey
     section Done
         v0.0.1 : 🧮 Income tax calculator : 🧾 GST calculator : 📊 Summary and charts : 📘 Getting-started guide
+        v0.0.2 : 📚 Rates of HRA, gratuity, house property and late filing
     section Planned
         Calculators : 🧮 Advance tax : 📉 Capital gains
         Insights : 🧾 Cheat sheet and idea guide
