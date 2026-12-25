@@ -29,8 +29,8 @@ columns are `NA` for a rate that was not in force.
 bills <- gst_calculator(c(10000, 1000), rate = c(18, 5))
 gst_rates_used(bills)
 #>   invoice_date rate in_force          note effective_from effective_to
-#> 1   2026-12-20   18     TRUE standard rate     2017-07-01         <NA>
-#> 2   2026-12-20    5     TRUE    merit rate     2017-07-01         <NA>
+#> 1   2026-12-25   18     TRUE standard rate     2017-07-01         <NA>
+#> 2   2026-12-25    5     TRUE    merit rate     2017-07-01         <NA>
 #>        source_id                                            title
 #> 1 gst_council_56 56th GST Council press release, 3 September 2025
 #> 2 gst_council_56 56th GST Council press release, 3 September 2025

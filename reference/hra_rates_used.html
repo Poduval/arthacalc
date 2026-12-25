@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">arthacalc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,9 +57,106 @@
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>a data frame of <code>financial_year</code> (<code>NA</code> when <code>result</code> is <code>NULL</code>),
 <code>rule</code>, <code>value</code>, <code>effective_from</code>, <code>effective_to</code>, <code>source_id</code>, <code>title</code>,
-<code>url</code> and <code>label</code></p>
+<code>url</code> and <code>label</code>; the rules are those in force on 1 April of each
+<code>financial_year</code> in <code>result</code></p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://poduval.github.io/arthacalc/">arthacalc</a></span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">hra_rates_used</span><span class="op">(</span><span class="fu"><a href="hra_exemption.html">hra_exemption</a></span><span class="op">(</span><span class="fl">600000</span>, <span class="fl">300000</span>, <span class="fl">360000</span>, <span class="st">"Pune"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    financial_year                   rule value effective_from effective_to</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            2026       rent_over_salary   0.1     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2            2026     salary_share_other   0.4     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3            2026     salary_share_delhi   0.5     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4            2026    salary_share_mumbai   0.5     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5            2026   salary_share_kolkata   0.5     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6            2026   salary_share_chennai   0.5     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7            2026 salary_share_bengaluru   0.5     2026-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8            2026 salary_share_hyderabad   0.5     2026-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9            2026      salary_share_pune   0.5     2026-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10           2026 salary_share_ahmedabad   0.5     2026-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           source_id                                               title</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  upstox_rules2026 Income-tax Rules 2026 notified: HRA cities (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  upstox_rules2026 Income-tax Rules 2026 notified: HRA cities (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  upstox_rules2026 Income-tax Rules 2026 notified: HRA cities (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 upstox_rules2026 Income-tax Rules 2026 notified: HRA cities (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                                            url</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  https://upstox.com/news/personal-finance/tax/final-income-tax-rules-2026-notified-hra-to-new-vs-old-regime-what-salaried-employees-must-know/article-191015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  https://upstox.com/news/personal-finance/tax/final-income-tax-rules-2026-notified-hra-to-new-vs-old-regime-what-salaried-employees-must-know/article-191015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  https://upstox.com/news/personal-finance/tax/final-income-tax-rules-2026-notified-hra-to-new-vs-old-regime-what-salaried-employees-must-know/article-191015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 https://upstox.com/news/personal-finance/tax/final-income-tax-rules-2026-notified-hra-to-new-vs-old-regime-what-salaried-employees-must-know/article-191015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        label</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 Secondary</span>
+<span class="r-in"><span><span class="fu">hra_rates_used</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    financial_year                   rule value effective_from effective_to</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1              NA       rent_over_salary   0.1     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2              NA     salary_share_other   0.4     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3              NA     salary_share_delhi   0.5     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4              NA    salary_share_mumbai   0.5     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5              NA   salary_share_kolkata   0.5     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6              NA   salary_share_chennai   0.5     2023-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7              NA salary_share_bengaluru   0.5     2026-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8              NA salary_share_hyderabad   0.5     2026-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9              NA      salary_share_pune   0.5     2026-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10             NA salary_share_ahmedabad   0.5     2026-04-01   2027-03-31</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           source_id                                               title</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6       taxguru_hra          HRA exemption and the 50% cities (TaxGuru)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  upstox_rules2026 Income-tax Rules 2026 notified: HRA cities (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  upstox_rules2026 Income-tax Rules 2026 notified: HRA cities (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  upstox_rules2026 Income-tax Rules 2026 notified: HRA cities (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 upstox_rules2026 Income-tax Rules 2026 notified: HRA cities (Upstox)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                                                                            url</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                                       https://taxguru.in/income-tax/hra-exemption-8-cities-qualify-50-percent-exemption-practical-guide.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  https://upstox.com/news/personal-finance/tax/final-income-tax-rules-2026-notified-hra-to-new-vs-old-regime-what-salaried-employees-must-know/article-191015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  https://upstox.com/news/personal-finance/tax/final-income-tax-rules-2026-notified-hra-to-new-vs-old-regime-what-salaried-employees-must-know/article-191015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  https://upstox.com/news/personal-finance/tax/final-income-tax-rules-2026-notified-hra-to-new-vs-old-regime-what-salaried-employees-must-know/article-191015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 https://upstox.com/news/personal-finance/tax/final-income-tax-rules-2026-notified-hra-to-new-vs-old-regime-what-salaried-employees-must-know/article-191015</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        label</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  Secondary</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10 Secondary</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

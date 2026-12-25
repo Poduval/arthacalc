@@ -1,5 +1,26 @@
 # Changelog
 
+## arthacalc 0.0.2
+
+### ✨ New features
+
+- 📚 New
+  [`hra_rates_used()`](https://poduval.github.io/arthacalc/reference/hra_rates_used.md),
+  [`gratuity_rates_used()`](https://poduval.github.io/arthacalc/reference/gratuity_rates_used.md),
+  [`house_property_rates_used()`](https://poduval.github.io/arthacalc/reference/house_property_rates_used.md)
+  and
+  [`late_filing_rates_used()`](https://poduval.github.io/arthacalc/reference/late_filing_rates_used.md):
+  the rules each of these calculators uses, with their dates and
+  sources, in the same form as
+  [`tax_rates_used()`](https://poduval.github.io/arthacalc/reference/tax_rates_used.md)
+  and
+  [`gst_rates_used()`](https://poduval.github.io/arthacalc/reference/gst_rates_used.md).
+  Give a result to see the rules it used, or nothing to see every rule
+  held. A front end can now show the rates of every calculator that has
+  them.
+  [`hra_rates_used()`](https://poduval.github.io/arthacalc/reference/hra_rates_used.md)
+  was internal before.
+
 ## arthacalc 0.0.1
 
 🎉 This is the first release.

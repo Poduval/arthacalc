@@ -13,7 +13,7 @@ hundreds.
 site](https://img.shields.io/badge/docs-pkgdown-blue?logo=readthedocs&logoColor=white)](https://poduval.github.io/arthacalc/)
 [![R-CMD-check](https://github.com/Poduval/arthacalc/actions/workflows/check-standard.yaml/badge.svg)](https://github.com/Poduval/arthacalc/actions/workflows/check-standard.yaml)
 ![Version
-0.0.1](https://img.shields.io/badge/version-0.0.1-blue?logo=semanticweb&logoColor=white)![R
+0.0.2](https://img.shields.io/badge/version-0.0.2-blue?logo=semanticweb&logoColor=white)![R
 \>=
 4.1.0](https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276DC3?logo=r&logoColor=white)![License
 GPL (\>=
@@ -500,6 +500,7 @@ timeline
     title arthacalc journey
     section Done
         v0.0.1 : 🧮 Income tax calculator : 🧾 GST calculator : 📊 Summary and charts : 📘 Getting-started guide
+        v0.0.2 : 📚 Rates of HRA, gratuity, house property and late filing
     section Planned
         Calculators : 🧮 Advance tax : 📉 Capital gains
         Insights : 🧾 Cheat sheet and idea guide

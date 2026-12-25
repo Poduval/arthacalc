@@ -13,7 +13,7 @@ hundreds.
 site](https://img.shields.io/badge/docs-pkgdown-blue?logo=readthedocs&logoColor=white)](https://poduval.github.io/arthacalc/)
 [![R-CMD-check](https://github.com/Poduval/arthacalc/actions/workflows/check-standard.yaml/badge.svg)](https://github.com/Poduval/arthacalc/actions/workflows/check-standard.yaml)
 ![Version
-0.0.1](https://img.shields.io/badge/version-0.0.1-blue?logo=semanticweb&logoColor=white)![R
+0.0.2](https://img.shields.io/badge/version-0.0.2-blue?logo=semanticweb&logoColor=white)![R
 \>=
 4.1.0](https://img.shields.io/badge/R-%E2%89%A5%204.1.0-276DC3?logo=r&logoColor=white)![License
 GPL (\>=
@@ -500,6 +500,7 @@ timeline
     title arthacalc journey
     section Done
         v0.0.1 : 🧮 Income tax calculator : 🧾 GST calculator : 📊 Summary and charts : 📘 Getting-started guide
+        v0.0.2 : 📚 Rates of HRA, gratuity, house property and late filing
     section Planned
         Calculators : 🧮 Advance tax : 📉 Capital gains
         Insights : 🧾 Cheat sheet and idea guide
@@ -678,6 +679,8 @@ The tax free part of House Rent Allowance (old regime).
   : HRA exemption calculator
 - [`hra_cities()`](https://poduval.github.io/arthacalc/reference/hra_cities.md)
   : Cities with their own HRA share
+- [`hra_rates_used()`](https://poduval.github.io/arthacalc/reference/hra_rates_used.md)
+  : HRA rules used by a result, with their sources
 
 ## GST
 
@@ -713,6 +716,8 @@ Income or loss from a property.
 
 - [`house_property_income()`](https://poduval.github.io/arthacalc/reference/house_property_income.md)
   : Income from house property
+- [`house_property_rates_used()`](https://poduval.github.io/arthacalc/reference/house_property_rates_used.md)
+  : House property rules used by a result, with their sources
 
 ## Late filing cost
 
@@ -720,6 +725,8 @@ Late fee and interest on a late return.
 
 - [`late_filing_cost()`](https://poduval.github.io/arthacalc/reference/late_filing_cost.md)
   : Cost of filing a return late
+- [`late_filing_rates_used()`](https://poduval.github.io/arthacalc/reference/late_filing_rates_used.md)
+  : Late filing rules used by a result, with their sources
 
 ## Gratuity
 
@@ -727,6 +734,8 @@ Gratuity and its tax exemption.
 
 - [`gratuity_payable()`](https://poduval.github.io/arthacalc/reference/gratuity_payable.md)
   : Gratuity and its tax exemption
+- [`gratuity_rates_used()`](https://poduval.github.io/arthacalc/reference/gratuity_rates_used.md)
+  : Gratuity rules used by a result, with their sources
 
 ## Interest
 

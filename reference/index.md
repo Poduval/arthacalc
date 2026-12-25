@@ -95,6 +95,8 @@ The tax free part of House Rent Allowance (old regime).
   : HRA exemption calculator
 - [`hra_cities()`](https://poduval.github.io/arthacalc/reference/hra_cities.md)
   : Cities with their own HRA share
+- [`hra_rates_used()`](https://poduval.github.io/arthacalc/reference/hra_rates_used.md)
+  : HRA rules used by a result, with their sources
 
 ## GST
 
@@ -130,6 +132,8 @@ Income or loss from a property.
 
 - [`house_property_income()`](https://poduval.github.io/arthacalc/reference/house_property_income.md)
   : Income from house property
+- [`house_property_rates_used()`](https://poduval.github.io/arthacalc/reference/house_property_rates_used.md)
+  : House property rules used by a result, with their sources
 
 ## Late filing cost
 
@@ -137,6 +141,8 @@ Late fee and interest on a late return.
 
 - [`late_filing_cost()`](https://poduval.github.io/arthacalc/reference/late_filing_cost.md)
   : Cost of filing a return late
+- [`late_filing_rates_used()`](https://poduval.github.io/arthacalc/reference/late_filing_rates_used.md)
+  : Late filing rules used by a result, with their sources
 
 ## Gratuity
 
@@ -144,6 +150,8 @@ Gratuity and its tax exemption.
 
 - [`gratuity_payable()`](https://poduval.github.io/arthacalc/reference/gratuity_payable.md)
   : Gratuity and its tax exemption
+- [`gratuity_rates_used()`](https://poduval.github.io/arthacalc/reference/gratuity_rates_used.md)
+  : Gratuity rules used by a result, with their sources
 
 ## Interest
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">arthacalc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,8 +66,8 @@ are <code>NA</code> for a rate that was not in force.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">bills</span> <span class="op">&lt;-</span> <span class="fu"><a href="gst_calculator.html">gst_calculator</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10000</span>, <span class="fl">1000</span><span class="op">)</span>, rate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">18</span>, <span class="fl">5</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">gst_rates_used</span><span class="op">(</span><span class="va">bills</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   invoice_date rate in_force          note effective_from effective_to</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1   2026-12-20   18     TRUE standard rate     2017-07-01         &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2   2026-12-20    5     TRUE    merit rate     2017-07-01         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   2026-12-25   18     TRUE standard rate     2017-07-01         &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   2026-12-25    5     TRUE    merit rate     2017-07-01         &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        source_id                                            title</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 gst_council_56 56th GST Council press release, 3 September 2025</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2 gst_council_56 56th GST Council press release, 3 September 2025</span>
